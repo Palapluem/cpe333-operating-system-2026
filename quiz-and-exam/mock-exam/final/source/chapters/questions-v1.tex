@@ -1,5 +1,6 @@
 % เนื้อหาโจทย์สำหรับ v1
 \sectiontitle{Part I: Multiple Choice (30 questions)}
+\noindent Circle the one correct answer in each question.\par\smallskip
 \begingroup\small
 \begin{questions}\setlength{\itemsep}{0.08cm}
 \question \begin{minipage}[t]{\linewidth}
@@ -276,37 +277,22 @@ Which file allocation method is FAT?
 \sectiontitle{Part II: Short Answer (15 questions)}
 \begingroup\small
 \begin{questions}\setcounter{question}{30}\renewcommand{\thequestion}{\number\numexpr\value{question}-30\relax}
-\question What is the benefit of thread over process when context switching occurs?\par\noindent\makebox[\linewidth]{\hrulefill}\par\smallskip
-\noindent\makebox[\linewidth]{\hrulefill}\par\smallskip
-\question Explain how can a race condition effect the result of concurrency execution?\par\noindent\makebox[\linewidth]{\hrulefill}\par\smallskip
-\noindent\makebox[\linewidth]{\hrulefill}\par\smallskip
-\question Give an example of code to create a lock from test\_and\_set()\par\noindent\makebox[\linewidth]{\hrulefill}\par\smallskip
-\noindent\makebox[\linewidth]{\hrulefill}\par\smallskip
-\question How can you eliminate the time wasted in spinning loop in lock?\par\noindent\makebox[\linewidth]{\hrulefill}\par\smallskip
-\noindent\makebox[\linewidth]{\hrulefill}\par\smallskip
-\question Name two requirements of a correct critical-section solution and briefly state what each guarantees.\par\noindent\makebox[\linewidth]{\hrulefill}\par\smallskip
-\noindent\makebox[\linewidth]{\hrulefill}\par\smallskip
-\question Give an example where a counting semaphore is more suitable than a single mutex, and explain why.\par\noindent\makebox[\linewidth]{\hrulefill}\par\smallskip
-\noindent\makebox[\linewidth]{\hrulefill}\par\smallskip
-\question Briefly describe the concept of producer/consumer (bounded buffer) and give one example of real world application that fits the concept.\par\noindent\makebox[\linewidth]{\hrulefill}\par\smallskip
-\noindent\makebox[\linewidth]{\hrulefill}\par\smallskip
-\question Compare the two concepts of 'conditional variable' and 'semaphore' by given definition for both terms and explicitly state the differences between the two.\par\noindent\makebox[\linewidth]{\hrulefill}\par\smallskip
-\noindent\makebox[\linewidth]{\hrulefill}\par\smallskip
+\question What is the benefit of thread over process when context switching occurs?\par\vspace{2\baselineskip}
+\question Explain how can a race condition effect the result of concurrency execution?\par\vspace{2\baselineskip}
+\question Give an example of code to create a lock from test\_and\_set()\par\vspace{2\baselineskip}
+\question How can you eliminate the time wasted in spinning loop in lock?\par\vspace{2\baselineskip}
+\question Name two requirements of a correct critical-section solution and briefly state what each guarantees.\par\vspace{2\baselineskip}
+\question Give an example where a counting semaphore is more suitable than a single mutex, and explain why.\par\vspace{2\baselineskip}
+\question Briefly describe the concept of producer/consumer (bounded buffer) and give one example of real world application that fits the concept.\par\vspace{2\baselineskip}
+\question Compare the two concepts of 'conditional variable' and 'semaphore' by given definition for both terms and explicitly state the differences between the two.\par\vspace{2\baselineskip}
 \newpage
-\question Explain the difference between Deadlock and Starvation.\par\noindent\makebox[\linewidth]{\hrulefill}\par\smallskip
-\noindent\makebox[\linewidth]{\hrulefill}\par\smallskip
-\question Assuming the operating system detects the system is deadlocked, what can the operating system do to recover from deadlock?\par\noindent\makebox[\linewidth]{\hrulefill}\par\smallskip
-\noindent\makebox[\linewidth]{\hrulefill}\par\smallskip
-\question Name at least three factors that affect the access time of a hard disk.\par\noindent\makebox[\linewidth]{\hrulefill}\par\smallskip
-\noindent\makebox[\linewidth]{\hrulefill}\par\smallskip
-\question Processor and I/O Controller can work together in two different ways. First, the processor uses generic I/O commands with Memory-mapped I/O. Second, processor sends special I/O commands directly to each I/O controller. Explain the mechanism of both methods and discuss their differences.\par\noindent\makebox[\linewidth]{\hrulefill}\par\smallskip
-\noindent\makebox[\linewidth]{\hrulefill}\par\smallskip
-\question What is the reference count field in the inode? You should consider its relationship to directory entries in you answer.\par\noindent\makebox[\linewidth]{\hrulefill}\par\smallskip
-\noindent\makebox[\linewidth]{\hrulefill}\par\smallskip
-\question What file allocation strategy is most appropriate for random access files?\par\noindent\makebox[\linewidth]{\hrulefill}\par\smallskip
-\noindent\makebox[\linewidth]{\hrulefill}\par\smallskip
-\question Give two advantages of RAID over a single disk.\par\noindent\makebox[\linewidth]{\hrulefill}\par\smallskip
-\noindent\makebox[\linewidth]{\hrulefill}\par\smallskip
+\question Explain the difference between Deadlock and Starvation.\par\vspace{2\baselineskip}
+\question Assuming the operating system detects the system is deadlocked, what can the operating system do to recover from deadlock?\par\vspace{2\baselineskip}
+\question Name at least three factors that affect the access time of a hard disk.\par\vspace{2\baselineskip}
+\question Processor and I/O Controller can work together in two different ways. First, the processor uses generic I/O commands with Memory-mapped I/O. Second, processor sends special I/O commands directly to each I/O controller. Explain the mechanism of both methods and discuss their differences.\par\vspace{2\baselineskip}
+\question What is the reference count field in the inode? You should consider its relationship to directory entries in you answer.\par\vspace{2\baselineskip}
+\question What file allocation strategy is most appropriate for random access files?\par\vspace{2\baselineskip}
+\question Give two advantages of RAID over a single disk.\par\vspace{2\baselineskip}
 \end{questions}\endgroup\newpage
 \sectiontitle{Part III: Coding (2 questions)}
 \begingroup\small\lstset{basicstyle=\codefont\fontsize{9.5}{10.5}\selectfont,aboveskip=0pt,belowskip=0pt}
@@ -315,7 +301,7 @@ Which file allocation method is FAT?
 \par\smallskip
 Five philosophers P0–P4 share five forks. Each fork has a binary semaphore initialized by init\_forks(). The driver creates one thread per philosopher; think(p) and eat(p) are supplied elsewhere.\par
 \par\smallskip
-Add P5 between P4 and P0 and add fork f5. Modify the code and state any driver changes. Preserve the algorithm in the given code: P0–P4 acquire left before right, while the last philosopher acquires right before left. Show the fork indices and acquisition order for P0–P5, and explain whether the solution guarantees freedom from deadlock and starvation.\par
+Add P5 between P4 and P0 and add fork f5. Modify the code and state any driver changes. Preserve the algorithm in the given code: P0–P3 acquire left before right; P4, the current last philosopher, acquires right before left. With six philosophers, P5 becomes the last philosopher. Show the fork indices and acquisition order for P0–P5, and explain whether the solution guarantees freedom from deadlock and starvation.\par
 \noindent\textit{Assumptions: Assume semaphore calls succeed, no thread is cancelled, think() and eat() return in finite time, and no other resources are acquired while holding forks. A runnable thread holding a fork is eventually scheduled; semaphore fairness is not assumed.}\par\smallskip
 \noindent\begin{minipage}{\linewidth}
 \begin{lstlisting}

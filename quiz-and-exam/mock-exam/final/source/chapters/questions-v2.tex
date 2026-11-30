@@ -1,5 +1,6 @@
 % เนื้อหาโจทย์สำหรับ v2
 \sectiontitle{Part I: Multiple Choice (30 questions)}
+\noindent Circle the one correct answer in each question.\par\smallskip
 \begingroup\small
 \begin{questions}\setlength{\itemsep}{0.08cm}
 \question \begin{minipage}[t]{\linewidth}
@@ -276,37 +277,22 @@ Which file allocation method is FAT?
 \sectiontitle{Part II: Short Answer (15 questions)}
 \begingroup\small
 \begin{questions}\setcounter{question}{30}\renewcommand{\thequestion}{\number\numexpr\value{question}-30\relax}
-\question What is the relationship between threads and processes?\par\noindent\makebox[\linewidth]{\hrulefill}\par\smallskip
-\noindent\makebox[\linewidth]{\hrulefill}\par\smallskip
-\question What is a race condition? Give an example.\par\noindent\makebox[\linewidth]{\hrulefill}\par\smallskip
-\noindent\makebox[\linewidth]{\hrulefill}\par\smallskip
-\question Which Pthreads function causes the calling thread to wait for a specified thread to terminate?\par\noindent\makebox[\linewidth]{\hrulefill}\par\smallskip
-\noindent\makebox[\linewidth]{\hrulefill}\par\smallskip
-\question Explain how Test-and-Set instruction can guarantee Mutual Exclusion.\par\noindent\makebox[\linewidth]{\hrulefill}\par\smallskip
-\noindent\makebox[\linewidth]{\hrulefill}\par\smallskip
-\question Given that we can create user-level code to control access to critical sections, why is it important for an operating system to provide synchronization facilities such as semaphores in the kernel?\par\noindent\makebox[\linewidth]{\hrulefill}\par\smallskip
-\noindent\makebox[\linewidth]{\hrulefill}\par\smallskip
-\question What is a semaphores? Describe how to implement a lock using semaphores.\par\noindent\makebox[\linewidth]{\hrulefill}\par\smallskip
-\noindent\makebox[\linewidth]{\hrulefill}\par\smallskip
-\question Explain what is meant by starvation in the context of a solution to the mutual exclusion problem.\par\noindent\makebox[\linewidth]{\hrulefill}\par\smallskip
-\noindent\makebox[\linewidth]{\hrulefill}\par\smallskip
-\question Name two requirements of a correct critical-section solution and briefly state what each guarantees.\par\noindent\makebox[\linewidth]{\hrulefill}\par\smallskip
-\noindent\makebox[\linewidth]{\hrulefill}\par\smallskip
+\question What is the relationship between threads and processes?\par\vspace{2\baselineskip}
+\question What is a race condition? Give an example.\par\vspace{2\baselineskip}
+\question Which Pthreads function causes the calling thread to wait for a specified thread to terminate?\par\vspace{2\baselineskip}
+\question Explain how Test-and-Set instruction can guarantee Mutual Exclusion.\par\vspace{2\baselineskip}
+\question Given that we can create user-level code to control access to critical sections, why is it important for an operating system to provide synchronization facilities such as semaphores in the kernel?\par\vspace{2\baselineskip}
+\question What is a semaphores? Describe how to implement a lock using semaphores.\par\vspace{2\baselineskip}
+\question Explain what is meant by starvation in the context of a solution to the mutual exclusion problem.\par\vspace{2\baselineskip}
+\question Name two requirements of a correct critical-section solution and briefly state what each guarantees.\par\vspace{2\baselineskip}
 \newpage
-\question Give one way to prevent deadlock in the Dining Philosophers problem. Which deadlock condition does it break?\par\noindent\makebox[\linewidth]{\hrulefill}\par\smallskip
-\noindent\makebox[\linewidth]{\hrulefill}\par\smallskip
-\question What is the difference between a safe state and an unsafe state in deadlock avoidance?\par\noindent\makebox[\linewidth]{\hrulefill}\par\smallskip
-\noindent\makebox[\linewidth]{\hrulefill}\par\smallskip
-\question Give one disk scheduling algorithm that can cause starvation. Briefly explain why.\par\noindent\makebox[\linewidth]{\hrulefill}\par\smallskip
-\noindent\makebox[\linewidth]{\hrulefill}\par\smallskip
-\question Compare I/O based on polling with interrupt-driven I/O. In what situation would you favor one technique over the other?\par\noindent\makebox[\linewidth]{\hrulefill}\par\smallskip
-\noindent\makebox[\linewidth]{\hrulefill}\par\smallskip
-\question Give a scenario where choosing a large filesystem block size might be a benefit; give an example where it might be of disadvantage.\par\noindent\makebox[\linewidth]{\hrulefill}\par\smallskip
-\noindent\makebox[\linewidth]{\hrulefill}\par\smallskip
-\question List the three file allocation techniques discussed in class.\par\noindent\makebox[\linewidth]{\hrulefill}\par\smallskip
-\noindent\makebox[\linewidth]{\hrulefill}\par\smallskip
-\question What does FAT stand for?\par\noindent\makebox[\linewidth]{\hrulefill}\par\smallskip
-\noindent\makebox[\linewidth]{\hrulefill}\par\smallskip
+\question Give one way to prevent deadlock in the Dining Philosophers problem. Which deadlock condition does it break?\par\vspace{2\baselineskip}
+\question What is the difference between a safe state and an unsafe state in deadlock avoidance?\par\vspace{2\baselineskip}
+\question Give one disk scheduling algorithm that can cause starvation. Briefly explain why.\par\vspace{2\baselineskip}
+\question Compare I/O based on polling with interrupt-driven I/O. In what situation would you favor one technique over the other?\par\vspace{2\baselineskip}
+\question Give a scenario where choosing a large filesystem block size might be a benefit; give an example where it might be of disadvantage.\par\vspace{2\baselineskip}
+\question List the three file allocation techniques discussed in class.\par\vspace{2\baselineskip}
+\question What does FAT stand for?\par\vspace{2\baselineskip}
 \end{questions}\endgroup\newpage
 \sectiontitle{Part III: Coding (2 questions)}
 \begingroup\small\lstset{basicstyle=\codefont\fontsize{9.5}{10.5}\selectfont,aboveskip=0pt,belowskip=0pt}

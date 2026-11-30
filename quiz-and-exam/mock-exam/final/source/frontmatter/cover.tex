@@ -1,4 +1,7 @@
 \providecommand{\examvariant}{v1}
+\def\examvarianttwo{v2}
+\def\examsetnumber{1}
+\ifx\examvariant\examvarianttwo\def\examsetnumber{2}\fi
 \documentclass[a4paper,12pt]{article}
 
 % --- ตั้งค่าขอบกระดาษ ---
@@ -72,7 +75,7 @@
                 \textbf{\fontsize{18}{18}\selectfont \underline{การเผยแพร่ข้อสอบ}}\\[0.8em]
                 \raggedright
                 \fontsize{16}{16}\selectfont
-                \hspace{0.5cm}\checkbox\ \raisebox{0pt}{อนุญาต} \hspace{0.8cm} \checkedbox\ \raisebox{0pt}{ไม่อนุญาต}
+                \hspace{0.5cm}\checkedbox\ \raisebox{0pt}{อนุญาต} \hspace{0.8cm} \checkbox\ \raisebox{0pt}{ไม่อนุญาต}
             \end{minipage}
         };
     \end{tikzpicture}
@@ -89,7 +92,7 @@
 % --- คอลัมน์ขวา (ข้อมูลการสอบ) ---
 \begin{minipage}[t]{0.42\textwidth}
     \raggedleft % ดันเนื้อหาไปขวาสุดของคอลัมน์นี้
-    \begin{minipage}[t]{0.9\linewidth} % เผื่อพื้นที่ให้หมายเลขชุด v1/v2 อยู่บรรทัดเดียวกัน
+    \begin{minipage}[t]{0.8\linewidth}
         \vspace{0pt}
         \raggedright % ข้อความภายในยังคงชิดซ้าย
         \fontsize{24}{28}\selectfont
@@ -102,7 +105,12 @@
         \textbf{\underline{เวลาสอบ}} \\
         \rule[-2pt]{4cm}{0.5pt} \\[0.3em]
 
-        \textbf{\underline{ชุดฝึก}} : \examvariant
+        \textbf{\underline{กลุ่มนักศึกษา}} \\
+        \checkedbox\ \raisebox{0pt}{ปกติ} \\
+        \vspace{0.1em}
+        \checkbox\ \raisebox{0pt}{International} \\[0.3em]
+
+        \textbf{\underline{ชุดข้อสอบ (Optional)}} : \examsetnumber
     \end{minipage}
 \end{minipage}
 
@@ -117,6 +125,7 @@
         \fontsize{20}{26}\selectfont
         \begin{tabular}{@{} p{0.62\linewidth} @{\hspace{1ex}} p{\dimexpr0.38\linewidth-1ex\relax} @{}}
             \textbf{ชื่อ-นามสกุล :} \hrulefill & \textbf{รหัสนักศึกษา :} \hrulefill \\
+            \textbf{ภาควิชา/สาขาวิชา :} \hrulefill & \textbf{กลุ่ม :} \hrulefill \\
         \end{tabular}
     \end{minipage}%
 }
@@ -127,7 +136,7 @@
 % ================= INSTRUCTIONS =================
 \noindent
 \begin{tabular}{@{} p{2.8cm} p{\dimexpr\linewidth-2.8cm-0.5cm\relax} @{}}
-    \fontsize{16}{20}\selectfont \textbf{\underline{คำชี้แจง}} & \fontsize{16}{20}\selectfont 1. ข้อสอบมี 3 ส่วน รวม 47 ข้อ \\[0.4em]
+    \fontsize{16}{20}\selectfont \textbf{\underline{คำชี้แจง}} & \fontsize{16}{20}\selectfont 1. ข้อสอบมี 3 ส่วน 11 หน้า (รวมหน้าปก) รวม 47 ข้อ \\[0.4em]
     & \fontsize{16}{20}\selectfont \hspace{0.4cm}ส่วนที่ 1 ข้อสอบปรนัย 30 ข้อ \\[0.4em]
     & \fontsize{16}{20}\selectfont \hspace{0.4cm}ส่วนที่ 2 ข้อสอบตอบสั้น 15 ข้อ \\[0.4em]
     & \fontsize{16}{20}\selectfont \hspace{0.4cm}ส่วนที่ 3 ข้อสอบเขียนโค้ด 2 ข้อ \\[0.4em]
@@ -135,9 +144,36 @@
     & \fontsize{16}{20}\selectfont 3. เขียนชื่อและรหัสประจำตัวลงในข้อสอบทุกแผ่น
 \end{tabular}
 
+\vspace{0.1cm}
+\noindent
+\begin{tabular}{@{} p{2.8cm} p{\dimexpr\linewidth-2.8cm-0.5cm\relax} @{}}
+    \fontsize{16}{20}\selectfont \textbf{\underline{เงื่อนไขการสอบ}} & \fontsize{16}{20}\selectfont 1. ชุดฝึกนี้ครอบคลุมเนื้อหา Lecture 7–12 \\[0.4em]
+    & \fontsize{16}{20}\selectfont 2. จำนวนข้อเป็นแนวทางจัดชุดฝึก ไม่ใช่ประกาศรูปแบบสอบจริง
+\end{tabular}
+
+\vspace{0.1cm}
+\noindent
+{\fontsize{16}{20}\selectfont \textbf{\underline{หมายเหตุ (Optional)}}}
+
 \vfill
 \begin{center}
-    \fontsize{16}{20}\selectfont * ข้อสอบจำลองสำหรับฝึกทบทวน ไม่ใช่ข้อสอบจริง *
+    \fontsize{16}{20}\selectfont * ข้อสอบจำลองเพื่อฝึกทบทวน ไม่ใช่ข้อสอบจริง; ช่องลงนามเป็นส่วนหนึ่งของแม่แบบเท่านั้น *
+\end{center}
+
+\vspace{-0.2cm}
+\begin{center}
+\begin{tikzpicture}
+    \node[draw, line width=0.8pt, minimum width=9cm, minimum height=3.0cm] (box1) at (0,0) {};
+    \node[anchor=north] at (box1.north) [yshift=-8pt] {\fontsize{16}{16}\selectfont \textbf{\underline{หัวหน้าภาควิชา}}};
+    \draw[dotted, thick] ([yshift=-0.3cm, xshift=-3.5cm]box1.center) -- ([yshift=-0.3cm, xshift=3.5cm]box1.center);
+
+    \node[draw, line width=0.8pt, minimum width=9cm, minimum height=3.0cm, anchor=west] (box2) at ([xshift=0.5cm]box1.east) {};
+    \node[anchor=north] at (box2.north) [yshift=-8pt] {\fontsize{16}{16}\selectfont \textbf{\underline{อาจารย์ผู้สอน / ผู้ประสานงานรายวิชา}}};
+    \draw[dotted, thick] ([yshift=-0.3cm, xshift=-3.5cm]box2.center) -- ([yshift=-0.3cm, xshift=3.5cm]box2.center);
+    \node[anchor=west, inner sep=0pt] (phoneLabel) at ([yshift=-1.0cm, xshift=-3.5cm]box2.center) {\fontsize{14}{14}\selectfont เบอร์โทรศัพท์ : \hspace{1ex}};
+    \path ([xshift=3.5cm]box2.center) coordinate (rightEdge);
+    \draw[dotted, thick] (phoneLabel.base east) -- (phoneLabel.base east -| rightEdge);
+\end{tikzpicture}
 \end{center}
 
 % ================= INCLUDE PDF =================
