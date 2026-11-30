@@ -32,7 +32,7 @@
 
 ## ขอบเขตการอนุมาน
 
-แบบ 30 MCQ + 15 short answer + 2 coding เป็น blueprint ฝึกตาม Master Prompt ซึ่งยังไม่ใช่ประกาศสอบทางการสำหรับปี 2569; วันเวลา คะแนน และ scenario coding ข้อ 2 จริงยังไม่ได้รับการยืนยันจากเอกสารที่พบ
+คำชี้แจงภาพล่าสุดที่ผู้ใช้ส่งมาเป็นข้อกำหนดของ mock ฉบับนี้ และแทนจำนวน 30/15/2 ใน Master Prompt รุ่นก่อน: 11 หน้า (รวมปก), 50 คะแนน, Part I ปรนัย 31 ข้อ/15 คะแนน, Part II เติมคำ 15 ข้อ/15 คะแนน และ Part III อัตนัย 2 ข้อ/20 คะแนน. Part I ทำในกระดาษคำตอบแยก; Part II–III ทำในเล่ม; เขียนชื่อและรหัสทุกแผ่น. อนุญาตเฉพาะเครื่องคิดเลขรุ่นและยี่ห้อตามที่มหาวิทยาลัยกำหนด และห้ามนำเอกสารเข้าห้องสอบ. ภาพไม่ได้ระบุวันหรือเวลา จึงคงช่องเหล่านั้นว่างไว้. โจทย์เขียนทั้งสองข้อยังเป็นโจทย์ฝึกที่สร้าง/เรียบเรียงจากหลักฐานที่มี ไม่อ้างว่าเป็นโจทย์จริงฉบับเต็ม.
 
 ## Source map และการเปลี่ยนถ้อยคำ
 
@@ -61,7 +61,7 @@
 | 4 | bb os.pdf, PDF p. 1, 2, Q4 | adapted | A |
 | 5 | bb os.pdf, PDF p. 2, Q5 | adapted | B |
 | 6 | Final_2016.pdf หน้า PDF 3, Question 1 ข้อย่อย 9; สำเนาเดียวกันใน OS_Final.pdf หน้า PDF 11 | adapted | B |
-| 7 | bb os.pdf, PDF p. 3, Q8 | adapted | E |
+| 7 | bb os.pdf, PDF p. 3, Q8; ปรับ stem ให้ถามโครงสร้างเก็บผู้รอเพื่อมีคำตอบเดียว | adapted | D |
 | 8 | bb os.pdf, PDF p. 3, Q9 | adapted | D |
 | 9 | bb os.pdf, PDF p. 3, 4, Q10 | adapted | C |
 | 10 | bb os.pdf, PDF p. 4, Q11 | adapted | D |
@@ -72,7 +72,7 @@
 | 15 | bb os.pdf, PDF p. 5, Q16 | use_original | C |
 | 16 | bb os.pdf, PDF p. 5, 6, Q17 | adapted | A |
 | 17 | bb os.pdf, PDF p. 6, Q18 | adapted | D |
-| 18 | bb os.pdf, PDF p. 6, Q19 | use_original | C |
+| 18 | bb os.pdf, PDF p. 6, Q19; ระบุชัดว่าการตรวจ deadlock ตามด้วย recovery | adapted | C |
 | 19 | bb os.pdf, PDF p. 6, 7, Q20 | use_original | D |
 | 20 | bb os.pdf, PDF p. 7, Q21 | adapted | C |
 | 21 | bb os.pdf, PDF p. 7, Q22 | adapted | B |
@@ -81,32 +81,36 @@
 | 24 | Final_2016.pdf หน้า PDF 3, Question 1 ข้อย่อย 8; สำเนาเดียวกันใน OS_Final.pdf หน้า PDF 11 | adapted | D |
 | 25 | bb os.pdf, PDF p. 8, Q26 | adapted | A |
 | 26 | bb os.pdf, PDF p. 9, Q27 | use_original | D |
-| 27 | bb os.pdf, PDF p. 9, Q28 | adapted | B |
+| 27 | bb os.pdf, PDF p. 9, Q28; ระบุกรณีงานใกล้เข้ามาต่อเนื่อง | adapted | B |
 | 28 | bb os.pdf, PDF p. 9, Q29 | adapted | D |
 | 29 | bb os.pdf, PDF p. 9, 10, Q30 | adapted | E |
 | 30 | bb os.pdf, PDF p. 10, Q31 | use_original | A |
+| 31 | bb os.pdf, PDF pp. 2–3, Q6; แก้ primitive/lock และเงื่อนไข single-processor ตาม Lecture 8 | adapted | D |
 
-### V1 Part II
+### V1 Part II — Fill in the Blanks
 
-| ข้อ | โจทย์ในชุดฝึก | แหล่งและการปรับ | สถานะ |
-|---:|---|---|---|
-| 1 | What is the benefit of thread over process when context switching occurs? | OS_Final.pdf, PDF หน้า 35, Part2-1 ข้อ 1; เทียบ Practice-final.pdf, PDF หน้า 4 และ FinalEXAM_OS_Part12_2564.pdf, PDF หน้า 3; 63070501072_Final-OS_1.pdf, PDF หน้า 1 (เอกสารบันทึกโจทย์/คำตอบนักศึกษา หัวกระดาษ CPE326 Final 2022) | original |
-| 2 | Explain how can a race condition effect the result of concurrency execution? | OS_Final.pdf, PDF หน้า 35, Part2-1 ข้อ 2; เทียบ Practice-final.pdf, PDF หน้า 4 และ FinalEXAM_OS_Part12_2564.pdf, PDF หน้า 3; 63070501072_Final-OS_1.pdf, PDF หน้า 1 (บันทึกนักศึกษา) | original |
-| 3 | Give an example of code to create a lock from test_and_set() | OS_Final.pdf, PDF หน้า 35, Part2-1 ข้อ 3; เทียบ Practice-final.pdf, PDF หน้า 4 และ FinalEXAM_OS_Part12_2564.pdf, PDF หน้า 3; 63070501072_Final-OS_1.pdf, PDF หน้า 1 (บันทึกนักศึกษา) | original |
-| 4 | How can you eliminate the time wasted in spinning loop in lock? | OS_Final.pdf, PDF หน้า 35, Part2-1 ข้อ 4; เทียบ Practice-final.pdf, PDF หน้า 4 และ FinalEXAM_OS_Part12_2564.pdf, PDF หน้า 3; 63070501072_Final-OS_1.pdf, PDF หน้า 1 (บันทึกนักศึกษา) | original |
-| 5 | Name two requirements of a correct critical-section solution and briefly state what each guarantees. | Final_2014.pdf, PDF หน้า 2, ส่วนที่ 1 ข้อ 1.3 (ข้อสอบสแกน CPE334; ข้อเขียนในภาพเป็นคำตอบนักศึกษา); adapted: removed the parenthetical hint and specified the requested scope; ข้อความเดิม: “What are the requirements of any solution to the critical sections problem? Why are the requirements needed? (hints: mention at least two requirements)” | adapted |
-| 6 | Give an example where a counting semaphore is more suitable than a single mutex, and explain why. | Final_2014.pdf, PDF หน้า 3, ส่วนที่ 1 ข้อ 1.8; โจทย์คล้ายกันใน Final_2017.pdf, PDF หน้า 5 ข้อ 4 (ข้อสอบสแกนพร้อมบันทึก); adapted: frames the comparison as suitability rather than claiming a semaphore is the only possible design; ข้อความเดิม: “Give an example (with explanation) of a practical use for a semaphore concept. In your given example, a simple mutex is should not be sufficient and a semaphore is then required.” | adapted |
-| 7 | Briefly describe the concept of producer/consumer (bounded buffer) and give one example of real world application that fits the concept. | Final_2017.pdf, PDF หน้า 9, ข้อ 9; โจทย์ลักษณะเดียวกันใน Final_2014.pdf, PDF หน้า 2 ข้อ 1.5 | original |
-| 8 | Compare the two concepts of 'conditional variable' and 'semaphore' by given definition for both terms and explicitly state the differences between the two. | Final_2017.pdf, PDF หน้า 5, ข้อ 3; โจทย์ซ้ำใน Final_2016.pdf, PDF หน้า 6 ข้อ 3.2 (ต้นฉบับพิมพ์ conditional variable) | original |
-| 9 | Explain the difference between Deadlock and Starvation. | OS_Final.pdf, PDF หน้า 41, QUIZ before final 2020 ข้อ 1(c); ข้อที่สอดคล้องอยู่หน้า 39 ข้อ 1.4 และหน้า 40 เป็นคำตอบนักศึกษา | original |
-| 10 | Assuming the operating system detects the system is deadlocked, what can the operating system do to recover from deadlock? | Final_2017.pdf, PDF หน้า 10, ข้อ 14; เปรียบเทียบตัวเลือกใน bb os.pdf, PDF หน้า 7–8 ข้อ 23 | original |
-| 11 | Name at least three factors that affect the access time of a hard disk. | Final_2016.pdf, PDF หน้า 4, Question 2 ข้อ 4 (ข้อสอบสแกน); adapted: specifies a hard disk so seek and rotational latency apply; ข้อความเดิม: “Name at least three things that affect the speed of the disk access time.” | adapted |
-| 12 | Processor and I/O Controller can work together in two different ways. First, the processor uses generic I/O commands with Memory-mapped I/O. Second, processor sends special I/O commands directly to each I/O controller. Explain the mechanism of both methods and discuss their differences. | Final_2016.pdf, PDF หน้า 8, Question 5 ข้อ 5.1 (ข้อสอบสแกน) | original |
-| 13 | What is the reference count field in the inode? You should consider its relationship to directory entries in you answer. | Final_2017.pdf, PDF หน้า 11, ข้อ 17 (ต้นฉบับพิมพ์ you answer) | original |
-| 14 | What file allocation strategy is most appropriate for random access files? | Final_2017.pdf, PDF หน้า 12, ข้อ 19 (ข้อสอบสแกนและมีบันทึกคำตอบ; คำว่า most appropriate ไม่ระบุ workload) | original |
-| 15 | Give two advantages of RAID over a single disk. | Final_2014.pdf, PDF หน้า 6, ส่วนที่ 2 ข้อ 2.2 (ต้นฉบับภาษาไทยถามความสามารถเด่นของ RAID; แปลและกำหนดจำนวนคำตอบเป็นสองข้อ) | adapted |
+แต่ละข้อมีช่องว่างคำตอบหนึ่งช่องและมีค่า 1 คะแนนตามสัดส่วน 15 ข้อ/15 คะแนน. โจทย์ชุดนี้เป็นการย่อแนวคิดจากข้อสอบเก่าและสไลด์ให้เป็นคำตอบเติมคำ ไม่อ้างว่าเป็นข้อความต้นฉบับทุกข้อ.
+
+| ข้อ | คำตอบ | แหล่งเนื้อหา |
+|---:|---|---|
+| 1 | address space | Lecture 7, PDF pp. 5–6, 29; OS_Final.pdf, PDF p. 35, Part 2-1 Q1 |
+| 2 | pthread_join | Lecture 7, PDF p. 22; bb os.pdf, PDF p. 2, Q5 |
+| 3 | interleaving | Lecture 7, PDF pp. 12–15; OS_Final.pdf, PDF p. 35, Part 2-1 Q2 |
+| 4 | ticket | Lecture 8, PDF pp. 18–22; อิงแนว lock ใน bb os.pdf, PDF pp. 2–3, Q7 โดยหลีกเลี่ยงข้อความ LL/SC ที่มีบันทึกว่าอาจไม่ได้สอน |
+| 5 | bounded waiting | Lecture 8, PDF p. 4; Final_2014.pdf, PDF p. 2, Section 1, Q1.3 |
+| 6 | mutex | Lecture 9, PDF pp. 8–9; Final_2017.pdf, PDF p. 5, Q3 |
+| 7 | increments | Lecture 9, PDF pp. 25–27; Final_2016.pdf, PDF p. 3, Q1.9 |
+| 8 | empty | Lecture 9, PDF pp. 10–12, 19–22; bb os.pdf, PDF p. 3, Q9 |
+| 9 | hold-and-wait | Lecture 10, PDF p. 5; bb os.pdf, PDF p. 5, Q16 |
+| 10 | safe | Lecture 10, PDF pp. 22–25; bb os.pdf, PDF p. 7, Q22 |
+| 11 | circular | Lecture 10, PDF p. 15; bb os.pdf, PDF pp. 6–7, Q20 |
+| 12 | main memory | Lecture 11, PDF pp. 21–23; bb os.pdf, PDF p. 8, Q25 |
+| 13 | interrupt | Lecture 11, PDF pp. 14–18; bb os.pdf, PDF p. 8, Q26 |
+| 14 | inode | Lecture 12, PDF pp. 16–18, 25; Final_2017.pdf, PDF p. 3, Multiple Choice Q8 |
+| 15 | fragmentation | Lecture 12, PDF pp. 21–22, 27; Final_2017.pdf, PDF p. 11, Q16 |
 
 ### V1 Part III
+
 
 - ข้อ 1: Reconstructed practice, not a verbatim past question. quiz-and-exam/final/Practice-final.pdf, physical PDF p.1 (printed p.13; handwritten 2568 recall, P5); lectures/Lecture10_ResourceAllocationAndDeadlock.pdf, PDF/slide pp.15–18; quiz-and-exam/final/FinalEXAM_OS_Part12_2564.pdf, PDF p.3 (earlier dining-philosophers question). The C declarations, initialization and POSIX addresses are normalized additions.
 - ข้อ 2: Reconstructed/explicit-assumption scenario, not a recovered past-exam problem. lectures/Lecture10_ResourceAllocationAndDeadlock.pdf, PDF/slide pp.14–15 (Coffman conditions and total ordering); quiz-and-exam/final/FinalEXAM_OS_Part12_2564.pdf, PDF p.5 (single-instance resource-allocation-graph analysis). The two-mutex code and interleaving are newly constructed for practice; slide 15's printed semaphore example is not this code.
@@ -121,7 +125,7 @@
 | 4 | Final_2016.pdf หน้า PDF 2, Question 1 ข้อย่อย 3; สำเนาเดียวกันใน OS_Final.pdf หน้า PDF 10 | adapted | A |
 | 5 | bb os.pdf, PDF p. 2, Q5 | adapted | B |
 | 6 | Final_2016.pdf หน้า PDF 3, Question 1 ข้อย่อย 9; สำเนาเดียวกันใน OS_Final.pdf หน้า PDF 11 | adapted | B |
-| 7 | bb os.pdf, PDF p. 3, Q8 | adapted | E |
+| 7 | bb os.pdf, PDF p. 3, Q8; ปรับ stem ให้ถามโครงสร้างเก็บผู้รอเพื่อมีคำตอบเดียว | adapted | D |
 | 8 | bb os.pdf, PDF p. 3, Q9 | adapted | D |
 | 9 | Final_2016.pdf หน้า PDF 2, Question 1 ข้อย่อย 6; สำเนาเดียวกันใน OS_Final.pdf หน้า PDF 10 | adapted | A |
 | 10 | bb os.pdf, PDF p. 4, Q11 | adapted | D |
@@ -132,7 +136,7 @@
 | 15 | bb os.pdf, PDF p. 5, Q16 | use_original | C |
 | 16 | bb os.pdf, PDF p. 5, 6, Q17 | adapted | A |
 | 17 | bb os.pdf, PDF p. 6, Q18 | adapted | D |
-| 18 | bb os.pdf, PDF p. 6, Q19 | use_original | C |
+| 18 | bb os.pdf, PDF p. 6, Q19; ระบุชัดว่าการตรวจ deadlock ตามด้วย recovery | adapted | C |
 | 19 | bb os.pdf, PDF p. 6, 7, Q20 | use_original | D |
 | 20 | bb os.pdf, PDF p. 7, Q21 | adapted | C |
 | 21 | bb os.pdf, PDF p. 7, Q22 | adapted | B |
@@ -141,37 +145,47 @@
 | 24 | Final_2016.pdf หน้า PDF 3, Question 1 ข้อย่อย 8; สำเนาเดียวกันใน OS_Final.pdf หน้า PDF 11 | adapted | D |
 | 25 | bb os.pdf, PDF p. 8, Q26 | adapted | A |
 | 26 | bb os.pdf, PDF p. 9, Q27 | use_original | D |
-| 27 | bb os.pdf, PDF p. 9, Q28 | adapted | B |
+| 27 | bb os.pdf, PDF p. 9, Q28; ระบุกรณีงานใกล้เข้ามาต่อเนื่อง | adapted | B |
 | 28 | bb os.pdf, PDF p. 9, Q29 | adapted | D |
 | 29 | bb os.pdf, PDF p. 9, 10, Q30 | adapted | E |
 | 30 | bb os.pdf, PDF p. 10, Q31 | use_original | A |
+| 31 | bb os.pdf, PDF pp. 2–3, Q6; แก้ primitive/lock และเงื่อนไข single-processor ตาม Lecture 8 | adapted | D |
 
-### V2 Part II
+### V2 Part II — Fill in the Blanks
 
-| ข้อ | โจทย์ในชุดฝึก | แหล่งและการปรับ | สถานะ |
-|---:|---|---|---|
-| 1 | What is the relationship between threads and processes? | Final_2014.pdf, PDF หน้า 1, ส่วนที่ 1 ข้อ 1.1; เปรียบเทียบ OS_Final.pdf, PDF หน้า 41, QUIZ before final 2020 ข้อ 1(a) | original |
-| 2 | What is a race condition? Give an example. | Final_2014.pdf, PDF หน้า 2, ส่วนที่ 1 ข้อ 1.2; โจทย์เดียวกันใน Final_2017.pdf, PDF หน้า 4 ข้อ 2 และคล้าย OS_Final.pdf, PDF หน้า 39 ข้อ 1.2 | original |
-| 3 | Which Pthreads function causes the calling thread to wait for a specified thread to terminate? | bb os.pdf, PDF หน้า 2, ข้อ 5 เดิมเป็นปรนัยถาม system call ที่ทำให้ main รอ child; ปรับเป็น short answer และใช้คำว่า Pthreads function ให้ตรง API | adapted |
-| 4 | Explain how Test-and-Set instruction can guarantee Mutual Exclusion. | OS_Final.pdf, PDF หน้า 41, QUIZ before final 2020 ข้อ 1(b); ซ้ำในหน้า 39 ข้อ 1.3 และมีคำตอบนักศึกษาต่อหน้า 40 | original |
-| 5 | Given that we can create user-level code to control access to critical sections, why is it important for an operating system to provide synchronization facilities such as semaphores in the kernel? | Final_2017.pdf, PDF หน้า 4, ข้อ 1; โจทย์ซ้ำใน Final_2016.pdf, PDF หน้า 4, Question 2 ข้อ 3 | original |
-| 6 | What is a semaphores? Describe how to implement a lock using semaphores. | Final_2014.pdf, PDF หน้า 2, ส่วนที่ 1 ข้อ 1.6 (คงไวยากรณ์ภาษาอังกฤษตามภาพ) | original |
-| 7 | Explain what is meant by starvation in the context of a solution to the mutual exclusion problem. | Final_2017.pdf, PDF หน้า 8, ข้อ 8 | original |
-| 8 | Name two requirements of a correct critical-section solution and briefly state what each guarantees. | Final_2014.pdf, PDF หน้า 2, ส่วนที่ 1 ข้อ 1.3 (ข้อสอบสแกน CPE334; ข้อเขียนในภาพเป็นคำตอบนักศึกษา); adapted: removed the parenthetical hint and specified the requested scope; selected for v2 to avoid repeating the four conditions already shown in Part I; ข้อความเดิม: “What are the requirements of any solution to the critical sections problem? Why are the requirements needed? (hints: mention at least two requirements)” | adapted |
-| 9 | Give one way to prevent deadlock in the Dining Philosophers problem. Which deadlock condition does it break? | FinalEXAM_OS_Part12_2564.pdf, PDF หน้า 3, Part2-2 และ OS_Final.pdf, PDF หน้า 36: โจทย์เดิมให้ป้องกัน deadlock ใน dining philosopher และอธิบายละเอียด; ย่อเป็นวิธีเดียวและเงื่อนไขที่ถูกทำลาย | adapted |
-| 10 | What is the difference between a safe state and an unsafe state in deadlock avoidance? | bb os.pdf, PDF หน้า 7, ข้อ 22 เดิมเป็นปรนัยเรื่อง Banker’s algorithm และมีข้อความเกี่ยวกับ safe/unsafe state; เรียบเรียงเป็น short answer | adapted |
-| 11 | Give one disk scheduling algorithm that can cause starvation. Briefly explain why. | bb os.pdf, PDF หน้า 9, ข้อ 28 เดิมเป็นปรนัยถาม algorithm ที่อาจเกิด starvation; เพิ่มคำถามเหตุผลสั้น ๆ. ดู Final_2014.pdf, PDF หน้า 5 ส่วนที่ 2 ข้อ 1.1 สำหรับ SPTF | adapted |
-| 12 | Compare I/O based on polling with interrupt-driven I/O. In what situation would you favor one technique over the other? | Final_2017.pdf, PDF หน้า 12, ข้อ 20; ข้อซ้ำใน Final_2016.pdf, PDF หน้า 8, ข้อ 5.2 | original |
-| 13 | Give a scenario where choosing a large filesystem block size might be a benefit; give an example where it might be of disadvantage. | Final_2017.pdf, PDF หน้า 11, ข้อ 16; โจทย์เดียวกันใน Final_2016.pdf, PDF หน้า 6, ข้อ 3.3 | original |
-| 14 | List the three file allocation techniques discussed in class. | Final_2017.pdf, PDF หน้า 12, ข้อ 18 | adapted |
-| 15 | What does FAT stand for? | bb os.pdf, PDF หน้า 10, ข้อ 31 เดิมเป็นปรนัย “Which file allocation method is FAT?”; นำตัวเลือกออกและปรับ wording เล็กน้อย; adapted: asks only for the acronym expansion so Part I does not reveal the short answer; ข้อความเดิม: “Which file allocation method is FAT based on?” | adapted |
+แต่ละข้อมีช่องว่างคำตอบหนึ่งช่องและมีค่า 1 คะแนนตามสัดส่วน 15 ข้อ/15 คะแนน. โจทย์ชุดนี้เป็นการย่อแนวคิดจากข้อสอบเก่าและสไลด์ให้เป็นคำตอบเติมคำ ไม่อ้างว่าเป็นข้อความต้นฉบับทุกข้อ.
+
+| ข้อ | คำตอบ | แหล่งเนื้อหา |
+|---:|---|---|
+| 1 | register | Lecture 7, PDF pp. 5–6, 29; Final_2014.pdf, PDF p. 1, Section 1, Q1.1 |
+| 2 | race | Lecture 7, PDF pp. 12–15; Final_2017.pdf, PDF p. 4, Q2 |
+| 3 | atomically | Lecture 8, PDF pp. 11–17; bb os.pdf, PDF pp. 2–3, Q6–Q7 |
+| 4 | spin | Lecture 8, PDF pp. 23–28; OS_Final.pdf, PDF p. 35, Part 2-1 Q4 |
+| 5 | progress | Lecture 8, PDF p. 4; Final_2014.pdf, PDF p. 2, Section 1, Q1.3 |
+| 6 | permits | Lecture 9, PDF pp. 25–27, 30; Final_2014.pdf, PDF p. 3, Section 1, Q1.8 |
+| 7 | mutex | Lecture 9, PDF pp. 8–9; Final_2017.pdf, PDF p. 5, Q3 |
+| 8 | pthread_cond_signal() | Lecture 9, PDF pp. 6–9; Final_2016.pdf, PDF p. 2, Q1.6 |
+| 9 | circular | Lecture 10, PDF p. 15; bb os.pdf, PDF pp. 6–7, Q20 |
+| 10 | unsafe | Lecture 10, PDF pp. 22–25; bb os.pdf, PDF p. 7, Q22 |
+| 11 | recovery | Lecture 10, PDF pp. 31–34; bb os.pdf, PDF p. 6, Q19 |
+| 12 | starvation | Lecture 11, PDF pp. 34–35; bb os.pdf, PDF p. 9, Q28 |
+| 13 | interrupt | Lecture 11, PDF pp. 14–18; bb os.pdf, PDF p. 8, Q26 |
+| 14 | File Allocation Table | Lecture 12, PDF pp. 22–25; bb os.pdf, PDF p. 10, Q31 |
+| 15 | link | Lecture 12, PDF pp. 16–18, 25; Final_2017.pdf, PDF p. 10, Q15 |
 
 ### V2 Part III
+
 
 - ข้อ 1: Reconstructed practice, not a verbatim past question. quiz-and-exam/final/Practice-final.pdf, PDF p.1 (handwritten recall of adding P5); lectures/Lecture10_ResourceAllocationAndDeadlock.pdf, PDF/slide pp.16–18 (loop, left-first deadlock, last philosopher reversed); quiz-and-exam/final/os-20final-20.pdf, PDF p.11 (past question and student-supplied alternative). The initial code is normalized from slide 17, not a recovered 2568 question.
 - ข้อ 2: Reconstructed practice, adapted from lectures/Lecture9_ConditionVariablesAndSemaphores.pdf, physical PDF pp.32–34 (printed slides 33–35: faulty code, empty-buffer trace, corrected order). quiz-and-exam/final/รวมข้อสอบเก่า.pdf, PDF p.15, contains a student-added copy of the faulty order as an example, not an official correction; its duplicate รวมข้อสอบเก่า_FINAL_OS.pdf has identical SHA-256. The circular-buffer helpers, initial values, finite driver assumptions and wording are explicit additions.
 
 ### รายการคำถามและช้อยส์ที่ปรับจาก bb os.pdf
+
+- ข้อฝึก 8 ของ v1/v2 ระบุความหมายของ `empty` (มีช่องว่างให้ใส่) และ `fill` (มีข้อมูลให้อ่าน) ไว้ใน stem เพื่อให้ตัวเลือกมีคำตอบเดียว
+- ข้อฝึก 11 คงคำว่า “continuous semaphore” ตามตัวเลือกใน `bb os.pdf` หน้า PDF 4; เป็นถ้อยคำจากต้นฉบับ ไม่ใช่ศัพท์มาตรฐานของ Lecture 9 และไม่เปลี่ยนคำตอบ E
+- ข้อฝึก 7 ของ v1/v2 ใช้ประเด็น lock waiting จาก bb os.pdf Q8 แต่เปลี่ยน stem ให้ถาม “โครงสร้างที่เก็บ blocked waiters” และปรับตัวเลือกให้คำตอบเดียวคือ waiting queue (D); ถ้อยคำเดิมเรื่อง “all supports” คลุมเครือว่า yield/park ลด cycles ได้ระดับใด
+- ข้อฝึก 18 ของ v1/v2 ขยายบริบทว่า detection เป็นวิธีที่ยอมให้เกิด deadlock แล้วตรวจ จากนั้นจึงต้องมี recovery; คงคำตอบ C
+- ข้อฝึก 31 ของ v1/v2 ดัดแปลง bb os.pdf Q6: แยก CAS primitive ออกจาก lock, ระบุว่า software test-and-set ที่ไม่ atomic เป็นตัวอย่างเฉพาะ, จำกัด interrupt disabling ไว้ที่ single processor และแก้ข้อ D ให้ทดสอบความเข้าใจ Peterson’s software solution; คำตอบเดียวคือ D
 
 - ข้อเดิม 1: ตัวเลือก E: “Only one process can be executed on a core of a processor at one time” → “Only one process can execute on a single logical processor at one time”. คำตอบที่บันทึก C; คำตอบข้อฝึก C
 - ข้อเดิม 2: ตัวเลือก C: “All threads share resource with in a process” → “Threads in the same process share its address space and other process-wide resources”; ตัวเลือก D: “OS also needs to context-switch threads” → “Kernel-level threads can be context-switched by the operating system”. คำตอบที่บันทึก A; คำตอบข้อฝึก A
@@ -195,7 +209,7 @@
 - ข้อเดิม 29: โจทย์เดิม: “Which Disk Scheduling Algorithms does sweeps from the outer to inner track and then back to the outer, again?” → ข้อฝึก: “Which Disk Scheduling Algorithm sweeps from one physical end of the disk to the other and then back, even if there is no request at an end?”. คำตอบที่บันทึก D; คำตอบข้อฝึก D
 - ข้อเดิม 30: ตัวเลือก A: “RAID 0 is stripping with no mirror” → “RAID 0 is striping with no mirror”; ตัวเลือก B: “RAID 1 is mirror with no stripping” → “RAID 1 is mirror with no striping”. คำตอบที่บันทึก E; คำตอบข้อฝึก E
 
-ทั้งสองชุดใช้ข้อ 2016 Q9 (semaphore arithmetic) แทนข้อ bb os หมายเลข 7 ที่มี LL/SC พร้อมบันทึกว่าอาจไม่ได้สอน, ข้อ 2016 Q8 (file allocation) แทนข้อ 25 ที่ stem ขาดหลังคำว่า “the” และข้อ 2017 Q8 (inode) แทนข้อ 23 ใน v2 เปลี่ยนเพิ่มสองข้อ: 2016 Q3 (compare-and-swap) แทน bb os ข้อ 4 และ 2016 Q6 (condition variables) แทนข้อ 10; ทั้งหมดเก็บต้นฉบับใน Reference โดยไม่เติม stem ข้อ 25 ที่หายไป v1 จึงใช้ข้อจาก bb os 27 ข้อและข้อเก่าจากแหล่งอื่น 3 ข้อ; v2 ใช้ 25 และ 5 ข้อตามลำดับ ข้อจากแหล่งอื่นมีตัวเลือก E ที่จัดเพิ่มและระบุไว้ในเฉลย; CAS เพิ่ม atomically ใน A และ inode ปรับ D ให้เป็นช่อง pointer ที่อาจว่าง
+ทั้งสองชุดใช้ข้อ 2016 Q9 (semaphore arithmetic) แทนข้อ bb os หมายเลข 7 ที่มี LL/SC พร้อมบันทึกว่าอาจไม่ได้สอน, ข้อ 2016 Q8 (file allocation) แทนข้อ 25 ที่ stem ขาดหลังคำว่า “the” และข้อ 2017 Q8 (inode) แทนข้อ 23 ใน v2 เปลี่ยนเพิ่มสองข้อ: 2016 Q3 (compare-and-swap) แทน bb os ข้อ 4 และ 2016 Q6 (condition variables) แทนข้อ 10; ทั้งหมดเก็บต้นฉบับใน Reference โดยไม่เติม stem ข้อ 25 ที่หายไป เมื่อรวม Q31 ที่เพิ่มจาก bb os.pdf Q6 แล้ว v1 ใช้ข้อจาก bb os.pdf 28 ข้อและข้อเก่าจากแหล่งอื่น 3 ข้อ; v2 ใช้ 26 และ 5 ข้อตามลำดับ ข้อจากแหล่งอื่นมีตัวเลือก E ที่จัดเพิ่มและระบุไว้ในเฉลย; CAS เพิ่ม atomically ใน A และ inode ปรับ D ให้เป็นช่อง pointer ที่อาจว่าง
 
 ### ข้อเก่าจากเอกสารอื่นและตัวเลือกที่จัดเพิ่ม
 
@@ -215,28 +229,27 @@
 
 เอกสารบางฉบับปี 2014, 2016 และ 2017 ระบุรหัส CPE334 บนหน้าปก จึงไม่สมมติว่ารหัสวิชาหรือผู้สอนตรงกับ CPE333 ปัจจุบัน
 
-## รูปแบบการสอบที่ยังไม่มีหลักฐานยืนยัน
+## ข้อมูลที่ยังไม่ระบุ
 
-จำนวนข้อ 30/15/2 เป็น blueprint สำหรับฝึกตาม Master Prompt ไม่ใช่ประกาศรูปแบบสอบจริง ไม่กำหนดคะแนน เวลาสอบ หรือวันที่สอบบนปก เพราะแหล่งที่ตรวจไม่มีข้อมูลยืนยัน
+ภาพคำชี้แจงล่าสุดกำหนดจำนวนหน้า จำนวนข้อ คะแนน และวิธีส่งคำตอบแล้ว; ใช้ข้อมูลนั้นแทน blueprint เก่าใน Master Prompt. ภาพไม่ได้ระบุวันหรือเวลาสอบ จึงปล่อยช่องบนปกว่าง. ส่วนโจทย์ Part III ข้อ 2 เป็น scenario ฝึกที่เรียบเรียงจาก Lecture 9 ไม่ใช่การอ้างว่าเป็นข้อสอบจริงที่ยืนยันแล้ว.
 
 ## การตรวจโค้ดและ trace
 
-ผู้ตรวจโค้ดแยกอิสระคอมไพล์ตรวจ syntax ของ snippets โจทย์และเฉลย 8 ชุดด้วย Apple clang โดยใช้ `-std=c11 -Wall -Wextra -Werror -pthread -fsyntax-only` และปิดเฉพาะ warning การเลิกใช้ API บน macOS
+ในการตรวจรอบนี้ ผู้ตรวจอิสระประกอบ code fragments จากข้อเขียนทั้ง 4 แบบและตรวจ syntax ด้วย Apple clang (`-std=c11 -Wall -Wextra -Werror -pthread -fsyntax-only`); ผ่านทั้งหมด. การตรวจรอบนี้ไม่ได้ link หรือรันโปรแกรม
 
-บน macOS เครื่องที่ใช้ `sem_init` สำหรับ unnamed POSIX semaphore ไม่รองรับ จึงใช้ harness ที่ปรับ semaphore เป็น named semaphore ผ่าน `sem_open` สำหรับการรัน ไม่อ้างว่าได้รัน `sem_init` แบบต้นฉบับบนเครื่องนี้โดยตรง ผลที่สังเกต: โค้ดแก้ philosopher 6 คน v1 และ v2 อย่างละ 60,000 รอบโดยไม่พบเพื่อนข้างเคียงกินพร้อมกัน; two-locks 40,000 critical sections โดยไม่ซ้อนกัน; bounded buffer 20,000 items เรียงลำดับถูกต้อง ส่วนโค้ดเดิมที่ตั้งใจให้เกิด deadlock ถูกบังคับ interleaving และหมดเวลาตามที่คาดในกรณี philosopher, two locks และ buffer ว่าง/เต็ม
+มีบันทึกผล runtime จากการตรวจรอบก่อน: บน macOS ที่ไม่รองรับ `sem_init` สำหรับ unnamed POSIX semaphore ใช้ harness ปรับเป็น named semaphore ผ่าน `sem_open` แทน. บันทึกดังกล่าวรายงานว่าโค้ดแก้ philosopher 6 คน v1/v2 อย่างละ 60,000 รอบไม่พบเพื่อนข้างเคียงกินพร้อมกัน; two-locks 40,000 critical sections ไม่ซ้อนกัน; bounded buffer 20,000 items เรียงลำดับถูกต้อง; และโค้ดตั้งใจให้ deadlock หมดเวลาตามคาดเมื่อบังคับ interleaving. อย่างไรก็ดี harness ไม่ได้รวมอยู่ในไฟล์ส่งมอบ จึงไม่ได้ทำซ้ำตัวเลขเหล่านี้ในรอบตรวจปัจจุบัน
 
-แบบจำลอง state-space จำกัดของวง fork ตรวจ P0–P4 แบบซ้ายก่อนทุกคนแล้วพบ deadlock 1 สถานะ; รุ่นกลับลำดับ P4 ไม่พบ deadlock ใน 242 states ที่เข้าถึงได้ สำหรับ 6 คน แบบซ้ายก่อนพบ 1 สถานะ ส่วนกลับ P5 หรือกลับ P4 ไม่พบใน 728 states ที่เข้าถึงได้ นี่เป็นผลภายใต้แบบจำลองที่กำหนดเท่านั้น ไม่รวม semaphore failure, cancellation หรือ resource อื่น และไม่ได้พิสูจน์ starvation freedom
+บันทึก state-space model จากรอบก่อน: วง fork ซ้ายก่อนทุกคนสำหรับ P0–P4 พบ deadlock 1 สถานะ; รุ่นกลับลำดับ P4 ไม่พบ deadlock ใน 242 states ที่เข้าถึงได้. สำหรับ 6 คน แบบซ้ายก่อนพบ 1 สถานะ ส่วนกลับ P5 หรือกลับ P4 ไม่พบใน 728 states ที่เข้าถึงได้. ผลนี้จำกัดอยู่ในแบบจำลองนั้น ไม่รวม semaphore failure, cancellation หรือ resource อื่น และไม่ได้พิสูจน์ starvation freedom
 
-โค้ด room semaphore ใน Coding Preparation ผ่านการตรวจ syntax แยกด้วย clang แต่ยังไม่ได้รัน harness สำหรับโค้ดเสริมชุดนี้
+โค้ด room semaphore ใน Coding Preparation ผ่านการตรวจ syntax แยกด้วย clang ตามบันทึกเดิม แต่ไม่มีผล harness ที่ทำซ้ำได้ในแพ็กเกจนี้
 
-## ตรวจแก้ตาม feedback และตรวจไฟล์ส่งมอบ — 30 พฤศจิกายน 2569
+## ตรวจตามคำชี้แจงล่าสุดและไฟล์ส่งมอบ — 1 ธันวาคม 2569
 
-- เทียบปกกับ `midterm/frontmatter/cover_CPE333_Midterm Exam.tex` และ PDF กลางภาค: จัดสองคอลัมน์ โลโก้ กล่องเผยแพร่ ช่องเลขที่นั่ง/วันที่/เวลา/กลุ่ม/ชุดสอบ กล่องชื่อสองแถว คำชี้แจง เงื่อนไข หมายเหตุ และกรอบลายเซ็นตามแม่แบบ; ใช้ปกภาษาไทยและเว้นวัน/เวลาไว้เพราะไม่มีข้อมูลสอบจริง
-- ทำเครื่องหมายเผยแพร่ได้สำหรับ mock exam ที่เผยแพร่ใน repo แล้ว; ข้อความท้ายปกระบุว่าเป็นข้อสอบจำลองและช่องลงนามเป็นเพียงแม่แบบ ไม่อ้างการรับรองจากคณะกรรมการ
-- หัว Name/Student ID เทียบแล้วมีตำแหน่งและเส้นกรอกตรงกับกลางภาค; ปรับ footer ให้ใช้ TH Sarabun ตัวเล็ก ตัวเอียง ชื่อข้อสอบด้านซ้ายและ `หน้าที่ X/11` ด้านขวา พร้อมระบุชุด v1/v2
-- ตัวเลือกปรนัยเป็นแนวตั้ง (a)–(e) ตามรูปแบบกลางภาค และมีคำสั่งวงคำตอบหนึ่งข้อ; short answer ทั้ง 15 ข้อของแต่ละชุดไม่มีเส้นคำตอบ เว้นพื้นที่ว่างหลังโจทย์สำหรับเขียน โดยกระจายเป็นหน้า 7–8
-- ทวน Part III กับ Master Prompt และ source map โดยผู้ตรวจอิสระ: v1 ข้อ 1 เพิ่ม P5 บนโค้ดที่กลับลำดับ philosopher คนสุดท้าย; แก้คำสั่งโจทย์ให้แยกชัดว่า P0–P3 หยิบซ้ายก่อน ส่วน P4 เดิมเป็นคนสุดท้ายและหยิบขวาก่อน; หลังเพิ่ม 6 คน P5 เป็นคนสุดท้าย. v2 ข้อ 1 เริ่มจากวง deadlock แบบทุกคนหยิบซ้ายก่อนแล้วเพิ่ม P5; ข้อ 2 เป็นการแก้ deadlock ด้วย multiple locks (v1) และลำดับ semaphore ของ bounded buffer (v2). ระบุเงื่อนไข, trace, แก้โค้ดเต็ม และขอบเขต starvation/progress ในเฉลย โดยระบุชัดว่าเป็นโจทย์สร้างใหม่/ดัดแปลง ไม่ใช่โจทย์ปี 2568 ฉบับเต็ม
-- ตรวจไฟล์ PDF ใหม่จาก LaTeX: ข้อสอบ v1/v2 ชุดละ 11 หน้า, เฉลย 20/22 หน้า, คลังข้อสอบอ้างอิง 19 หน้า และ Coding Preparation 3 หน้า ทุกไฟล์ A4; ฟอนต์ TH Sarabun New ฝังใน PDF. หน้าแรกเป็นปก; หน้าเนื้อหาแสดง `หน้าที่ 2/11` ถึง `หน้าที่ 11/11`; หน้าท้ายเว้นไว้ทด
-- ตรวจโครงสร้างซ้ำ: แต่ละชุดมีปรนัย 30 ข้อ ตัวเลือกห้าตัวเลือกต่อข้อ, short answer 15 ข้อ และ coding 2 ข้อ; ตรวจภาพปก v1/v2 หน้า MCQ และหน้า short answer หลังเรนเดอร์ใหม่
-- PDF ทั้ง 6 รายการใน `output/pdf/` ตรงกับไฟล์จากการคอมไพล์ `source/build/` แบบ byte-for-byte
-- ZIP มี 30 ไฟล์ รวม README, Source Map, PDF ทั้ง 6 รายการ และ LaTeX/ฟอนต์/โลโก้ที่ต้องใช้ build ใหม่; ไม่รวม `source/build/`, log หรือไฟล์ต้นฉบับข้อสอบที่ใช้เป็นแหล่งอ้างอิง. `unzip -t` และการแตก ZIP เพื่อรัน `./source/build.sh all` ผ่าน; ได้ PDF ตามจำนวนหน้าข้างต้นและ log รอบสุดท้ายไม่มี LaTeX warning/error
+- ปกคงโครงเดิมของ mock กลางภาค: กล่องเผยแพร่ โลโก้ สองคอลัมน์ กล่องข้อมูลนักศึกษา และกรอบลายเซ็น; แก้ข้อความจำนวนข้อ คะแนน วิธีส่งคำตอบ และเงื่อนไขตามภาพล่าสุด. ตั้งช่องเผยแพร่เป็น “ไม่อนุญาต” ตามรูปแบบที่ผู้ใช้เคยกำหนด. วันที่/เวลายังเว้นว่างเพราะภาพไม่ได้ระบุ
+- ปกแสดง 11 หน้า รวมปก, 50 คะแนน, Part I 31 ข้อ/15 คะแนน, Part II 15 ข้อ/15 คะแนน และ Part III 2 ข้อ/20 คะแนน; คำชี้แจงระบุ Part I ใช้กระดาษคำตอบแยก, Parts II–III เขียนในเล่ม และให้กรอกชื่อ/รหัสทุกแผ่น
+- เงื่อนไขบนปกตรงภาพ: อนุญาตเครื่องคิดเลขรุ่นและยี่ห้อที่มหาวิทยาลัยกำหนด; ห้ามนำเอกสารเข้าห้องสอบ. คงข้อความว่าเป็นข้อสอบจำลองและไม่แสดงการรับรองอย่างเป็นทางการ
+- แต่ละชุดมี 31 MCQ ตัวเลือกแนวตั้ง 5 ตัวเลือกต่อข้อ, 15 fill-in ที่มีช่องตอบในบรรทัดเดียว และโจทย์เขียน 2 ข้อ. ทั้งสองโจทย์ Part III มีหน้าคำถามพร้อม code และหน้าว่างสำหรับเขียน/แสดงวิธีทำแยกหลังโจทย์. หน้ากระดาษคำตอบ Part III มี Name/Student ID ด้วย
+- ตรวจเฉลยให้สอดคล้องกับจำนวนข้อและ prompts ใหม่: 31 วิเคราะห์ตัวเลือกครบ A–E, 15 คำตอบเติมคำพร้อมคำอธิบาย/แหล่งที่มา, 2 เฉลยวิธีทำละเอียด. แก้เฉลย V1 Part II ข้อ 14 เป็น `inode` และ V2 Part II ข้อ 9 เป็น `circular` ให้ตรงกับช่องว่าง; คะแนนรวม Part III แสดงเป็น 20 โดยไม่เดาคะแนนย่อยต่อข้อ
+- ตรวจขอบเขตกับ Lecture 7–12: Part I–III ครอบคลุม threads/races/locks, synchronization, deadlock, I/O/storage และ file systems. ไม่ใช้ LL/SC เป็นคำถามเพราะมีบันทึกใน Lecture 8 ว่าไม่สอน; ข้อที่เดิมมีคำตอบกำกวมได้รับเงื่อนไขหรือ stem ที่แคบลง เช่น lock wait queue, deadlock detection/recovery และ bounded-buffer signal
+- โจทย์เพิ่มและคำตอบของ Part III ยังคง assumptions ให้ครบเรื่องจำนวน fork/IDs, lock order, semaphore fairness, bounded-buffer initial state และ scheduling; โจทย์เหล่านี้ระบุว่า reconstructed/practice ไม่ใช่โจทย์ปีเก่าที่ถอดได้ครบ. ระบุว่า driver เรียก helper ผ่าน Pthreads entry wrapper เพื่อไม่สื่อว่า helper signatures เป็น callback ของ `pthread_create` โดยตรง
+- Build ล่าสุดผ่านและได้ 11 หน้าใน v1/v2: หน้า 1 ปก, หน้า 2–6 ปรนัย (แบ่งข้อ 1–6, 7–12, 13–18, 19–24, 25–31), หน้า 7 เติมคำ, หน้า 8 โจทย์อัตนัยข้อ 1, หน้า 9 พื้นที่เขียน, หน้า 10 โจทย์ข้อ 2 และหน้า 11 พื้นที่เขียน. ตรวจภาพปก, หน้าเติมคำ, โจทย์/โค้ด และหน้าพื้นที่เขียนแล้ว; Header Name/Student ID และ footer หน้าที่ X/11 แสดงบนหน้า 2–11

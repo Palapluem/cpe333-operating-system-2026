@@ -1,8 +1,8 @@
 % เนื้อหาโจทย์สำหรับ v2
-\sectiontitle{Part I: Multiple Choice (30 questions)}
-\noindent Circle the one correct answer in each question.\par\smallskip
-\begingroup\small
-\begin{questions}\setlength{\itemsep}{0.08cm}
+\sectiontitle{Part I: Multiple Choice (31 questions)}
+\noindent Mark your answers on the provided answer sheet.\par\smallskip
+\begingroup\fontsize{10}{11}\selectfont
+\begin{questions}\setlength{\itemsep}{0.02cm}
 \question \begin{minipage}[t]{\linewidth}
 What is not true about concurrency?
 \begin{verticalchoices}
@@ -56,18 +56,19 @@ At a particular time of computation, the value of a counting semaphore is 7. The
 \item 7
 \item 12
 \item 22
-\end{verticalchoices}\end{minipage}
+\end{verticalchoices}\end{minipage}\newpage
+
 \question \begin{minipage}[t]{\linewidth}
-Which choice lists all the shown software approaches that can help reduce wasted CPU cycles while waiting for a lock?
+Which mechanism keeps blocked lock waiters in a structure so an unlock operation can wake an appropriate waiter?
 \begin{verticalchoices}
 \item Sleep instead of spin
 \item Yield system call
 \item Park when the lock is unavailable
-\item Use a waiting queue with blocking for lock requests
-\item All are software supports to solve wasting cycles
+\item Use a waiting queue for lock requests
+\item All are software supports for reducing wasted CPU cycles
 \end{verticalchoices}\end{minipage}
 \question \begin{minipage}[t]{\linewidth}
-In a bounded-buffer solution using a mutex and two condition variables named empty and fill, which statement is not true?
+Assume `empty` means a slot is available and `fill` means an item is available. In a bounded-buffer solution with a mutex and these two condition variables, which statement is not true?
 \begin{verticalchoices}
 \item A single-condition-variable version using signal can fail
 \item When the buffer is full, the producer waits on the empty condition variable
@@ -85,7 +86,7 @@ Condition variables support these operations:
 \item Lock / unlock a mutex
 \end{verticalchoices}\end{minipage}
 \question \begin{minipage}[t]{\linewidth}
-Which condition-variable signal does the consumer call after it consumes an item in the bounded-buffer pseudocode?
+In the Lecture 9 bounded-buffer pseudocode, after removing an item, which condition variable does the consumer signal?
 \begin{verticalchoices}
 \item mutex\_lock(\&mutex)
 \item mutex\_unlock(\&mutex)
@@ -110,7 +111,8 @@ Which statement is not true?
 \item A process needs to hold a resource while using it
 \item When a process finish the task, resources can be released
 \item A process can hold a processor while it is executing
-\end{verticalchoices}\end{minipage}
+\end{verticalchoices}\end{minipage}\newpage
+
 \question \begin{minipage}[t]{\linewidth}
 Which problem involving processes waiting indefinitely for resources held by one another can be caused by resource allocation?
 \begin{verticalchoices}
@@ -141,14 +143,14 @@ What is not the four conditions of deadlock?
 \question \begin{minipage}[t]{\linewidth}
 Which condition is necessary, but not sufficient in general, for a resource-allocation deadlock?
 \begin{verticalchoices}
-\item Resource allocation graph has circle
+\item Resource allocation graph has a cycle
 \item Banker algorithm is in a safe state
 \item There is no resource in holding
 \item Resource can be preempted
 \item Resource allocation graph has no circle
 \end{verticalchoices}\end{minipage}
 \question \begin{minipage}[t]{\linewidth}
-Which choice lists all of the following deadlock management methods that prevent deadlock?
+Which choice includes both deadlock management methods that prevent deadlock before it occurs?
 \begin{verticalchoices}
 \item Prevention
 \item Avoidance
@@ -157,14 +159,15 @@ Which choice lists all of the following deadlock management methods that prevent
 \item Deadlock will occur in all management
 \end{verticalchoices}\end{minipage}
 \question \begin{minipage}[t]{\linewidth}
-Which deadlock management needs recovery?
+Which deadlock strategy detects a deadlock and therefore relies on a recovery step afterward?
 \begin{verticalchoices}
 \item Prevention
 \item Avoidance
 \item Detection
 \item Both prevention and avoidance
 \item All managements need recovery scheme
-\end{verticalchoices}\end{minipage}
+\end{verticalchoices}\end{minipage}\newpage
+
 \question \begin{minipage}[t]{\linewidth}
 Which problem does requesting resource in increasing order would solve?
 \begin{verticalchoices}
@@ -218,7 +221,8 @@ Which of the following lists the file-allocation methods?
 \item Indexed allocation
 \item All of the above
 \item Shortest-seek-time-first (SSTF) disk scheduling
-\end{verticalchoices}\end{minipage}
+\end{verticalchoices}\end{minipage}\newpage
+
 \question \begin{minipage}[t]{\linewidth}
 Which statement is not true?
 \begin{verticalchoices}
@@ -238,7 +242,7 @@ Which layer knows how to read and write specific block of device?
 \item All layers can directly read and write blocks on device
 \end{verticalchoices}\end{minipage}
 \question \begin{minipage}[t]{\linewidth}
-Which Disk Scheduling Algorithm might cause starvation? Assume SCAN and LOOK complete each sweep despite new requests arriving.
+Which disk scheduling algorithm can starve a request if closer requests continue to arrive? Assume SCAN and LOOK complete each sweep.
 \begin{verticalchoices}
 \item FCFS
 \item SSTF
@@ -273,33 +277,42 @@ Which file allocation method is FAT?
 \item Multi-level indexed allocation
 \item Combined scheme
 \end{verticalchoices}\end{minipage}
+\question \begin{minipage}[t]{\linewidth}
+Which statement is not true about locks?
+\begin{verticalchoices}
+\item Compare-and-swap can build a hardware-supported lock
+\item A spin lock wastes CPU cycles while waiting
+\item The lecture’s non-atomic software test-and-set does not ensure mutual exclusion
+\item Software alone cannot implement a correct lock
+\item Disabling interrupts can provide mutual exclusion on one processor
+\end{verticalchoices}\end{minipage}
 \end{questions}\endgroup\newpage
-\sectiontitle{Part II: Short Answer (15 questions)}
+\sectiontitle{Part II: Fill in the Blanks (15 questions)}
+\noindent Write one answer in each blank.\par\smallskip
 \begingroup\small
-\begin{questions}\setcounter{question}{30}\renewcommand{\thequestion}{\number\numexpr\value{question}-30\relax}
-\question What is the relationship between threads and processes?\par\vspace{2\baselineskip}
-\question What is a race condition? Give an example.\par\vspace{2\baselineskip}
-\question Which Pthreads function causes the calling thread to wait for a specified thread to terminate?\par\vspace{2\baselineskip}
-\question Explain how Test-and-Set instruction can guarantee Mutual Exclusion.\par\vspace{2\baselineskip}
-\question Given that we can create user-level code to control access to critical sections, why is it important for an operating system to provide synchronization facilities such as semaphores in the kernel?\par\vspace{2\baselineskip}
-\question What is a semaphores? Describe how to implement a lock using semaphores.\par\vspace{2\baselineskip}
-\question Explain what is meant by starvation in the context of a solution to the mutual exclusion problem.\par\vspace{2\baselineskip}
-\question Name two requirements of a correct critical-section solution and briefly state what each guarantees.\par\vspace{2\baselineskip}
-\newpage
-\question Give one way to prevent deadlock in the Dining Philosophers problem. Which deadlock condition does it break?\par\vspace{2\baselineskip}
-\question What is the difference between a safe state and an unsafe state in deadlock avoidance?\par\vspace{2\baselineskip}
-\question Give one disk scheduling algorithm that can cause starvation. Briefly explain why.\par\vspace{2\baselineskip}
-\question Compare I/O based on polling with interrupt-driven I/O. In what situation would you favor one technique over the other?\par\vspace{2\baselineskip}
-\question Give a scenario where choosing a large filesystem block size might be a benefit; give an example where it might be of disadvantage.\par\vspace{2\baselineskip}
-\question List the three file allocation techniques discussed in class.\par\vspace{2\baselineskip}
-\question What does FAT stand for?\par\vspace{2\baselineskip}
+\begin{questions}\setcounter{question}{31}\renewcommand{\thequestion}{\number\numexpr\value{question}-31\relax}\setlength{\itemsep}{0.1cm}
+\question Each thread has its own program counter and \makebox[3cm]{\hrulefill} state.
+\question A timing-dependent result from concurrent operations on shared data is a \makebox[3cm]{\hrulefill} condition.
+\question Hardware primitives used to protect lock operations are guaranteed to execute \makebox[4cm]{\hrulefill}.
+\question A lock that repeatedly checks availability uses \makebox[3cm]{\hrulefill} waiting.
+\question The critical-section rule that selection is not postponed indefinitely when the section is free is \makebox[2cm]{\hrulefill}.
+\question A counting semaphore initialized to 3 can represent three available \makebox[3cm]{\hrulefill} for identical resources.
+\question A condition-variable wait releases and reacquires the associated \makebox[3cm]{\hrulefill}.
+\question The POSIX function that wakes one condition-variable waiter is \makebox[4.4cm]{\hrulefill}.
+\question A global resource order breaks the \makebox[3cm]{\hrulefill}-wait condition.
+\question A state with no safe sequence is \makebox[3cm]{\hrulefill}; deadlock has not necessarily occurred.
+\question Terminating one or more processes is a deadlock \makebox[3cm]{\hrulefill} method.
+\question SSTF may cause \makebox[3cm]{\hrulefill} if closer requests repeatedly bypass a distant request.
+\question Interrupt-driven I/O notifies the processor with an \makebox[3cm]{\hrulefill}.
+\question FAT stands for \makebox[4cm]{\hrulefill}.
+\question A hard link increases the inode’s \makebox[3cm]{\hrulefill} count.
 \end{questions}\endgroup\newpage
-\sectiontitle{Part III: Coding (2 questions)}
+\sectiontitle{Part III: Written Questions (2 questions)}
 \begingroup\small\lstset{basicstyle=\codefont\fontsize{9.5}{10.5}\selectfont,aboveskip=0pt,belowskip=0pt}
-\begin{questions}\setcounter{question}{45}\renewcommand{\thequestion}{\number\numexpr\value{question}-45\relax}
+\begin{questions}\setcounter{question}{46}\renewcommand{\thequestion}{\number\numexpr\value{question}-46\relax}
 \question Dining Philosophers: Adding P5 to a Different Implementation\par
 \par\smallskip
-Five philosophers P0–P4 use the following code and one binary semaphore per fork, initially 1. A separate driver calls init\_forks() once and creates a thread for each philosopher ID. The functions think(p) and eat(p) are supplied elsewhere.\par
+Five philosophers P0–P4 use the following code and one binary semaphore per fork, initially 1. A separate driver calls init\_forks() once and creates a thread for each philosopher ID, invoking philosopher(p) through a valid POSIX thread entry wrapper. The functions think(p) and eat(p) are supplied elsewhere.\par
 \par\smallskip
 First, show an execution sequence in which the five-philosopher code deadlocks. Then insert P5 between P4 and P0 and add f5, giving six philosophers and six forks. Modify the complete code and describe any necessary driver change so that all six philosophers can use the table without fork deadlock. Explain how your solution treats the wraparound at P5 and whether it also guarantees starvation freedom.\par
 \noindent\textit{Assumptions: Assume semaphore calls succeed, no thread is cancelled, think() and eat() return in finite time, and no other resources are acquired while holding forks. A runnable thread holding a fork is eventually scheduled; semaphore fairness is not assumed.}\par\smallskip
@@ -362,9 +375,12 @@ void philosopher(int p) {
 \end{lstlisting}
 \end{minipage}\par
 \newpage
+\noindent\sectiontitle{Question 1: Answer and Working Space}
+\null\vfill
+\newpage
 \question Producer–Consumer with a Bounded Buffer\par
 \par\smallskip
-A system has one producer thread and one consumer thread using a circular buffer of CAPACITY = 3 integers. The buffer is initially empty. init\_buffer() is called exactly once before the threads start. The producer repeatedly calls producer(item); the consumer repeatedly calls consumer(). The driver, not shown, supplies items and uses returned values. The helper functions put() and get() are called only while mutex is held.\par
+A system has one producer thread and one consumer thread using a circular buffer of CAPACITY = 3 integers. The buffer is initially empty. init\_buffer() is called exactly once before the threads start. The producer repeatedly calls producer(item); the consumer repeatedly calls consumer(). The driver, not shown, supplies items and uses returned values, calling these helpers through valid POSIX thread entry wrappers. The helper functions put() and get() are called only while mutex is held.\par
 \par\smallskip
 Using the code below, give a sequence that causes deadlock when the consumer runs first on the empty buffer. Also explain the analogous situation when the buffer is full. Modify the complete producer and consumer code to prevent these deadlocks while preserving correct buffer synchronization. State what can and cannot be concluded about progress and starvation.\par
 \noindent\textit{Assumptions: Assume all semaphore calls succeed, no cancellation occurs, and put()/get() finish while mutex is held. The driver supplies compatible producer/consumer operations; a runnable mutex holder is eventually scheduled. Semaphore fairness is not assumed.}\par\smallskip
@@ -430,5 +446,7 @@ int consumer(void) {
 }
 \end{lstlisting}
 \end{minipage}\par
+\newpage
+\noindent\sectiontitle{Question 2: Answer and Working Space}
+\null\vfill
 \end{questions}\endgroup
-\newpage\null\vfill

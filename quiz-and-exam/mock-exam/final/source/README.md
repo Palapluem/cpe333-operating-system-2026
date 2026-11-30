@@ -1,15 +1,19 @@
 # CPE333 Mock Final: LaTeX source
 
-ต้นฉบับข้อสอบฝึกสองชุด ชุดละ 30 ข้อปรนัย 15 ข้อตอบสั้น และ 2 ข้อเขียนโค้ด รูปแบบจำนวนข้อใช้เป็นแนวฝึกตาม Master Prompt และยังไม่ใช่ประกาศสอบทางการ
+ต้นฉบับข้อสอบฝึก 2 ชุด ชุดละ 11 หน้า รวมปก และ 50 คะแนน ตามคำชี้แจงล่าสุดที่ผู้ใช้ให้:
+
+- Part I: 31 Multiple Choice questions, 15 points; responses go on a separate answer sheet.
+- Part II: 15 Fill-in-the-Blank questions, 15 points; blanks are in the booklet.
+- Part III: 2 Written Questions, 20 points; each prompt is followed by a blank answer/work page in the booklet.
 
 | เนื้อหา | ชุด v1 | ชุด v2 |
 |---|---|---|
 | ข้อสอบ | `chapters/questions-v1.tex` | `chapters/questions-v2.tex` |
 | เฉลย | `solutions/answers-v1.tex` | `solutions/answers-v2.tex` |
 
-ปกอยู่ใน `frontmatter/cover.tex` เนื้อหาข้อสอบและเฉลยใช้การตั้งค่าร่วมใน `shared-layout.tex` ส่วน `main.tex` รวม PDF ปกกับเนื้อหาด้วย `\includepdf` ตามโครง Midterm เลขหน้าคำนวณอัตโนมัติ
+ปกอยู่ใน `frontmatter/cover.tex` และคงโครงจากแม่แบบกลางภาค. เนื้อหาข้อสอบและเฉลยใช้ `shared-layout.tex`; `main.tex` รวมปกกับเนื้อหา. วันและเวลาสอบเว้นว่างไว้ เนื่องจากคำชี้แจงล่าสุดไม่ได้ระบุค่า.
 
-คลังข้อสอบเก่าและเอกสารเตรียมโค้ดอยู่ที่ `solutions/reference-content.tex` และ `solutions/coding-prep-content.tex` ตามลำดับ แหล่งที่มาของแต่ละข้อและรายการเปลี่ยนถ้อยคำอยู่ที่ `../Source_Map_and_QA.md`
+คลังข้อสอบเก่าและเอกสารเตรียมโค้ดอยู่ที่ `solutions/reference-content.tex` และ `solutions/coding-prep-content.tex`. แหล่งที่มารายข้อและผลตรวจอยู่ใน `../Source_Map_and_QA.md`.
 
 ## สร้าง PDF
 
@@ -19,6 +23,6 @@
 ./build.sh all
 ```
 
-หากต้องการเฉพาะบางไฟล์ ใช้ `./build.sh v1`, `./build.sh v2`, `./build.sh reference` หรือ `./build.sh coding` ผลอยู่ใน `build/` แยกตามชื่อชุด สคริปต์คอมไพล์ซ้ำเพื่อให้เลขหน้าอ้างอิงถูกต้อง
+สำหรับไฟล์เดียว ใช้ `./build.sh v1`, `./build.sh v2`, `./build.sh reference` หรือ `./build.sh coding`. ผลคอมไพล์อยู่ใน `build/`. สคริปต์คอมไพล์ซ้ำเพื่อให้เลขหน้าอ้างอิงครบ.
 
-ฟอนต์ TH Sarabun New ทั้งสี่น้ำหนักอยู่ใน `fonts/` และโลโก้เวกเตอร์อยู่ใน `images/` จึงย้าย `source/` ไปคอมไพล์ที่เครื่องอื่นได้โดยไม่ต้องติดตั้งฟอนต์ไทยเพิ่ม ฟอนต์โค้ด Latin Modern Mono มากับ TeX Live ปกติ
+ฟอนต์ TH Sarabun New ทั้งสี่น้ำหนักและโลโก้เวกเตอร์อยู่ใน `source/` จึงย้ายต้นฉบับไปคอมไพล์ที่เครื่องอื่นได้.
