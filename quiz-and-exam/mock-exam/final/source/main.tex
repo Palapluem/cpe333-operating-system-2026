@@ -1,0 +1,10 @@
+% Build from the source directory; build.sh supplies v1 or v2.
+\providecommand{\examvariant}{v1}
+\documentclass[a4paper]{article}
+\usepackage{pdfpages}
+\usepackage[margin=0cm]{geometry}
+
+\begin{document}
+\includepdf[pages=-,fitpaper=true]{build/\examvariant/cover.pdf}
+\includepdf[pages=-,fitpaper=true]{build/\examvariant/exam.pdf}
+\end{document}

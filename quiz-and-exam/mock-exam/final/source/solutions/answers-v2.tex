@@ -1,0 +1,499 @@
+% เฉลยและที่มาสำหรับ v2
+\sectiontitle{Part I: Multiple Choice}
+\noindent เฉลยนี้แยกจากคำตอบที่นักศึกษารุ่นก่อนบันทึกไว้ และให้เหตุผลตามเงื่อนไขของข้อฝึก\par\medskip
+\begin{enumerate}[leftmargin=*,itemsep=0.25em]
+\item \textbf{What is not true about concurrency?}\par
+\textbf{คำตอบที่ตรวจแล้ว: }(C) Memory of a process cannot be shared with other processes\par
+\noindent (A) จริงได้: ต่าง process ทำงานพร้อมกันบนคนละ core ได้\par
+\noindent (B) จริงได้: threads อาจทำงานพร้อมกันบนหลาย core\par
+\noindent (C) เท็จ: processes แชร์หน่วยความจำผ่าน shared memory/mapping ได้ จึงเป็นคำตอบที่จดไว้\par
+\noindent (D) จริง: การเข้าถึง shared resource อาจทำให้เกิด race ได้\par
+\noindent (E) จริงภายใต้แบบจำลอง logical processor: หนึ่ง logical processor ทำงานหนึ่ง execution context ณ เวลาเดียวกัน; physical core อาจมีหลาย logical processors\par
+\textbf{ข้อสังเกต: }ปรับถ้อยคำจากต้นฉบับ; ดูรายละเอียดใน Source Map and QA\par
+\textit{Source: bb os.pdf, PDF p. 1, Q1; Lecture 7, physical PDF pp. 3, 5, 12–15}\par\smallskip
+\item \textbf{What is not true about thread?}\par
+\textbf{คำตอบที่ตรวจแล้ว: }(A) Each thread has separate address spaces\par
+\noindent (A) เท็จในบริบท threads ภายใน process เดียว: ใช้ address space ร่วมกัน\par
+\noindent (B) จริง: แต่ละ thread มี program counter ของตน\par
+\noindent (C) จริง: threads ภายใน process เดียวกันใช้ address space และ process-wide resources ร่วมกัน แต่แต่ละ thread ยังมี stack และ register state ของตน\par
+\noindent (D) จริงสำหรับ kernel-level threads; user-level threads อาจถูกสลับโดย runtime โดย kernel ไม่เห็นการสลับแต่ละครั้ง\par
+\noindent (E) จริง: แชร์ข้อมูลใน address space แต่มี stack แยกตาม thread\par
+\textbf{ข้อสังเกต: }ปรับถ้อยคำจากต้นฉบับ; ดูรายละเอียดใน Source Map and QA\par
+\textit{Source: bb os.pdf, PDF p. 1, Q2; Lecture 7, physical PDF pp. 3, 5–6, 29}\par\smallskip
+\item \textbf{What is not true about race condition?}\par
+\textbf{คำตอบที่ตรวจแล้ว: }(C) Race condition makes process runs faster\par
+\noindent (A) จริง: mutex เป็นวิธีหนึ่งที่ช่วยป้องกัน race เมื่อใช้อย่างถูกต้อง\par
+\noindent (B) จริงเมื่อหมายถึงให้เข้าได้ไม่เกินหนึ่ง thread ในเวลาเดียวกัน\par
+\noindent (C) เท็จ: race เป็นผลลัพธ์ที่ขึ้นกับ timing ไม่ได้ทำให้เร็วขึ้นโดยเป็นคุณสมบัติ\par
+\noindent (D) จริง: การใช้ shared resource ที่ขาด synchronization อาจเกิด race\par
+\noindent (E) จริงตามเงื่อนไขว่า access ทั้งหมดถูก synchronize อย่างถูกต้อง; เพียงมี CPU core เดียวไม่พอ\par
+\textbf{ข้อสังเกต: }ปรับถ้อยคำจากต้นฉบับ; ดูรายละเอียดใน Source Map and QA\par
+\textit{Source: bb os.pdf, PDF p. 1, Q3; Lecture 7, physical PDF pp. 12–15}\par\smallskip
+\item \textbf{A compare-and-swap instruction allows you to:}\par
+\textbf{คำตอบที่ตรวจแล้ว: }(A) Atomically modify a memory location only if its contents match a given value.\par
+\noindent (A) ถูก CAS เปรียบเทียบค่าปัจจุบันกับ expected แล้วเขียนค่าใหม่เฉพาะเมื่อเท่ากัน โดยทำเป็น atomic operation\par
+\noindent (B) ผิด CAS ไม่ได้สลับค่าระหว่างหน่วยความจำสองตำแหน่งเพียงเพราะค่าต่างกัน\par
+\noindent (C) ผิด เงื่อนไขของ CAS คือค่าปัจจุบันตรง expected ไม่ใช่การสลับสองตำแหน่งเมื่อ lock ยังไม่ถูกตั้ง\par
+\noindent (D) ผิด การตั้ง lock ไม่ใช่นิยามของการสลับข้อมูลสองตำแหน่งด้วย CAS\par
+\noindent (E) ผิดและเป็นตัวเลือกที่เพิ่มเอง การเขียนค่าใหม่โดยไม่สนผลเปรียบเทียบเป็นพฤติกรรมแบบ exchange ไม่ใช่ CAS\par
+\textbf{ข้อสังเกต: }สำเนาวง b สีน้ำเงิน แต่ Lecture 8 หน้า PDF 16–17 ระบุชัดว่าคำตอบเชิงเทคนิคคือ a; recorded\_answer คือรอยวง ไม่ใช่เฉลยทางการ. โจทย์และ a–d คงคำเดิม เพิ่ม e เอง จึงเป็นข้อ adapted ไม่ใช่ verbatim ทั้งข้อ. ใช้ทดแทนหัวข้อ lock ของ bb os ข้อ 6 หน้า PDF 2 ได้. ดู https://pages.cs.wisc.edu/\textasciitilde{}remzi/OSFEP/threads-locks.pdf ปกข้อสอบเก่าระบุรหัส CPE334 Operating Systems; เทียบหัวข้อกับสไลด์ CPE333 Lecture 7–12 โดยไม่ได้ยืนยันสถานะการเทียบรหัสวิชาอย่างเป็นทางการ. เพิ่มตัวเลือก E สำหรับชุดฝึก; ต้นฉบับแหล่งนี้มีตัวเลือก A–D; เพิ่ม atomically ใน A เพื่อระบุคุณสมบัติของ compare-and-swap\par
+\textit{Source: Final\_2016.pdf หน้า PDF 2, Question 1 ข้อย่อย 3; สำเนาเดียวกันใน OS\_Final.pdf หน้า PDF 10; Lecture 8: Locks Mechanism, หน้า PDF 16–17}\par\smallskip
+\item \textbf{Which Pthreads function causes the main thread to wait for a child thread to terminate?}\par
+\textbf{คำตอบที่ตรวจแล้ว: }(B) pthread\_join\par
+\noindent (A) ไม่ใช่: รอ condition variable และปล่อย mutex ระหว่างรอ ไม่ได้ join thread เป้าหมายโดยตัวเอง\par
+\noindent (B) ตรงเจตนา: pthread\_join รอ thread ที่ระบุสิ้นสุด แต่เป็น POSIX library function ไม่จำเป็นต้องเป็น system call โดยตรง\par
+\noindent (C) ไม่ใช่: ใช้สร้าง thread\par
+\noindent (D) ไม่ใช่: ใช้ initialize condition variable\par
+\noindent (E) ไม่ใช่: ใช้ initialize mutex\par
+\textbf{ข้อสังเกต: }ปรับถ้อยคำจากต้นฉบับ; ดูรายละเอียดใน Source Map and QA\par
+\textit{Source: bb os.pdf, PDF p. 2, Q5; Lecture 7, physical PDF p. 22}\par\smallskip
+\item \textbf{At a particular time of computation, the value of a counting semaphore is 7. Then 20 ‘P’ operations and 15 ‘V’ operations were completed on this semaphore. The resulting value of the semaphore is:}\par
+\textbf{คำตอบที่ตรวจแล้ว: }(B) 2\par
+\noindent (A) 42 เกิดจากบวก 20 และ 15 ทั้งคู่ แต่ P ลดค่าหนึ่งหน่วย\par
+\noindent (B) ถูก P 20 ครั้งลด 20 และ V 15 ครั้งเพิ่ม 15 ดังนั้น 7 − 20 + 15 = 2\par
+\noindent (C) 7 เป็นค่าเริ่มต้นและละเลยผลสุทธิของ operation ทั้งสอง\par
+\noindent (D) 12 กลับเครื่องหมายของผลสุทธิ โดยคิดเป็น 7 + 20 − 15\par
+\noindent (E) เพิ่มเอง 22 ได้จาก 7 + 15 โดยลืม 20 P ที่เสร็จแล้ว\par
+\textbf{ข้อสังเกต: }b วงสีน้ำเงิน และมีลายมือคำนวณ 7−5=2 ในภาพ; ไม่ใช่หลักฐานเฉลยทางการ. โจทย์ระบุว่า operation ทั้งหมด completed จึงนับ P/V ที่สำเร็จ ไม่ต้องสมมติว่าทุก P เกิดก่อนทุก V; a–d คงคำเดิม e แต่งเพิ่ม จึงเป็นข้อ adapted. เทียบ Lecture 9 หน้า PDF 25–27 ปกข้อสอบเก่าระบุรหัส CPE334 Operating Systems; เทียบหัวข้อกับสไลด์ CPE333 Lecture 7–12 โดยไม่ได้ยืนยันสถานะการเทียบรหัสวิชาอย่างเป็นทางการ. เพิ่มตัวเลือก E สำหรับชุดฝึก; ต้นฉบับแหล่งนี้มีตัวเลือก A–D\par
+\textit{Source: Final\_2016.pdf หน้า PDF 3, Question 1 ข้อย่อย 9; สำเนาเดียวกันใน OS\_Final.pdf หน้า PDF 11; Lecture 9: Condition Variables and Semaphores, หน้า PDF 25–27}\par\smallskip
+\item \textbf{Which choice lists all the shown software approaches that can help reduce wasted CPU cycles while waiting for a lock?}\par
+\textbf{คำตอบที่ตรวจแล้ว: }(E) All are software supports to solve wasting cycles\par
+\noindent (A) ช่วยลด CPU spinning เมื่อรอ โดยต้องมีวิธี wakeup ที่ถูกต้อง\par
+\noindent (B) ช่วยให้ thread อื่นรัน แต่การวน yield อาจยังใช้ cycles มาก ไม่ได้กำจัดการสูญเปล่าทั้งหมด\par
+\noindent (C) การ park เมื่อ lock ไม่ว่างช่วยให้ไม่ต้อง spin ต่อ\par
+\noindent (D) คิวร่วมกับการ block ทำให้ thread รอโดยไม่ต้องใช้ CPU วนตลอด\par
+\noindent (E) เป็นคำตอบแบบรวมที่คาด หาก “solve” หมายถึงช่วยลดและตีความ queue ร่วมกับ blocking; ไม่จริงแน่หากหมายถึงกำจัด cycles ทั้งหมด\par
+\textbf{ข้อสังเกต: }ปรับถ้อยคำจากต้นฉบับ; ดูรายละเอียดใน Source Map and QA\par
+\textit{Source: bb os.pdf, PDF p. 3, Q8; Lecture 8, physical PDF pp. 25–28}\par\smallskip
+\item \textbf{In a bounded-buffer solution using a mutex and two condition variables named empty and fill, which statement is not true?}\par
+\textbf{คำตอบที่ตรวจแล้ว: }(D) Mutex is used to count available items\par
+\noindent (A) จริง: ตัวอย่างหนึ่ง condition variable ร่วมกับ signal ในสไลด์มี interleaving ที่ปลุกผิดประเภทและติดค้าง\par
+\noindent (B) จริง: producer รอ empty เมื่อ buffer เต็ม\par
+\noindent (C) จริง: consumer รอ fill เมื่อ buffer ว่าง\par
+\noindent (D) เท็จ: mutex ป้องกัน critical section; count หรือ counting semaphore ใช้นับจำนวน\par
+\noindent (E) จริงสำหรับ protocol ที่ระบุ; แบบอื่นอาจใช้กลไกต่างกันได้\par
+\textbf{ข้อสังเกต: }ปรับถ้อยคำจากต้นฉบับ; ดูรายละเอียดใน Source Map and QA\par
+\textit{Source: bb os.pdf, PDF p. 3, Q9; Lecture 9, physical PDF pp. 14, 17–22, 30–31}\par\smallskip
+\item \textbf{Condition variables support these operations:}\par
+\textbf{คำตอบที่ตรวจแล้ว: }(A) Wait / notify\par
+\noindent (A) ถูก wait ให้ thread รอเงื่อนไข และ notify หรือ signal แจ้ง thread ที่รอให้ตรวจเงื่อนไขอีกครั้ง\par
+\noindent (B) การอ่านและเพิ่มค่าไม่ใช่คู่ operation ของ condition variable\par
+\noindent (C) การเพิ่มหรือลด integer พร้อมรอเป็นแนว semaphore ไม่ใช่ API หลักของ condition variable\par
+\noindent (D) condition variable ไม่ใช่ตัวแปรที่ API จัดการด้วย set-value และ wait-for-value ตามตัวเลือกนี้\par
+\noindent (E) เพิ่มเอง การ lock/unlock เป็น operation ของ mutex ที่ใช้ร่วมกับ condition variable ไม่ใช่คู่ operation ของ condition variable\par
+\textbf{ข้อสังเกต: }a เป็นรอยวงสีน้ำเงิน ไม่ใช่เฉลยทางการ; โจทย์และ a–d คงคำเดิม ส่วน e แต่งเพิ่ม จึงเป็นข้อ adapted. notify เป็นชื่อทั่วไปที่เทียบกับ signal/broadcast ตาม API; ตื่นแล้วต้องตรวจ predicate ซ้ำโดยถือ mutex. หัวข้อใกล้ bb os ข้อ 9–11 หน้า PDF 3–4 ปกข้อสอบเก่าระบุรหัส CPE334 Operating Systems; เทียบหัวข้อกับสไลด์ CPE333 Lecture 7–12 โดยไม่ได้ยืนยันสถานะการเทียบรหัสวิชาอย่างเป็นทางการ. เพิ่มตัวเลือก E สำหรับชุดฝึก; ต้นฉบับแหล่งนี้มีตัวเลือก A–D\par
+\textit{Source: Final\_2016.pdf หน้า PDF 2, Question 1 ข้อย่อย 6; สำเนาเดียวกันใน OS\_Final.pdf หน้า PDF 10; Lecture 9: Condition Variables and Semaphores, หน้า PDF 6–7}\par\smallskip
+\item \textbf{Which condition-variable signal does the consumer call after it consumes an item in the bounded-buffer pseudocode?}\par
+\textbf{คำตอบที่ตรวจแล้ว: }(D) cond\_signal(\&empty)\par
+\noindent (A) เป็น call ที่ consumer ใช้ก่อนแก้ buffer ในตัวอย่าง\par
+\noindent (B) เป็น call ที่ consumer ใช้หลังออกจาก critical section\par
+\noindent (C) โดย protocol นี้ consumer ไม่ signal fill หลังนำ item ออก\par
+\noindent (D) ตรงเจตนา: signal empty หลัง get เพื่อแจ้ง producer ว่ามีที่ว่าง\par
+\noindent (E) consumer อาจเรียกเมื่อ buffer ว่าง ก่อนที่จะ consume ไม่ใช่ signal หลัง consume\par
+\textbf{ข้อสังเกต: }ปรับถ้อยคำจากต้นฉบับ; ดูรายละเอียดใน Source Map and QA\par
+\textit{Source: bb os.pdf, PDF p. 4, Q11; Lecture 9, physical PDF pp. 19–22}\par\smallskip
+\item \textbf{What is true about semaphore?}\par
+\textbf{คำตอบที่ตรวจแล้ว: }(E) Semaphore can be used to create mutex\par
+\noindent (A) เท็จตามศัพท์มาตรฐาน: binary กับ counting semaphore; “continuous” คงตามต้นฉบับ ไม่ถือว่าเป็น counting โดยไม่มีหลักฐาน\par
+\noindent (B) เท็จ: sem\_post เพิ่ม count หรือปลุกผู้รอภายใต้ semantics ของ semaphore\par
+\noindent (C) เท็จ: sem\_wait ลด count เมื่อได้ทรัพยากร หรือรอเมื่อยังใช้ไม่ได้\par
+\noindent (D) เท็จทั่วไป: counting semaphore มีค่าเกิน 1 ได้; ข้อนี้จำกัดอยู่ที่ binary semaphore\par
+\noindent (E) จริง: binary semaphore ที่ initialize เป็น 1 ใช้สร้าง mutual exclusion ได้ แม้ semantics เรื่อง ownership จะต่างจาก POSIX mutex\par
+\textbf{ข้อสังเกต: }ใช้ได้ในบริบท lecture; “continuous” เป็นคำตามภาพ มิได้แก้เป็น counting ในโจทย์ต้นฉบับ.\par
+\textit{Source: bb os.pdf, PDF p. 4, Q12; Lecture 9, physical PDF pp. 25–27, 30–31}\par\smallskip
+\item \textbf{Which statement is not true?}\par
+\textbf{คำตอบที่ตรวจแล้ว: }(A) Each resource types only have one instance\par
+\noindent (A) เท็จ: resource type อาจมีหลาย instances\par
+\noindent (B) จริงใน abstract request/use/release model ของ lecture\par
+\noindent (C) จริงใน model: process ใช้ resource ที่ได้รับมอบหมายอยู่\par
+\noindent (D) จริง: เมื่อเสร็จสามารถคืน resource ได้\par
+\noindent (E) จริงในแบบจำลองที่นับ CPU เป็น resource: process ที่กำลังรันใช้งาน CPU อยู่ แม้ CPU จะถูก preempt ได้\par
+\textbf{ข้อสังเกต: }ปรับถ้อยคำจากต้นฉบับ; ดูรายละเอียดใน Source Map and QA\par
+\textit{Source: bb os.pdf, PDF p. 4, Q13; Lecture 10, physical PDF pp. 3, 6}\par\smallskip
+\item \textbf{Which problem involving processes waiting indefinitely for resources held by one another can be caused by resource allocation?}\par
+\textbf{คำตอบที่ตรวจแล้ว: }(B) Deadlock\par
+\noindent (A) อาจเกิดจากการเข้าถึง shared state ที่จัดการไม่เหมาะสม แต่ไม่ใช่คำตอบเฉพาะของ deadlock\par
+\noindent (B) จริง: การจัดสรรและรอ resources อาจก่อ deadlock\par
+\noindent (C) ต้นฉบับเขียน “Trashing”; หากหมายถึง thrashing ก็สัมพันธ์กับการจัดสรรหน่วยความจำและ working sets ได้\par
+\noindent (D) Internal fragmentation เกี่ยวข้องกับการจัดสรรหน่วยความจำ แต่ไม่ใช่การรอทรัพยากรซึ่งกันและกันที่โจทย์ระบุ\par
+\noindent (E) zombie คือ process ที่เสร็จแต่สถานะยังไม่ถูก parent เก็บ ไม่ใช่ตัวอย่างหลักของ resource-allocation deadlock\par
+\textbf{ข้อสังเกต: }ปรับถ้อยคำจากต้นฉบับ; ดูรายละเอียดใน Source Map and QA\par
+\textit{Source: bb os.pdf, PDF p. 5, Q14; Lecture 10, physical PDF pp. 3–4}\par\smallskip
+\item \textbf{What is true about deadlock?}\par
+\textbf{คำตอบที่ตรวจแล้ว: }(E) Deadlock can occur even if there is only one resource type\par
+\noindent (A) ไม่จริงทั่วไป: threads ใน process เดียวหรือการขอ mutex เดิมซ้ำอาจเกิด deadlock ได้\par
+\noindent (B) เท็จ: รอ CPU จำนวนมากไม่ได้ทำให้เกิด deadlock เสมอ\par
+\noindent (C) เท็จ: หน่วยความจำเหลือน้อยไม่เพียงพอให้สรุป deadlock\par
+\noindent (D) เท็จ: hold-and-wait เพียงข้อเดียวไม่เพียงพอ ต้องพิจารณาเงื่อนไขอื่นด้วย\par
+\noindent (E) ถูก: resource type เดียวที่มีหลาย instances อาจเกิด deadlock ได้; can ไม่ได้หมายถึงต้องเกิดเสมอ\par
+\textbf{ข้อสังเกต: }ปรับถ้อยคำจากต้นฉบับ; ดูรายละเอียดใน Source Map and QA\par
+\textit{Source: bb os.pdf, PDF p. 5, Q15; Lecture 10, physical PDF pp. 3–5}\par\smallskip
+\item \textbf{What is not the four conditions of deadlock?}\par
+\textbf{คำตอบที่ตรวจแล้ว: }(C) Virtualization\par
+\noindent (A) เป็นหนึ่งในสี่ Coffman conditions\par
+\noindent (B) เป็นหนึ่งในสี่: resource ไม่ถูกยึดคืนโดยบังคับในแบบจำลอง\par
+\noindent (C) ไม่ใช่หนึ่งในสี่เงื่อนไข จึงเป็นคำตอบ\par
+\noindent (D) เป็นหนึ่งในสี่: ถือ resource และรอเพิ่ม\par
+\noindent (E) เป็นหนึ่งในสี่: วงจรของการรอ\par
+\textbf{ข้อสังเกต: }ใช้ได้ตามโมเดล deadlock แบบคลาสสิก; เงื่อนไขทั้งสี่เป็น necessary conditions ร่วมกัน ไม่ได้หมายความว่าแต่ละข้อเพียงข้อเดียวเพียงพอ.\par
+\textit{Source: bb os.pdf, PDF p. 5, Q16; Lecture 10, physical PDF p. 5}\par\smallskip
+\item \textbf{Which condition is necessary, but not sufficient in general, for a resource-allocation deadlock?}\par
+\textbf{คำตอบที่ตรวจแล้ว: }(A) Resource allocation graph has circle\par
+\noindent (A) ตรงเจตนา: cycle เป็นเงื่อนไขจำเป็นของ resource deadlock; single instance เพียงพอด้วย ส่วนหลาย instances อาจยังไม่ deadlock\par
+\noindent (B) ใน safe state และภายใต้ avoidance protocol ไม่เกิด deadlock ในปัจจุบัน\par
+\noindent (C) ในแบบจำลองทรัพยากรที่ทุก wait ต้องมี resource holder จะไม่มี hold-and-wait หากไม่มี resource ถูกถือ\par
+\noindent (D) กำกวม: การมี resource บางชนิดที่ preempt ได้ไม่ได้บอกว่าทุก resource ในวงสามารถ preempt หรือจะถูกยึดคืน จึงยังอาจเกิด deadlock ได้\par
+\noindent (E) จริงตามกราฟ resource-allocation แบบมาตรฐานว่าไม่มี cycle จึงไม่มี resource deadlock\par
+\textbf{ข้อสังเกต: }ปรับถ้อยคำจากต้นฉบับ; ดูรายละเอียดใน Source Map and QA\par
+\textit{Source: bb os.pdf, PDF p. 5, 6, Q17; Lecture 10, physical PDF pp. 5, 11, 23}\par\smallskip
+\item \textbf{Which choice lists all of the following deadlock management methods that prevent deadlock?}\par
+\textbf{คำตอบที่ตรวจแล้ว: }(D) Both prevention and avoidance\par
+\noindent (A) จริง: prevention ที่ถูกต้องป้องกันอย่างน้อยหนึ่งเงื่อนไขจำเป็น\par
+\noindent (B) จริง: avoidance ที่ถูกต้องไม่อนุญาต state ที่ทำให้เสียความปลอดภัยตามโมเดล\par
+\noindent (C) ไม่จริง: detection ยอมให้เกิดแล้วตรวจ\par
+\noindent (D) จริงและครอบคลุมทั้ง (a) และ (b) จึงเป็นคำตอบรวมที่ตั้งใจ\par
+\noindent (E) เท็จ: prevention/avoidance มีจุดประสงค์ป้องกัน deadlock\par
+\textbf{ข้อสังเกต: }ปรับถ้อยคำจากต้นฉบับ; ดูรายละเอียดใน Source Map and QA\par
+\textit{Source: bb os.pdf, PDF p. 6, Q18; Lecture 10, physical PDF pp. 12–13, 22–24}\par\smallskip
+\item \textbf{Which deadlock management needs recovery?}\par
+\textbf{คำตอบที่ตรวจแล้ว: }(C) Detection\par
+\noindent (A) ไม่ใช่: prevention ออกแบบไม่ให้ deadlock เกิด\par
+\noindent (B) ไม่ใช่: avoidance หลีกเลี่ยง unsafe allocations\par
+\noindent (C) ใช่ในกรอบจัดการ deadlock: detection ยอมให้เกิดแล้วจึงต้องมีแนวทาง recovery เมื่อพบ\par
+\noindent (D) ไม่ใช่: ทั้งสองแนวมุ่งหลีกเลี่ยงการเกิด\par
+\noindent (E) ไม่จริงในโมเดลอุดมคติ: ไม่ใช่ทุกแนวต้อง recovery จาก deadlock\par
+\textbf{ข้อสังเกต: }ใช้ได้ในกรอบระบบที่ต้องแก้ deadlock หลังตรวจพบ; recovery อาจเป็นกลไกอัตโนมัติหรือการดำเนินการโดยผู้ดูแล.\par
+\textit{Source: bb os.pdf, PDF p. 6, Q19; Lecture 10, physical PDF pp. 12, 31, 34}\par\smallskip
+\item \textbf{Which problem does requesting resource in increasing order would solve?}\par
+\textbf{คำตอบที่ตรวจแล้ว: }(D) Circular wait\par
+\noindent (A) ไม่ใช่: การเรียงลำดับคำขอไม่ทำให้ resource preempt ได้\par
+\noindent (B) ไม่ใช่: thread ยังอาจถือ resource ระหว่างรอ resource ถัดไป\par
+\noindent (C) ไม่ใช่: resource ยังอาจจำเป็นต้องมี mutual exclusion\par
+\noindent (D) ใช่: strict global increasing acquisition order ตัดวงจร circular wait\par
+\noindent (E) ไม่รับประกัน: order อย่างเดียวไม่รับประกัน fairness หรือ starvation freedom\par
+\textbf{ข้อสังเกต: }ใช้ได้เมื่อทุกเส้นทางขอ resource ตาม global order เดียว; ตัวเลือก (c)–(e) อยู่หน้า 7 ต่อจากหน้า 6.\par
+\textit{Source: bb os.pdf, PDF p. 6, 7, Q20; Lecture 10, physical PDF pp. 5, 15}\par\smallskip
+\item \textbf{Which pair of generic operation names attempts lock or semaphore acquisition without blocking and can be used in a protocol that releases held resources on failure?}\par
+\textbf{คำตอบที่ตรวจแล้ว: }(C) try\_lock and try\_wait\par
+\noindent (A) เป็น primitive สำหรับ atomic lock acquisition ไม่ทำให้ resource ที่ถือถูกปล่อยเมื่อคำขอล้มเหลวโดยตัวเอง\par
+\noindent (B) yield คืนเวลา CPU ให้ scheduler แต่ไม่ปล่อย mutex/semaphore ที่ถืออยู่โดยอัตโนมัติ; บันทึกเลือกข้อนี้\par
+\noindent (C) ใช้ประกอบ protocol ที่ปล่อย resources ที่ถือเมื่อขอ resource ถัดไปไม่สำเร็จได้; try เพียงอย่างเดียวไม่ปล่อย resource\par
+\noindent (D) เป็น atomic primitive ใช้สร้าง ticket lock ไม่ใช่การยึดคืน resource\par
+\noindent (E) ใช้ตัด circular wait ไม่ใช่แก้ no-preemption โดยตรง\par
+\textbf{ข้อสังเกต: }ปรับถ้อยคำจากต้นฉบับ; ดูรายละเอียดใน Source Map and QA\par
+\textit{Source: bb os.pdf, PDF p. 7, Q21; Lecture 7, physical PDF p. 25; Lecture 8, physical PDF pp. 25–26; Lecture 10, physical PDF p. 20}\par\smallskip
+\item \textbf{What is not true about Banker’s algorithm?}\par
+\textbf{คำตอบที่ตรวจแล้ว: }(B) Deadlock might occur in safe state\par
+\noindent (A) จริงใน Banker model: ต้องทราบ maximum demand ของแต่ละ resource type ล่วงหน้า\par
+\noindent (B) เท็จเมื่อหมายถึงสถานะปัจจุบันในแบบจำลอง: safe state ยังไม่ deadlocked และมี safe sequence ภายใต้ assumptions\par
+\noindent (C) จริง: Need = Max − Allocation แยกตาม process และ resource type\par
+\noindent (D) จริง: unsafe หมายถึงไม่มี safe sequence ที่พิสูจน์ได้ ไม่ได้หมายความว่าติด deadlock แน่นอน\par
+\noindent (E) จริงภายใต้ Banker: request ต้องถูกต้อง มี available เพียงพอ และ state หลังให้ยังปลอดภัย\par
+\textbf{ข้อสังเกต: }ปรับถ้อยคำจากต้นฉบับ; ดูรายละเอียดใน Source Map and QA\par
+\textit{Source: bb os.pdf, PDF p. 7, Q22; Lecture 10, physical PDF pp. 22–25}\par\smallskip
+\item \textbf{Which of the following is not included in an inode in Linux? Consider a nonempty regular file using the traditional direct-block-pointer inode layout, not an extent-based or inline-data layout.}\par
+\textbf{คำตอบที่ตรวจแล้ว: }(B) File name\par
+\noindent (A) inode เก็บตัวระบุเจ้าของ เช่น user ID จึงไม่ใช่คำตอบของข้อที่ถามสิ่งที่ไม่อยู่ใน inode\par
+\noindent (B) ถูก ชื่ออยู่ใน directory entry ซึ่งแมปชื่อไปยัง inode ไม่ได้เก็บเป็นชื่อเฉพาะใน inode ของไฟล์\par
+\noindent (C) modification time เป็น metadata ที่ inode เก็บ\par
+\noindent (D) ใน inode แบบ traditional direct pointers มีช่องเก็บ pointer; ช่องที่ไม่ถูกจัดสรรอาจว่างได้ และชื่อไฟล์ยังอยู่ใน directory entry\par
+\noindent (E) เพิ่มเอง permission bits เป็น metadata ของ inode จึงไม่ใช่สิ่งที่หายไป\par
+\textbf{ข้อสังเกต: }b เป็นรอยวงสีน้ำเงิน ไม่ใช่เฉลยทางการ; เพิ่ม Adapted scope ให้ตรง inode แบบ direct pointers ใน Lecture 12 เพราะ Linux filesystem อาจใช้ extent หรือ inline data ทำให้ d ไม่เป็นจริงเสมอ; a–d คงคำเดิม e แต่งเพิ่ม. ตรวจ Lecture 12 หน้า PDF 16, 17, 25 และ https://docs.kernel.org/filesystems/ext4/inodes.html ปกข้อสอบเก่าระบุรหัส CPE334 Operating Systems; เทียบหัวข้อกับสไลด์ CPE333 Lecture 7–12 โดยไม่ได้ยืนยันสถานะการเทียบรหัสวิชาอย่างเป็นทางการ. เพิ่มตัวเลือก E สำหรับชุดฝึก; ต้นฉบับแหล่งนี้มีตัวเลือก A–D; ปรับตัวเลือก D ให้เป็นช่องเก็บ pointer ซึ่งอาจว่างสำหรับ sparse file\par
+\textit{Source: Final\_2017.pdf หน้า PDF 3, Multiple choices ข้อย่อย 8; สำเนาเดียวกันใน OS\_Final.pdf หน้า PDF 23; Lecture 12: File System and Its Implementation, หน้า PDF 16, 17 และ 25}\par\smallskip
+\item \textbf{For resource types with one instance each, which statement is not true?}\par
+\textbf{คำตอบที่ตรวจแล้ว: }(A) A wait-for graph has the same nodes and edges as a resource-allocation graph\par
+\noindent (A) ผิด: wait-for graph ไม่มี resource nodes และแทนการรอด้วย edge ระหว่าง processes\par
+\noindent (B) จริง: ใช้ RAG พร้อม claim edges สำหรับ avoidance ใน single-instance model\par
+\noindent (C) จริงได้: RAG ใช้ตรวจ deadlock; single-instance ใช้วงจร/แปลงเป็น WFG ได้ ส่วน multiple-instance cycle อย่างเดียวไม่พอ; บันทึกจึงเลือก (c) ผิด\par
+\noindent (D) จริงในความหมายไม่มี resource nodes: โหนดเป็น processes และขอบเป็น wait-for relation\par
+\noindent (E) จริงใน single-instance wait-for graph ที่แสดงการรอจริง: cycle บ่งชี้ deadlock\par
+\textbf{ข้อสังเกต: }ปรับถ้อยคำจากต้นฉบับ; ดูรายละเอียดใน Source Map and QA\par
+\textit{Source: bb os.pdf, PDF p. 8, Q24; Lecture 10, physical PDF pp. 7–11, 29–33}\par\smallskip
+\item \textbf{Which of the following lists the file-allocation methods?}\par
+\textbf{คำตอบที่ตรวจแล้ว: }(D) All of the above\par
+\noindent (A) contiguous allocation เป็นวิธีจัดสรรจริง แต่เพียงตัวเดียวไม่ครอบคลุมวิธีที่ถูกทั้งหมดตามขอบเขตที่เพิ่ม\par
+\noindent (B) linked allocation เป็นวิธีจัดสรรจริง แต่เพียงตัวเดียวไม่ครอบคลุมวิธีที่ถูกทั้งหมด\par
+\noindent (C) indexed allocation เป็นวิธีจัดสรรจริง แต่เพียงตัวเดียวไม่ครอบคลุมวิธีที่ถูกทั้งหมด\par
+\noindent (D) ถูก เพราะ a–c เป็น file-allocation methods ทั้งหมด และคำว่า above ใน d หมายถึง a–c เท่านั้น\par
+\noindent (E) เพิ่มเอง SSTF จัดลำดับคำขอ I/O ของดิสก์ ไม่ใช่วิธีจัดสรรบล็อกให้ไฟล์ และอยู่หลัง d ไม่ถูกรวมใน above\par
+\textbf{ข้อสังเกต: }ข้อเดิม a–c แต่ละข้อจริงด้วย จึงเพิ่ม Adapted scope ให้เลือกชุดที่ครอบคลุมครบ ไม่ปล่อยให้ตีความเป็นคำถามเลือกข้อจริงข้อเดียว; a–d คงคำเดิม e แต่งเพิ่ม. d วงสีน้ำเงินเป็นบันทึกในสำเนา ไม่ยืนยันว่าเป็นเฉลยทางการ. หัวข้อใกล้ bb os ข้อ 31 หน้า PDF 10 ปกข้อสอบเก่าระบุรหัส CPE334 Operating Systems; เทียบหัวข้อกับสไลด์ CPE333 Lecture 7–12 โดยไม่ได้ยืนยันสถานะการเทียบรหัสวิชาอย่างเป็นทางการ. เพิ่มตัวเลือก E สำหรับชุดฝึก; ต้นฉบับแหล่งนี้มีตัวเลือก A–D; ปรับ stem ให้เป็นพหูพจน์ตามตัวเลือก A–C และเพิ่ม SSTF เป็นตัวเลือก E\par
+\textit{Source: Final\_2016.pdf หน้า PDF 3, Question 1 ข้อย่อย 8; สำเนาเดียวกันใน OS\_Final.pdf หน้า PDF 11; Lecture 12: File System and Its Implementation, หน้า PDF 20}\par\smallskip
+\item \textbf{Which statement is not true?}\par
+\textbf{คำตอบที่ตรวจแล้ว: }(A) Polling is always the most efficient method to access I/O\par
+\noindent (A) ผิด: polling อาจเหมาะกับบาง workload แต่ไม่ใช่วิธีที่มีประสิทธิภาพสูงสุดเสมอ\par
+\noindent (B) จริงตามการจัดหมวด hardware interrupt และ software trap/interrupt ใน lecture\par
+\noindent (C) จริงโดยทั่วไป: ระหว่างรอ I/O แบบ interrupt-driven CPU สามารถทำงานอื่นได้ แต่ยังมี overhead ของ interrupt\par
+\noindent (D) จริงสำหรับ device-to-memory DMA: hardware ถ่ายข้อมูลได้โดย CPU ไม่ต้อง copy ทีละข้อมูล\par
+\noindent (E) จริง: interrupt vector table เก็บ vector/ตำแหน่งที่นำไปยัง interrupt service routines\par
+\textbf{ข้อสังเกต: }ปรับถ้อยคำจากต้นฉบับ; ดูรายละเอียดใน Source Map and QA\par
+\textit{Source: bb os.pdf, PDF p. 8, Q26; Lecture 11, physical PDF pp. 14–18, 21–23}\par\smallskip
+\item \textbf{Which layer knows how to read and write specific block of device?}\par
+\textbf{คำตอบที่ตรวจแล้ว: }(D) Device driver\par
+\noindent (A) application ใช้บริการผ่าน OS interface ไม่จัดการรายละเอียดเฉพาะอุปกรณ์ใน stack มาตรฐาน\par
+\noindent (B) file system จัดโครงสร้างไฟล์และขอ block I/O ผ่านชั้นล่าง\par
+\noindent (C) generic block layer ให้ abstraction ทั่วไป แต่ไม่ต้องรู้รายละเอียดเฉพาะฮาร์ดแวร์แต่ละชนิด\par
+\noindent (D) ตรงตาม lecture: driver รู้วิธีอ่าน/เขียน block บนอุปกรณ์เฉพาะ\par
+\noindent (E) เท็จใน stack ที่ยกมา: แต่ละชั้นไม่ได้ติดต่อ hardware block โดยตรงทั้งหมด\par
+\textbf{ข้อสังเกต: }ใช้ได้ตาม file-system stack ใน Lecture 11 หน้า 27; “specific block” ในคำถามเป็นสำนวนต้นฉบับ.\par
+\textit{Source: bb os.pdf, PDF p. 9, Q27; Lecture 11, physical PDF pp. 25–27}\par\smallskip
+\item \textbf{Which Disk Scheduling Algorithm might cause starvation? Assume SCAN and LOOK complete each sweep despite new requests arriving.}\par
+\textbf{คำตอบที่ตรวจแล้ว: }(B) SSTF\par
+\noindent (A) ในโมเดลคิวปกติ FCFS ให้บริการตามลำดับ ไม่ปล่อยคำขอเก่าแพ้คำขอใหม่\par
+\noindent (B) จริง: SSTF อาจเลือกคำขอใกล้หัวอ่านซ้ำ ๆ จนคำขอไกลรอไม่สิ้นสุด\par
+\noindent (C) ใน idealized elevator model ของ lecture SCAN กวาดทุก track และลดปัญหา starvation\par
+\noindent (D) ในโมเดล lecture LOOK กวาดถึงคำขอสุดท้ายแต่ละทิศและกลับ; ไม่ใช่ตัวอย่าง starvation ที่สไลด์ระบุ\par
+\noindent (E) เท็จ: SSTF อาจ starvation\par
+\textbf{ข้อสังเกต: }ปรับถ้อยคำจากต้นฉบับ; ดูรายละเอียดใน Source Map and QA\par
+\textit{Source: bb os.pdf, PDF p. 9, Q28; Lecture 11, physical PDF pp. 34–35}\par\smallskip
+\item \textbf{Which Disk Scheduling Algorithm sweeps from one physical end of the disk to the other and then back, even if there is no request at an end?}\par
+\textbf{คำตอบที่ตรวจแล้ว: }(D) SCAN\par
+\noindent (A) FCFS ทำตามลำดับมาถึง ไม่จำเป็นต้องกวาดสองทิศ\par
+\noindent (B) SSTF เลือก seek ใกล้ที่สุด ไม่จำเป็นต้องกวาดถึงขอบ\par
+\noindent (C) SPTF เลือก positioning time รวม seek/rotation ไม่ใช่นิยามการกวาดนี้\par
+\noindent (D) ตรงนิยาม lecture: SCAN กวาดจาก outer ไป inner แล้วกลับ\par
+\noindent (E) LOOK กลับเมื่อถึงคำขอสุดท้ายในแต่ละทิศ ไม่จำเป็นต้องถึงขอบ disk\par
+\textbf{ข้อสังเกต: }ปรับถ้อยคำจากต้นฉบับ; ดูรายละเอียดใน Source Map and QA\par
+\textit{Source: bb os.pdf, PDF p. 9, Q29; Lecture 11, physical PDF p. 35}\par\smallskip
+\item \textbf{What is not true about RAID}\par
+\textbf{คำตอบที่ตรวจแล้ว: }(E) RAID 4 is Block-striping and block-mirroring\par
+\noindent (A) ตามความหมายที่คาดจากบริบท RAID 0 คือ striping โดยไม่มี mirroring; ต้นฉบับสะกด stripping\par
+\noindent (B) RAID 1 คือ mirroring โดยไม่ใช่ striping พื้นฐาน; ต้นฉบับสะกด stripping\par
+\noindent (C) จริงตามตาราง RAID ใน lecture: ใช้ error-correcting code\par
+\noindent (D) จริงตามโมเดลใน lecture: bit-striping และ dedicated parity disk\par
+\noindent (E) เท็จ: RAID 4 ใช้ block striping กับ dedicated parity disk ไม่ใช่ block mirroring\par
+\textbf{ข้อสังเกต: }ปรับถ้อยคำจากต้นฉบับ; ดูรายละเอียดใน Source Map and QA\par
+\textit{Source: bb os.pdf, PDF p. 9, 10, Q30; Lecture 12, physical PDF pp. 30–31}\par\smallskip
+\item \textbf{Which file allocation method is FAT?}\par
+\textbf{คำตอบที่ตรวจแล้ว: }(A) Linked allocation\par
+\noindent (A) ถูก: FAT เป็น variation ของ linked allocation ที่เก็บ next-block links ในตารางแยก\par
+\noindent (B) ไม่ใช่: contiguous allocation ต้องวาง blocks ต่อเนื่องกัน\par
+\noindent (C) ไม่ใช่หมวดที่สไลด์จัด FAT: แม้ใช้ index เข้าถึงตาราง FAT แต่ links สร้าง chain\par
+\noindent (D) ไม่ใช่: multilevel indexed allocation ใช้ลำดับชั้น index blocks\par
+\noindent (E) ไม่ใช่: combined scheme เช่น inode ผสม direct และ indirect pointers\par
+\textbf{ข้อสังเกต: }ใช้ได้ตาม Lecture 12 หน้า 23 ซึ่งระบุ FAT เป็น linked-allocation variation.\par
+\textit{Source: bb os.pdf, PDF p. 10, Q31; Lecture 12, physical PDF pp. 20, 22–25}\par\smallskip
+\end{enumerate}\newpage
+\sectiontitle{Part II: Short Answer}
+\begin{enumerate}[leftmargin=*,itemsep=0.25em]
+\item \textbf{What is the relationship between threads and processes?}\par
+\textbf{Exam-ready answer (EN):} A process can contain one or more threads. Threads in the same process share its address space and resources, while each thread has its own execution state, including registers and a stack.\par
+\textbf{คำอธิบาย:} process เป็นหน่วยที่มี address space และทรัพยากร ส่วน thread เป็นสายการทำงานภายใน process เดียวกัน ใช้ข้อมูลร่วมกันแต่มี register และ stack สำหรับการทำงานของตน\par
+\textbf{Acceptable alternatives:} Threads are execution units within a process; same-process threads share memory but have separate program counters and registers.\par
+\textbf{Common mistakes:} บอกว่าทุก thread มี address space แยกกัน; บอกว่าทุก process ต้องมีหลาย thread\par
+\textit{Source: Final\_2014.pdf, PDF หน้า 1, ส่วนที่ 1 ข้อ 1.1; เปรียบเทียบ OS\_Final.pdf, PDF หน้า 41, QUIZ before final 2020 ข้อ 1(a); Lecture7\_ConcurrencyWithThreadsAndAPI.pdf, PDF หน้า 5–6; original}\par\smallskip
+\item \textbf{What is a race condition? Give an example.}\par
+\textbf{Exam-ready answer (EN):} A race condition occurs when the result depends on the timing of concurrent operations. For example, two threads incrementing the same counter without synchronization may both read 0 and write 1, losing one increment.\par
+\textbf{คำอธิบาย:} ในแบบจำลอง interleaving ของสไลด์ การเพิ่มค่าเป็นหลายขั้น read–modify–write จึงอาจอ่านค่าเดิมพร้อมกันและเขียนทับกัน ผลลัพธ์ไม่จำเป็นต้องผิดทุกครั้ง\par
+\textbf{Acceptable alternatives:} Two concurrent withdrawals can both read the same balance and overwrite one update if the shared balance is not protected.\par
+\textbf{Common mistakes:} ตอบเพียงว่ามีหลาย thread โดยไม่กล่าวถึงผลที่ขึ้นกับลำดับเวลา; ให้คำนิยามแต่ไม่ยกตัวอย่าง\par
+\textit{Source: Final\_2014.pdf, PDF หน้า 2, ส่วนที่ 1 ข้อ 1.2; โจทย์เดียวกันใน Final\_2017.pdf, PDF หน้า 4 ข้อ 2 และคล้าย OS\_Final.pdf, PDF หน้า 39 ข้อ 1.2; Lecture7\_ConcurrencyWithThreadsAndAPI.pdf, PDF หน้า 9–15; original}\par\smallskip
+\item \textbf{Which Pthreads function causes the calling thread to wait for a specified thread to terminate?}\par
+\textbf{Exam-ready answer (EN):} pthread\_join().\par
+\textbf{คำอธิบาย:} pthread\_join รอ thread ที่ระบุจนสิ้นสุดและสามารถรับค่าที่ thread นั้นคืนมาได้ โจทย์เดิมเรียก system call แต่ API นี้เป็นฟังก์ชันของ Pthreads\par
+\textbf{Acceptable alternatives:} pthread\_join(thread, NULL) when the return value is not needed.\par
+\textbf{Common mistakes:} ตอบ pthread\_create หรือ pthread\_cond\_wait; บอกว่า pthread\_join เป็น mutex\par
+\textit{Source: bb os.pdf, PDF หน้า 2, ข้อ 5 เดิมเป็นปรนัยถาม system call ที่ทำให้ main รอ child; ปรับเป็น short answer และใช้คำว่า Pthreads function ให้ตรง API; Lecture7\_ConcurrencyWithThreadsAndAPI.pdf, PDF หน้า 22; adapted}\par\smallskip
+\item \textbf{Explain how Test-and-Set instruction can guarantee Mutual Exclusion.}\par
+\textbf{Exam-ready answer (EN):} Test-and-Set atomically reads the old lock value and sets it to locked. Only one competing thread can observe the old unlocked value and enter the critical section.\par
+\textbf{คำอธิบาย:} หัวใจคือการอ่านค่าเดิมและเขียนค่าล็อกเป็น atomic operation เดียว ไม่ใช่เพียงการมี while loop; ใช้ได้เมื่อทุก thread ใช้ล็อกเดียวกันและปลดล็อกถูกต้อง\par
+\textbf{Acceptable alternatives:} An atomic exchange lets exactly one thread change the shared flag from 0 to 1 before entering.\par
+\textbf{Common mistakes:} อธิบายว่าการ spin เพียงอย่างเดียวรับประกัน mutual exclusion; อ้างว่าล็อก Test-and-Set รับประกัน fairness เสมอ\par
+\textit{Source: OS\_Final.pdf, PDF หน้า 41, QUIZ before final 2020 ข้อ 1(b); ซ้ำในหน้า 39 ข้อ 1.3 และมีคำตอบนักศึกษาต่อหน้า 40; Lecture8\_LocksMechanism.pdf, PDF หน้า 13–15; original}\par\smallskip
+\item \textbf{Given that we can create user-level code to control access to critical sections, why is it important for an operating system to provide synchronization facilities such as semaphores in the kernel?}\par
+\textbf{Exam-ready answer (EN):} The OS can block a thread that cannot proceed and wake it later, avoiding continuous busy-waiting and allowing the CPU to run other work.\par
+\textbf{คำอธิบาย:} การพึ่ง scheduler และกลไก sleep/wakeup ช่วยไม่ให้ thread ที่รอล็อกกิน CPU ตลอดเวลา ทั้งนี้ implementation จริงอาจมี user-space fast path และเรียก kernel เมื่อต้อง block\par
+\textbf{Acceptable alternatives:} Kernel-supported wait queues can put contending threads to sleep and wake them when the resource becomes available.\par
+\textbf{Common mistakes:} ตอบเพียงว่า software solutions ผิดเสมอ; อ้างว่า semaphore ทุก implementation ต้องเข้า kernel ทุกครั้ง\par
+\textit{Source: Final\_2017.pdf, PDF หน้า 4, ข้อ 1; โจทย์ซ้ำใน Final\_2016.pdf, PDF หน้า 4, Question 2 ข้อ 3; Lecture8\_LocksMechanism.pdf, PDF หน้า 24–27 และ 33; original}\par\smallskip
+\item \textbf{What is a semaphores? Describe how to implement a lock using semaphores.}\par
+\textbf{Exam-ready answer (EN):} A semaphore is an integer-valued synchronization object manipulated atomically by wait and post. Initialize a binary semaphore to 1; call wait before the critical section and post after it.\par
+\textbf{คำอธิบาย:} เริ่มที่ 1 เพื่อให้ผู้เข้าได้ครั้งละหนึ่งราย sem\_wait ใช้สิทธิ์หรือรอ ส่วน sem\_post คืนสิทธิ์ การนำไปใช้เป็น lock ต้องจับคู่คำสั่งให้ถูก\par
+\textbf{Acceptable alternatives:} sem\_init(\&s, 0, 1); sem\_wait(\&s); /* critical section */ sem\_post(\&s);\par
+\textbf{Common mistakes:} เริ่มที่ 0 โดยไม่มี thread อื่น post แล้วคาดว่าเข้าทำงานได้ทันที; สรุปว่า binary semaphore กับ mutex เหมือนกันทุกด้านรวมถึง ownership\par
+\textit{Source: Final\_2014.pdf, PDF หน้า 2, ส่วนที่ 1 ข้อ 1.6 (คงไวยากรณ์ภาษาอังกฤษตามภาพ); Lecture9\_ConditionVariablesAndSemaphores.pdf, PDF หน้า 25–27; original}\par\smallskip
+\item \textbf{Explain what is meant by starvation in the context of a solution to the mutual exclusion problem.}\par
+\textbf{Exam-ready answer (EN):} A thread waits indefinitely to enter its critical section because it is repeatedly denied the lock, even while other threads may acquire it and make progress.\par
+\textbf{คำอธิบาย:} starvation เกี่ยวกับการไม่ได้รับโอกาสอย่างไม่มีกำหนด ไม่ได้แปลว่า thread อื่นทุกตัวติดรอไปด้วย; spin lock ที่ไม่รับประกัน fairness อาจเกิดปัญหานี้ได้\par
+\textbf{Acceptable alternatives:} A waiting thread may never acquire the lock under an unfair acquisition policy.\par
+\textbf{Common mistakes:} ตอบว่าแค่รอสักระยะหนึ่งก็เป็น starvation แล้ว; บอกว่าทั้งระบบหยุดเสมอ\par
+\textit{Source: Final\_2017.pdf, PDF หน้า 8, ข้อ 8; Lecture8\_LocksMechanism.pdf, PDF หน้า 4 และ 15; Lecture10\_ResourceAllocationAndDeadlock.pdf, PDF หน้า 3; original}\par\smallskip
+\item \textbf{Name two requirements of a correct critical-section solution and briefly state what each guarantees.}\par
+\textbf{Exam-ready answer (EN):} Mutual exclusion prevents simultaneous entry; progress lets an eligible process enter when the critical section is free.\par
+\textbf{คำอธิบาย:} เลือกตอบสองข้อจาก mutual exclusion, progress และ bounded waiting พร้อมอธิบายหน้าที่ให้ตรง: mutual exclusion ห้ามเข้าพร้อมกัน, progress ไม่ปล่อยให้การเลือกผู้เข้าถูกเลื่อนโดยไม่จำเป็น, bounded waiting จำกัดจำนวนครั้งที่ผู้อื่นแซงคิว\par
+\textbf{Acceptable alternatives:} Mutual exclusion prevents simultaneous entry; bounded waiting limits how many times others may enter before a waiting process.; Progress ensures a free critical section can be assigned to an eligible process; bounded waiting prevents indefinite postponement.\par
+\textbf{Common mistakes:} ตอบชื่อ requirement สองข้อแต่ไม่อธิบายหน้าที่; อ้างว่า progress รับประกันลำดับ FIFO โดยตัวมันเอง\par
+\textit{Source: Final\_2014.pdf, PDF หน้า 2, ส่วนที่ 1 ข้อ 1.3 (ข้อสอบสแกน CPE334; ข้อเขียนในภาพเป็นคำตอบนักศึกษา); adapted: removed the parenthetical hint and specified the requested scope; selected for v2 to avoid repeating the four conditions already shown in Part I; Lecture8\_LocksMechanism.pdf, PDF หน้า 4; adapted}\par\smallskip
+\item \textbf{Give one way to prevent deadlock in the Dining Philosophers problem. Which deadlock condition does it break?}\par
+\textbf{Exam-ready answer (EN):} Require all philosophers to acquire forks in increasing fork-number order. This prevents circular wait.\par
+\textbf{คำอธิบาย:} ถ้าทุกคนหยิบทรัพยากรตามลำดับเดียวกัน วงการรอจะย้อนกลับไปหาทรัพยากรลำดับต่ำกว่าไม่ได้ จึงไม่มี circular wait แต่ไม่ได้รับประกัน fairness หรือไม่เกิด starvation โดยอัตโนมัติ\par
+\textbf{Acceptable alternatives:} For the five-philosopher ring on the slide, have P4 pick up the right fork first while P0–P3 pick up the left first; this implements the ordering for that arrangement.\par
+\textbf{Common mistakes:} ระบุแค่ว่าใช้ semaphore แต่ไม่บอก protocol ที่ทำลายเงื่อนไข; กล่าวว่า deadlock-free หมายความว่า starvation-free เสมอ\par
+\textit{Source: FinalEXAM\_OS\_Part12\_2564.pdf, PDF หน้า 3, Part2-2 และ OS\_Final.pdf, PDF หน้า 36: โจทย์เดิมให้ป้องกัน deadlock ใน dining philosopher และอธิบายละเอียด; ย่อเป็นวิธีเดียวและเงื่อนไขที่ถูกทำลาย; Lecture10\_ResourceAllocationAndDeadlock.pdf, PDF หน้า 15–18; adapted}\par\smallskip
+\item \textbf{What is the difference between a safe state and an unsafe state in deadlock avoidance?}\par
+\textbf{Exam-ready answer (EN):} A safe state has at least one sequence in which all processes can finish within their declared maximum needs. An unsafe state has no such guaranteed sequence; deadlock is possible but not inevitable.\par
+\textbf{คำอธิบาย:} safe sequence ใช้จำนวนทรัพยากรที่มีพร้อมทรัพยากรที่จะคืนตามลำดับ โดยอาศัย maximum needs ที่ประกาศไว้ unsafe ไม่เท่ากับเกิด deadlock แล้วหรือจะเกิดแน่นอน\par
+\textbf{Acceptable alternatives:} Safe means there exists a safe completion order; unsafe means no such order is currently guaranteed.\par
+\textbf{Common mistakes:} บอกว่า unsafe state คือ deadlock แล้วทุกกรณี; บอกว่า safe state หมายถึงทุกลำดับการจัดสรรปลอดภัย\par
+\textit{Source: bb os.pdf, PDF หน้า 7, ข้อ 22 เดิมเป็นปรนัยเรื่อง Banker’s algorithm และมีข้อความเกี่ยวกับ safe/unsafe state; เรียบเรียงเป็น short answer; Lecture10\_ResourceAllocationAndDeadlock.pdf, PDF หน้า 22–25; adapted}\par\smallskip
+\item \textbf{Give one disk scheduling algorithm that can cause starvation. Briefly explain why.}\par
+\textbf{Exam-ready answer (EN):} SSTF can starve a distant request if closer requests keep arriving and are always served first.\par
+\textbf{คำอธิบาย:} SSTF เลือกงานที่ต้องเลื่อนหัวอ่านสั้นที่สุด ณ ขณะนั้น งานที่ไกลอาจถูกเลื่อนออกไปเรื่อย ๆ หากมีงานใกล้เข้ามาต่อเนื่อง\par
+\textbf{Acceptable alternatives:} SPTF can similarly postpone a request indefinitely when other requests keep having a shorter positioning time.\par
+\textbf{Common mistakes:} กล่าวว่า SSTF ทำให้ทุก request starvation เสมอ; สับสน SSTF ซึ่งพิจารณา seek time กับ SPTF ซึ่งพิจารณา positioning time รวม rotational latency\par
+\textit{Source: bb os.pdf, PDF หน้า 9, ข้อ 28 เดิมเป็นปรนัยถาม algorithm ที่อาจเกิด starvation; เพิ่มคำถามเหตุผลสั้น ๆ. ดู Final\_2014.pdf, PDF หน้า 5 ส่วนที่ 2 ข้อ 1.1 สำหรับ SPTF; Lecture11\_IODevicesAndMassDataStorage.pdf, PDF หน้า 34–35; adapted}\par\smallskip
+\item \textbf{Compare I/O based on polling with interrupt-driven I/O. In what situation would you favor one technique over the other?}\par
+\textbf{Exam-ready answer (EN):} Polling repeatedly checks device status; interrupt-driven I/O lets the CPU do other work until the device signals. Interrupts suit infrequent events, while polling may be preferable for very frequent events when interrupt overhead is high.\par
+\textbf{คำอธิบาย:} polling เสีย CPU ในการตรวจซ้ำ ส่วน interrupt มีต้นทุนการจัดการต่อครั้ง จึงเลือกตามอัตราเหตุการณ์ ความหน่วง และต้นทุนของระบบ ไม่ใช่ยึดว่ารูปแบบใดดีกว่าทุกครั้ง\par
+\textbf{Acceptable alternatives:} Example: interrupts for a keyboard; polling for a very high-rate device when frequent interrupts dominate overhead.\par
+\textbf{Common mistakes:} บอกว่า interrupt ไม่มี overhead; บอกว่า polling เหมาะกับทุกอุปกรณ์หรือ interrupt เหมาะกับทุกอุปกรณ์\par
+\textit{Source: Final\_2017.pdf, PDF หน้า 12, ข้อ 20; ข้อซ้ำใน Final\_2016.pdf, PDF หน้า 8, ข้อ 5.2; Lecture11\_IODevicesAndMassDataStorage.pdf, PDF หน้า 15–17 และ 21; original}\par\smallskip
+\item \textbf{Give a scenario where choosing a large filesystem block size might be a benefit; give an example where it might be of disadvantage.}\par
+\textbf{Exam-ready answer (EN):} A large block can improve sequential transfer efficiency for large files. It wastes space through internal fragmentation when many files are much smaller than one block.\par
+\textbf{คำอธิบาย:} ไฟล์ใหญ่ที่อ่านต่อเนื่องอาจเสีย overhead ต่อปริมาณข้อมูลน้อยลง แต่ไฟล์เล็กจำนวนมากอาจเหลือพื้นที่ว่างใน block สุดท้ายของแต่ละไฟล์\par
+\textbf{Acceptable alternatives:} Large blocks can reduce pointer or allocation metadata per byte, but may waste more space on small files.\par
+\textbf{Common mistakes:} ยกตัวอย่างเพียงข้อดีหรือข้อเสียด้านเดียว; เรียกพื้นที่เหลือภายใน block ว่า external fragmentation\par
+\textit{Source: Final\_2017.pdf, PDF หน้า 11, ข้อ 16; โจทย์เดียวกันใน Final\_2016.pdf, PDF หน้า 6, ข้อ 3.3; Lecture12\_FileSystemAndItsImplementation.pdf, PDF หน้า 21–22 และ 27; original}\par\smallskip
+\item \textbf{List the three file allocation techniques discussed in class.}\par
+\textbf{Exam-ready answer (EN):} Contiguous allocation; linked allocation; indexed allocation.\par
+\textbf{คำอธิบาย:} วิธีเดิมในข้อสอบถามหลักการ ข้อดี และข้อเสียของทั้งสามแบบ ในชุดฝึกนี้ย่อให้ตอบชื่อสามวิธีตามรูปแบบ short answer\par
+\textbf{Acceptable alternatives:} Contiguous, linked and indexed allocation.\par
+\textbf{Common mistakes:} ตอบชื่อ disk scheduling เช่น SSTF แทน file allocation\par
+\textit{Source: Final\_2017.pdf, PDF หน้า 12, ข้อ 18; Lecture12\_FileSystemAndItsImplementation.pdf, PDF หน้า 20–24 และ 27; adapted}\par\smallskip
+\item \textbf{What does FAT stand for?}\par
+\textbf{Exam-ready answer (EN):} File Allocation Table.\par
+\textbf{คำอธิบาย:} FAT ย่อจาก File Allocation Table; ในเชิงโครงสร้าง FAT ใช้ตารางแยกเก็บลิงก์ของบล็อก ซึ่งเป็นแนว linked allocation แต่ไม่จำเป็นต้องเขียนส่วนนี้เมื่อโจทย์ถามเพียงชื่อเต็ม\par
+\textbf{Acceptable alternatives:} File Allocation Table (FAT).\par
+\textbf{Common mistakes:} ขยาย FAT เป็น File Access Table; ตอบชนิด file allocation แทนชื่อเต็ม\par
+\textit{Source: bb os.pdf, PDF หน้า 10, ข้อ 31 เดิมเป็นปรนัย “Which file allocation method is FAT?”; นำตัวเลือกออกและปรับ wording เล็กน้อย; adapted: asks only for the acronym expansion so Part I does not reveal the short answer; Lecture12\_FileSystemAndItsImplementation.pdf, PDF หน้า 22–23; adapted}\par\smallskip
+\end{enumerate}\newpage
+\sectiontitle{Part III: Coding}
+\begin{enumerate}[leftmargin=*,itemsep=1em]
+\item \textbf{Source:} Reconstructed practice, not a verbatim past question. quiz-and-exam/final/Practice-final.pdf, PDF p.1 (handwritten recall of adding P5); lectures/Lecture10\_ResourceAllocationAndDeadlock.pdf, PDF/slide pp.16–18 (loop, left-first deadlock, last philosopher reversed); quiz-and-exam/final/os-20final-20.pdf, PDF p.11 (past question and student-supplied alternative). The initial code is normalized from slide 17, not a recovered 2568 question.\par
+\textbf{สมมติฐาน:} The five-person original has exactly one fork between adjacent philosophers; the added person and fork form a six-person ring with the stated mapping. Calls succeed, sem\_wait is not interrupted, and no thread is cancelled while holding a fork. Only shown fork waits matter; think/eat terminate and runnable holders eventually run. Driver creates six valid IDs after one initialization; no fairness guarantee.\par
+\textbf{Exam-ready answer (EN):} Initially, let each Pi acquire fi and then request f(i+1) mod 5. All five block because each requested fork is held by its neighbor. For six philosophers, create and initialize six fork semaphores, use modulo 6, and create IDs 0–5. Let P5 acquire f0 then f5 while P0–P4 acquire their left fork first. All acquisitions are in increasing fork-number order, so circular wait is impossible. Starvation freedom does not follow without further fairness guarantees.\par
+\textbf{อธิบายวิธีทำ:} โค้ดเดิมใช้ลำดับซ้ายก่อนทุกคน หากแต่ละคนได้ fork ซ้ายก่อนถูกสลับไปทำงานคนอื่น จะได้ trace ต่อไปนี้:\par
+P0 ถือ f0 รอ f1; P1 ถือ f1 รอ f2; P2 ถือ f2 รอ f3; P3 ถือ f3 รอ f4; P4 ถือ f4 รอ f0 ทุกคนรอ fork ที่เพื่อนถือและไม่มีใครไปถึง putforks จึง deadlock จริง ถ้าขยายเป็นหกคนโดยยังหยิบซ้ายก่อนทั้งหมด ก็เกิดวงเดียวกันโดยเพิ่ม P4 ถือ f4 รอ f5 และ P5 ถือ f5 รอ f0\par
+\par\smallskip
+วงเดิมมี mutual exclusion ของ fork, hold-and-wait, no preemption และ circular wait ครบ การแก้ด้านล่างคง left(p)=p แต่เปลี่ยน array และจำนวนรอบ initialize เป็น N=6, right(p)=(p+1)\%N, ให้ P5 ซึ่งเป็น N-1 หยิบขวา f0 ก่อนซ้าย f5 และให้ driver สร้าง ID 0–5 โดย ID มีอายุเพียงพอ\par
+\par\smallskip
+หลังแก้ลำดับคือ P0 f0\(\rightarrow\)f1, P1 f1\(\rightarrow\)f2, P2 f2\(\rightarrow\)f3, P3 f3\(\rightarrow\)f4, P4 f4\(\rightarrow\)f5 และ P5 f0\(\rightarrow\)f5 ทุกคนขอ fork จากเลขน้อยไปมากจึงไม่มีวงรอ fork ได้ ตัวอย่างหลังแก้: ถ้า P5 ได้ f0 ก่อน P0 จะรอ f0 โดยยังไม่ถือ fork; P5 ขอ f5 และกินได้เมื่อ f5 ว่าง จากนั้นคืน f5 และ f0 แล้วคนอื่นจึงมีโอกาสไปต่อ\par
+\par\smallskip
+Semaphore ที่เริ่ม 1 ป้องกันเพื่อนข้างเคียงถือ fork เดียวกันพร้อมกัน ในทาง topology มีได้สูงสุดสามคนกินพร้อมกันสำหรับวงหกคน และวิธีนี้เปิดโอกาสให้เกิดได้ เช่น P0, P2, P4 แต่ไม่ได้รับประกันว่าตารางทำงานจะเลือกสามคนพร้อมกัน ความก้าวหน้าต้องสมมติว่า thread ที่ถือ fork ได้รันและคืน fork; ไม่มีข้อสรุปว่าแต่ละคนจะไม่อดอาหาร เพราะ semaphore/scheduler อาจไม่เป็นธรรม\par
+\par\smallskip
+ตรวจ boundary: right(4)=5 และ right(5)=0; forks[5] แบบเดิมเข้าไม่ถึง f5 อย่างปลอดภัย หากคง \%5 ข้างขวาของ P4/P5 จะผิด แม้ใช้ array ใหญ่ขึ้น การ post ต้องครบทั้งสอง fork ที่ได้มาโดยไม่ post เกิน\par
+\par\smallskip
+เกณฑ์ตรวจเพื่อฝึก: trace เดิมที่ติดจริง; array/modulo/initialization/thread IDs; การแก้ลำดับพร้อมโค้ดครบ; พิสูจน์และข้อจำกัดเรื่อง fairness\par
+\par\smallskip
+โค้ดที่แก้ครบ:\par
+\par\smallskip
+\par\smallskip
+\begin{lstlisting}
+#include <semaphore.h>
+
+#define N 6
+sem_t forks[N];
+
+void think(int p);  /* supplied elsewhere */
+void eat(int p);    /* supplied elsewhere */
+
+void init_forks(void) {
+    for (int i = 0; i < N; ++i)
+        sem_init(&forks[i], 0, 1);
+}
+
+int left(int p)  { return p; }
+int right(int p) { return (p + 1) % N; }
+
+void getforks(int p) {
+    if (p == N - 1) {
+        sem_wait(&forks[right(p)]);
+        sem_wait(&forks[left(p)]);
+    } else {
+        sem_wait(&forks[left(p)]);
+        sem_wait(&forks[right(p)]);
+    }
+}
+
+void putforks(int p) {
+    sem_post(&forks[left(p)]);
+    sem_post(&forks[right(p)]);
+}
+
+void philosopher(int p) {
+    while (1) {
+        think(p);
+        getforks(p);
+        eat(p);
+        putforks(p);
+    }
+}
+\end{lstlisting}
+\item \textbf{Source:} Reconstructed practice, adapted from lectures/Lecture9\_ConditionVariablesAndSemaphores.pdf, physical PDF pp.32–34 (printed slides 33–35: faulty code, empty-buffer trace, corrected order). quiz-and-exam/final/รวมข้อสอบเก่า.pdf, PDF p.15, contains a student-added copy of the faulty order as an example, not an official correction; its duplicate รวมข้อสอบเก่า\_FINAL\_OS.pdf has identical SHA-256. The circular-buffer helpers, initial values, finite driver assumptions and wording are explicit additions.\par
+\textbf{สมมติฐาน:} One producer and one consumer, CAPACITY=3, initially empty, in=out=0. Initialization is called once. All semaphore calls succeed and are not interrupted; no cancellation or other locks. put/get take bounded time under mutex. The driver keeps both sides active with a compatible number of operations for eventual completion; a runnable mutex holder is eventually scheduled. POSIX semaphore fairness is not assumed.\par
+\textbf{Exam-ready answer (EN):} With an empty buffer, the consumer acquires mutex and then blocks on full = 0. The producer cannot acquire mutex to put an item and post full. With a full buffer, a producer can similarly hold mutex while waiting on empty = 0, preventing the consumer from removing an item. Wait for empty or full before acquiring mutex, protect only put/get with mutex, release mutex, and then post the opposite counting semaphore. This removes these dependency cycles, but termination of both sides and starvation freedom require additional assumptions.\par
+\textbf{อธิบายวิธีทำ:} ค่าเริ่มต้น: empty=3, full=0 และ mutex=1 โดย empty นับสิทธิ์ช่องว่างที่ยังไม่ถูกจอง ส่วน full นับสิทธิ์ข้อมูลพร้อมอ่านที่ยังไม่ถูกจอง mutex ป้องกันตัว buffer และตัวชี้ in/out\par
+\par\smallskip
+Trace เมื่อ buffer ว่าง:\par
+1. C wait(mutex) สำเร็จ จึงถือ mutex\par
+2. C wait(full) แล้ว block เพราะ full=0; C ยังถือ mutex\par
+3. P ขอ wait(mutex) แล้ว block เพราะ C ถือ mutex\par
+4. C จะไปต่อได้เมื่อ P put แล้ว post(full) แต่ P เข้าไป put ไม่ได้เพราะรอ mutex จาก C จึงเกิดวงรอระหว่าง thread และเหตุการณ์ที่อีกฝ่ายต้องทำ\par
+\par\smallskip
+กรณีเต็มเป็นภาพกลับกัน: เมื่อบรรจุ 3 ชิ้นแล้ว empty=0, P อาจถือ mutex แล้วรอ empty ส่วน C รอ mutex จึง get และ post(empty) ไม่ได้\par
+\par\smallskip
+แก้โดย P รอ empty ก่อนเข้า mutex แล้ว put, ปล่อย mutex และ post full; C รอ full ก่อนเข้า mutex แล้ว get, ปล่อย mutex และ post empty ลำดับนี้ตรงกับแนวแก้ใน Lecture 9 โค้ดด้านล่างแสดง helper และ initialization ครบด้วย\par
+\par\smallskip
+Trace หลังแก้ในกรณีว่าง: C wait(full) แล้วหลับโดยไม่ถือ mutex; P wait(empty) ได้หนึ่งสิทธิ์ เข้าถือ mutex, put, ปล่อย mutex, post(full); C ตื่น ได้สิทธิ์ข้อมูล เข้าถือ mutex, get, ปล่อย mutex แล้ว post(empty) เมื่อทั้งสองทำรอบนี้ครบ buffer กลับมาว่าง ค่า empty/full จึงกลับเป็น 3/0 หากไม่มีการทำงานอื่นแทรก\par
+\par\smallskip
+mutex ยังคงให้ mutual exclusion กับ put/get; counting semaphores ป้องกันการใส่เกินหรือดึงจาก buffer ว่างโดยจองสิทธิ์ก่อน ไม่ควรยืนยันว่า empty + full = 3 ตลอดทุกจังหวะ เพราะสิทธิ์อาจถูก thread จองไว้ระหว่าง wait กับ post ฝั่งตรงข้าม\par
+\par\smallskip
+เหตุผลด้าน deadlock: ไม่มีใครรอ full หรือ empty โดยถือ mutex จึงตัดวงพึ่งพาแบบที่แสดง ในโปรโตคอลนี้ เมื่อมี producer/consumer ที่สอดคล้องกันและผู้ถือ mutex ได้รันจนปล่อย จะไม่มี deadlock จากลำดับ mutex กับเงื่อนไขดังกล่าว ไม่ได้ทำลาย hold-and-wait ทั้งระบบ: thread ที่ wait(empty/full) สำเร็จอาจถือสิทธิ์นั้นขณะรอ mutex และ full/empty เป็น counting semaphore สำหรับสัญญาณ/สิทธิ์ ไม่ใช่ owned mutex จึงไม่ควรวาดเป็นเจ้าของ resource แบบ mutex โดยไม่กำหนดแบบจำลองให้ชัด ถ้าไม่มี producer หรือจำนวนผลิตไม่พอกับจำนวนเรียก consumer การรอข้อมูลอาจดำเนินต่อไปโดยไม่มีคู่มาทำ ไม่ใช่หลักประกันว่าทุก workload จะจบ และไม่มี fairness/starvation guarantee ราย thread โดยอัตโนมัติ\par
+\par\smallskip
+เกณฑ์ตรวจเพื่อฝึก: trace ว่างและเต็ม; ย้าย wait ทั้งสองด้าน; ลำดับ post และคุ้มครอง buffer; อธิบายข้อจำกัดเรื่องสิทธิ์ที่จองและ fairness\par
+\par\smallskip
+โค้ดที่แก้ครบ:\par
+\par\smallskip
+\par\smallskip
+\begin{lstlisting}
+#include <semaphore.h>
+
+#define CAPACITY 3
+sem_t empty, full, mutex;
+int buffer[CAPACITY], in = 0, out = 0;
+
+void init_buffer(void) {
+    sem_init(&empty, 0, CAPACITY);
+    sem_init(&full, 0, 0);
+    sem_init(&mutex, 0, 1);
+}
+
+/* Called only while mutex is held. */
+void put(int item) {
+    buffer[in] = item;
+    in = (in + 1) % CAPACITY;
+}
+
+int get(void) {
+    int item = buffer[out];
+    out = (out + 1) % CAPACITY;
+    return item;
+}
+
+void producer(int item) {
+    sem_wait(&empty);
+    sem_wait(&mutex);
+    put(item);
+    sem_post(&mutex);
+    sem_post(&full);
+}
+
+int consumer(void) {
+    sem_wait(&full);
+    sem_wait(&mutex);
+    int item = get();
+    sem_post(&mutex);
+    sem_post(&empty);
+    return item;
+}
+\end{lstlisting}
+\end{enumerate}

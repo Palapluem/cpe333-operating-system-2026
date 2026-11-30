@@ -1,0 +1,97 @@
+\sectiontitle{Coding Preparation: Dining Philosophers}
+\noindent เอกสารนี้รวบรวมแบบจำลองจากสไลด์ แนวเพิ่ม P5 และวิธีสำรอง สำหรับโค้ด POSIX C ที่แก้ครบพร้อม execution trace ให้ดูเฉลย Part III ข้อ 1 ของ Mock v1 และ v2\par\medskip
+
+\noindent\textbf{หลักฐานและข้อจำกัด}\par
+\noindent\texttt{Practice-final.pdf} หน้า PDF 1 มีบันทึกแนวว่าให้เพิ่ม P5 พร้อมโค้ด แต่ไม่มีโจทย์ปี 2568 ฉบับเต็ม ข้อสอบฝึกจึงเป็นการเรียบเรียงจากบันทึกและ Lecture 10 หน้า PDF 16--18 ไม่ใช่การถอดโจทย์ปี 2568 คำต่อคำ\par\medskip
+
+\noindent\textbf{แนวคิดและ pseudo-code จาก Lecture 10 หน้า 16--18}\par
+\noindent สไลด์เริ่มจาก P0--P4 และ f0--f4 โดยแต่ละคนทำงานซ้ำดังนี้:\par
+\begin{lstlisting}
+while (1) {
+    think();
+    getforks(p);
+    eat();
+    putforks(p);
+}
+\end{lstlisting}
+\noindent หน้า 17 แสดงแนวหยิบซ้ายก่อนทุกคน ซึ่งเกิด circular wait ได้:\par
+\begin{lstlisting}
+sem_t left(int p)  { return p; }
+sem_t right(int p) { return (p + 1) % 5; }
+
+void getforks(p) {
+    sem_wait(forks[left(p)]);
+    sem_wait(forks[right(p)]);
+}
+
+void putforks(p) {
+    sem_post(forks[left(p)]);
+    sem_post(forks[right(p)]);
+}
+\end{lstlisting}
+\noindent หน้า 18 ให้ P4 หยิบขวาก่อน โดยคนอื่นหยิบซ้ายก่อน:\par
+\begin{lstlisting}
+void getforks(p) {
+    if (p == 4) {
+        sem_wait(forks[right(p)]);
+        sem_wait(forks[left(p)]);
+    } else {
+        sem_wait(forks[left(p)]);
+        sem_wait(forks[right(p)]);
+    }
+}
+\end{lstlisting}
+\noindent ข้อความข้างต้นรักษารูปแบบ pseudo-code ในสไลด์ เช่น ชนิดคืนค่าของ \texttt{left/right}, parameter \texttt{p} และอาร์กิวเมนต์ semaphore ยังไม่ได้เขียนเป็น POSIX C ที่คอมไพล์ตรง ๆ ส่วนโค้ดใน Mock ปรับชนิดและใช้ \texttt{\&forks[i]} เพื่อให้รูปแบบ C ชัดเจน\par\medskip
+
+\noindent\textbf{เมื่อเพิ่ม P5: สิ่งที่ต้องตรวจ}\par
+\noindent เมื่อต่อยอดอัลกอริทึมในสไลด์เป็น P0--P5 และ f0--f5 ให้ขยาย array/initialization เป็น 6, เปลี่ยน modulo เป็น 6 และเปลี่ยนเงื่อนไขจาก P4 เป็น philosopher คนสุดท้าย P5: P0--P4 หยิบซ้ายก่อนขวา ส่วน P5 หยิบขวา f0 ก่อนซ้าย f5 เพื่อตัด circular wait นี่คือคำตอบหลักใน Mock Part III ข้อ 1; การบังคับให้ทุกคนหยิบเลขน้อยก่อนเป็นอีกวิธีที่ถูกได้ แต่ไม่ใช่การคง branch ตามสไลด์\par\medskip
+\begin{center}
+\begin{tabular}{c c c l}
+Philosopher & Left & Right & ลำดับหยิบ \\
+\hline
+P0 & f0 & f1 & f0, f1 \\
+P1 & f1 & f2 & f1, f2 \\
+P2 & f2 & f3 & f2, f3 \\
+P3 & f3 & f4 & f3, f4 \\
+P4 & f4 & f5 & f4, f5 \\
+P5 & f5 & f0 & f0, f5 \\
+\end{tabular}
+\end{center}
+\noindent ถ้ายังให้ P4 กลับลำดับเพียงคนเดียวหลังแก้ array และ modulo วงหกคนนี้ก็อาจยัง deadlock-free แต่ไม่ตรงนโยบาย global increasing order ที่โจทย์ v1 กำหนด ห้ามสรุปว่าทางเลือกนั้น deadlock โดยอัตโนมัติ\par\medskip
+
+\sectiontitle{โจทย์สำรอง: Room Semaphore}
+\noindent\textbf{Practice question.} For six philosophers P0--P5 and six forks, use a counting semaphore to allow at most five philosophers to try acquiring forks simultaneously. Give complete initialization, acquisition, and release routines. Explain why this prevents fork deadlock and whether it guarantees starvation freedom.\par\medskip
+\noindent\textbf{Exam-ready answer (EN).} Initialize \texttt{room} to 5 and each fork semaphore to 1. Acquire \texttt{room} before either fork, and release it after both forks have been returned. At most five philosophers compete for six forks, so the all-six circular wait cannot form. This does not itself guarantee starvation freedom.\par\medskip
+\newpage
+\noindent\textbf{โค้ดตัวอย่าง:}\par
+\noindent\begin{minipage}{\linewidth}
+\begin{lstlisting}
+#include <semaphore.h>
+
+#define N 6
+sem_t forks[N], room;
+
+void init_forks(void) {
+    sem_init(&room, 0, N - 1);
+    for (int i = 0; i < N; ++i)
+        sem_init(&forks[i], 0, 1);
+}
+
+int left(int p)  { return p; }
+int right(int p) { return (p + 1) % N; }
+
+void getforks(int p) {
+    sem_wait(&room);
+    sem_wait(&forks[left(p)]);
+    sem_wait(&forks[right(p)]);
+}
+
+void putforks(int p) {
+    sem_post(&forks[right(p)]);
+    sem_post(&forks[left(p)]);
+    sem_post(&room);
+}
+\end{lstlisting}
+\end{minipage}\par
+\noindent\textbf{เหตุผลและข้อจำกัด.} ในวงแหวนนี้ หากมีผู้ขอ fork ได้พร้อมกันสูงสุด 5 คน จะเกิดวงที่ทั้ง 6 คนต่างถือ fork ซ้ายและรอ fork ขวาไม่ได้ อีกทั้งเมื่อแต่ละคนถือได้เพียง fork ซ้ายหนึ่งอัน จะเหลือ fork อย่างน้อยหนึ่งอันที่ไม่ได้ถูกถือและ philosopher ที่อยู่ติด fork นั้นมีโอกาสได้ fork ครบ ทั้งนี้สมมติว่าผู้ถือ resource ได้รันจนคืน resource, การเรียก semaphore สำเร็จ และไม่มี resource อื่นทำให้ติดค้าง การจำกัดจำนวนไม่รับประกัน fairness หรือป้องกัน starvation ของแต่ละคนโดยตัวมันเอง\par\medskip
+\noindent\textbf{การอ้างอิง:} Lecture 10 หน้า PDF 16--18; Lecture 9 หน้า PDF 25--27 เรื่อง semaphore; Practice-final.pdf หน้า PDF 1. โจทย์ room semaphore นี้เป็นแบบฝึกเสริม มิใช่โจทย์จริงที่ยืนยันแล้ว

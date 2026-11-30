@@ -1,0 +1,425 @@
+% เนื้อหาโจทย์สำหรับ v1
+\sectiontitle{Part I: Multiple Choice (30 questions)}
+\begingroup\small
+\begin{questions}\setlength{\itemsep}{0.08cm}
+\question \begin{minipage}[t]{\linewidth}
+What is not true about concurrency?
+\begin{verticalchoices}
+\item Operating system can run many processes at the same time on multi-core processor
+\item Operating system can run many threads at the same time on multi-core processor
+\item Memory of a process cannot be shared with other processes
+\item When a process has several threads, race condition might occur
+\item Only one process can execute on a single logical processor at one time
+\end{verticalchoices}\end{minipage}
+\question \begin{minipage}[t]{\linewidth}
+What is not true about thread?
+\begin{verticalchoices}
+\item Each thread has separate address spaces
+\item Each thread has its own PC
+\item Threads in the same process share its address space and other process-wide resources
+\item Kernel-level threads can be context-switched by the operating system
+\item Thread shares data but has separate stack
+\end{verticalchoices}\end{minipage}
+\question \begin{minipage}[t]{\linewidth}
+What is not true about race condition?
+\begin{verticalchoices}
+\item A mutex can help prevent a race condition when entering a critical region
+\item Mutex allows one of several threads to enter a critical region
+\item Race condition makes process runs faster
+\item Race condition might occur when threads share resources
+\item A race condition on shared data cannot occur when all accesses are properly synchronized
+\end{verticalchoices}\end{minipage}
+\question \begin{minipage}[t]{\linewidth}
+Which statement by itself accesses only an automatic local variable private to the current invocation? Assume count, sum and i in choices B–D are shared, while the i declared in the for loop is local.
+\begin{verticalchoices}
+\item for(int i=10;i>0;i--);
+\item count = count + 1
+\item sum += i
+\item i++
+\item all of them can be a critical region
+\end{verticalchoices}\end{minipage}
+\question \begin{minipage}[t]{\linewidth}
+Which Pthreads function causes the main thread to wait for a child thread to terminate?
+\begin{verticalchoices}
+\item pthread\_cond\_wait
+\item pthread\_join
+\item pthread\_create
+\item pthread\_cond\_init
+\item pthread\_mutex\_init
+\end{verticalchoices}\end{minipage}
+\question \begin{minipage}[t]{\linewidth}
+At a particular time of computation, the value of a counting semaphore is 7. Then 20 ‘P’ operations and 15 ‘V’ operations were completed on this semaphore. The resulting value of the semaphore is:
+\begin{verticalchoices}
+\item 42
+\item 2
+\item 7
+\item 12
+\item 22
+\end{verticalchoices}\end{minipage}
+\question \begin{minipage}[t]{\linewidth}
+Which choice lists all the shown software approaches that can help reduce wasted CPU cycles while waiting for a lock?
+\begin{verticalchoices}
+\item Sleep instead of spin
+\item Yield system call
+\item Park when the lock is unavailable
+\item Use a waiting queue with blocking for lock requests
+\item All are software supports to solve wasting cycles
+\end{verticalchoices}\end{minipage}
+\question \begin{minipage}[t]{\linewidth}
+In a bounded-buffer solution using a mutex and two condition variables named empty and fill, which statement is not true?
+\begin{verticalchoices}
+\item A single-condition-variable version using signal can fail
+\item When the buffer is full, the producer waits on the empty condition variable
+\item When the buffer is empty, the consumer waits on the fill condition variable
+\item Mutex is used to count available items
+\item The solution uses a mutex and two separate condition variables, empty and fill
+\end{verticalchoices}\end{minipage}
+\question \begin{minipage}[t]{\linewidth}
+Which condition-variable signal does the producer call after it produces an item in the bounded-buffer pseudocode?
+\begin{verticalchoices}
+\item mutex\_lock(\&mutex)
+\item mutex\_unlock(\&mutex)
+\item cond\_signal(\&fill)
+\item cond\_signal(\&empty)
+\item cond\_wait(\&fill,\&mutex)
+\end{verticalchoices}\end{minipage}
+\question \begin{minipage}[t]{\linewidth}
+Which condition-variable signal does the consumer call after it consumes an item in the bounded-buffer pseudocode?
+\begin{verticalchoices}
+\item mutex\_lock(\&mutex)
+\item mutex\_unlock(\&mutex)
+\item cond\_signal(\&fill)
+\item cond\_signal(\&empty)
+\item cond\_wait(\&fill,\&mutex)
+\end{verticalchoices}\end{minipage}
+\question \begin{minipage}[t]{\linewidth}
+What is true about semaphore?
+\begin{verticalchoices}
+\item There are binary and continuous semaphore
+\item When sem\_post is called, value is decreased by 1
+\item When sem\_wait is call, value is increased by 1
+\item Semaphore value can only be 0 and 1
+\item Semaphore can be used to create mutex
+\end{verticalchoices}\end{minipage}
+\question \begin{minipage}[t]{\linewidth}
+Which statement is not true?
+\begin{verticalchoices}
+\item Each resource types only have one instance
+\item A process has to request for a resource before use
+\item A process needs to hold a resource while using it
+\item When a process finish the task, resources can be released
+\item A process can hold a processor while it is executing
+\end{verticalchoices}\end{minipage}
+\question \begin{minipage}[t]{\linewidth}
+Which problem involving processes waiting indefinitely for resources held by one another can be caused by resource allocation?
+\begin{verticalchoices}
+\item Race condition
+\item Deadlock
+\item Trashing
+\item Internal fragmentation
+\item Zombie
+\end{verticalchoices}\end{minipage}
+\question \begin{minipage}[t]{\linewidth}
+What is true about deadlock?
+\begin{verticalchoices}
+\item A deadlock needs more than one process to occur
+\item Deadlock will occur when many processes are waiting for CPU
+\item Deadlock will occur when virtual memory is running low
+\item Deadlock will occur if process need to hold resources and wait for other resources
+\item Deadlock can occur even if there is only one resource type
+\end{verticalchoices}\end{minipage}
+\question \begin{minipage}[t]{\linewidth}
+What is not the four conditions of deadlock?
+\begin{verticalchoices}
+\item Mutual exclusion
+\item Non-preemption
+\item Virtualization
+\item Hold and wait
+\item Circular wait
+\end{verticalchoices}\end{minipage}
+\question \begin{minipage}[t]{\linewidth}
+Which condition is necessary, but not sufficient in general, for a resource-allocation deadlock?
+\begin{verticalchoices}
+\item Resource allocation graph has circle
+\item Banker algorithm is in a safe state
+\item There is no resource in holding
+\item Resource can be preempted
+\item Resource allocation graph has no circle
+\end{verticalchoices}\end{minipage}
+\question \begin{minipage}[t]{\linewidth}
+Which choice lists all of the following deadlock management methods that prevent deadlock?
+\begin{verticalchoices}
+\item Prevention
+\item Avoidance
+\item Detection
+\item Both prevention and avoidance
+\item Deadlock will occur in all management
+\end{verticalchoices}\end{minipage}
+\question \begin{minipage}[t]{\linewidth}
+Which deadlock management needs recovery?
+\begin{verticalchoices}
+\item Prevention
+\item Avoidance
+\item Detection
+\item Both prevention and avoidance
+\item All managements need recovery scheme
+\end{verticalchoices}\end{minipage}
+\question \begin{minipage}[t]{\linewidth}
+Which problem does requesting resource in increasing order would solve?
+\begin{verticalchoices}
+\item No preemption
+\item Hold and wait
+\item Mutual exclusion
+\item Circular wait
+\item Starvation
+\end{verticalchoices}\end{minipage}
+\question \begin{minipage}[t]{\linewidth}
+Which pair of generic operation names attempts lock or semaphore acquisition without blocking and can be used in a protocol that releases held resources on failure?
+\begin{verticalchoices}
+\item test\_and\_set
+\item yield
+\item try\_lock and try\_wait
+\item fetch\_and\_add
+\item request resource in increasing order
+\end{verticalchoices}\end{minipage}
+\question \begin{minipage}[t]{\linewidth}
+What is not true about Banker’s algorithm?
+\begin{verticalchoices}
+\item Process must declare maximum number of resources
+\item Deadlock might occur in safe state
+\item Need is Max minus allocation
+\item Deadlock might occur in an unsafe state
+\item A valid available request can be granted if the resulting state is safe
+\end{verticalchoices}\end{minipage}
+\question \begin{minipage}[t]{\linewidth}
+Which of the following is not included in an inode in Linux? Consider a nonempty regular file using the traditional direct-block-pointer inode layout, not an extent-based or inline-data layout.
+\begin{verticalchoices}
+\item File owner
+\item File name
+\item File modification date
+\item Slots for direct block pointers, which may be empty for unallocated blocks.
+\item File permission bits
+\end{verticalchoices}\end{minipage}
+\question \begin{minipage}[t]{\linewidth}
+For resource types with one instance each, which statement is not true?
+\begin{verticalchoices}
+\item A wait-for graph has the same nodes and edges as a resource-allocation graph
+\item Resource allocation graph is used in deadlock avoidance
+\item Resource allocation graph is used in deadlock detection
+\item There is no resource in wait-for graph
+\item Deadlock occurs when there is a loop in wait-for graph
+\end{verticalchoices}\end{minipage}
+\question \begin{minipage}[t]{\linewidth}
+Which of the following lists the file-allocation methods?
+\begin{verticalchoices}
+\item Contiguous allocation
+\item Linked allocation
+\item Indexed allocation
+\item All of the above
+\item Shortest-seek-time-first (SSTF) disk scheduling
+\end{verticalchoices}\end{minipage}
+\question \begin{minipage}[t]{\linewidth}
+Which statement is not true?
+\begin{verticalchoices}
+\item Polling is always the most efficient method to access I/O
+\item Interrupt can be hardware and software
+\item Interrupt frees up processor to do something else
+\item DMA moves data from device directly into memory
+\item Interrupt vector table stores locations of service routines
+\end{verticalchoices}\end{minipage}
+\question \begin{minipage}[t]{\linewidth}
+Which layer knows how to read and write specific block of device?
+\begin{verticalchoices}
+\item Application layer
+\item File system
+\item Generic block layer
+\item Device driver
+\item All layers can directly read and write blocks on device
+\end{verticalchoices}\end{minipage}
+\question \begin{minipage}[t]{\linewidth}
+Which Disk Scheduling Algorithm might cause starvation? Assume SCAN and LOOK complete each sweep despite new requests arriving.
+\begin{verticalchoices}
+\item FCFS
+\item SSTF
+\item SCAN
+\item LOOK
+\item No starvation in disk scheduling
+\end{verticalchoices}\end{minipage}
+\question \begin{minipage}[t]{\linewidth}
+Which Disk Scheduling Algorithm sweeps from one physical end of the disk to the other and then back, even if there is no request at an end?
+\begin{verticalchoices}
+\item FCFS
+\item SSTF
+\item SPTF
+\item SCAN
+\item LOOK
+\end{verticalchoices}\end{minipage}
+\question \begin{minipage}[t]{\linewidth}
+What is not true about RAID
+\begin{verticalchoices}
+\item RAID 0 is striping with no mirror
+\item RAID 1 is mirror with no striping
+\item RAID 2 has error correcting code
+\item RAID 3 is Bit-striping and dedicated parity disk
+\item RAID 4 is Block-striping and block-mirroring
+\end{verticalchoices}\end{minipage}
+\question \begin{minipage}[t]{\linewidth}
+Which file allocation method is FAT?
+\begin{verticalchoices}
+\item Linked allocation
+\item Contiguous allocation
+\item Indexed allocation
+\item Multi-level indexed allocation
+\item Combined scheme
+\end{verticalchoices}\end{minipage}
+\end{questions}\endgroup\newpage
+\sectiontitle{Part II: Short Answer (15 questions)}
+\begingroup\small
+\begin{questions}\setcounter{question}{30}\renewcommand{\thequestion}{\number\numexpr\value{question}-30\relax}
+\question What is the benefit of thread over process when context switching occurs?\par\noindent\makebox[\linewidth]{\hrulefill}\par\smallskip
+\noindent\makebox[\linewidth]{\hrulefill}\par\smallskip
+\question Explain how can a race condition effect the result of concurrency execution?\par\noindent\makebox[\linewidth]{\hrulefill}\par\smallskip
+\noindent\makebox[\linewidth]{\hrulefill}\par\smallskip
+\question Give an example of code to create a lock from test\_and\_set()\par\noindent\makebox[\linewidth]{\hrulefill}\par\smallskip
+\noindent\makebox[\linewidth]{\hrulefill}\par\smallskip
+\question How can you eliminate the time wasted in spinning loop in lock?\par\noindent\makebox[\linewidth]{\hrulefill}\par\smallskip
+\noindent\makebox[\linewidth]{\hrulefill}\par\smallskip
+\question Name two requirements of a correct critical-section solution and briefly state what each guarantees.\par\noindent\makebox[\linewidth]{\hrulefill}\par\smallskip
+\noindent\makebox[\linewidth]{\hrulefill}\par\smallskip
+\question Give an example where a counting semaphore is more suitable than a single mutex, and explain why.\par\noindent\makebox[\linewidth]{\hrulefill}\par\smallskip
+\noindent\makebox[\linewidth]{\hrulefill}\par\smallskip
+\question Briefly describe the concept of producer/consumer (bounded buffer) and give one example of real world application that fits the concept.\par\noindent\makebox[\linewidth]{\hrulefill}\par\smallskip
+\noindent\makebox[\linewidth]{\hrulefill}\par\smallskip
+\question Compare the two concepts of 'conditional variable' and 'semaphore' by given definition for both terms and explicitly state the differences between the two.\par\noindent\makebox[\linewidth]{\hrulefill}\par\smallskip
+\noindent\makebox[\linewidth]{\hrulefill}\par\smallskip
+\newpage
+\question Explain the difference between Deadlock and Starvation.\par\noindent\makebox[\linewidth]{\hrulefill}\par\smallskip
+\noindent\makebox[\linewidth]{\hrulefill}\par\smallskip
+\question Assuming the operating system detects the system is deadlocked, what can the operating system do to recover from deadlock?\par\noindent\makebox[\linewidth]{\hrulefill}\par\smallskip
+\noindent\makebox[\linewidth]{\hrulefill}\par\smallskip
+\question Name at least three factors that affect the access time of a hard disk.\par\noindent\makebox[\linewidth]{\hrulefill}\par\smallskip
+\noindent\makebox[\linewidth]{\hrulefill}\par\smallskip
+\question Processor and I/O Controller can work together in two different ways. First, the processor uses generic I/O commands with Memory-mapped I/O. Second, processor sends special I/O commands directly to each I/O controller. Explain the mechanism of both methods and discuss their differences.\par\noindent\makebox[\linewidth]{\hrulefill}\par\smallskip
+\noindent\makebox[\linewidth]{\hrulefill}\par\smallskip
+\question What is the reference count field in the inode? You should consider its relationship to directory entries in you answer.\par\noindent\makebox[\linewidth]{\hrulefill}\par\smallskip
+\noindent\makebox[\linewidth]{\hrulefill}\par\smallskip
+\question What file allocation strategy is most appropriate for random access files?\par\noindent\makebox[\linewidth]{\hrulefill}\par\smallskip
+\noindent\makebox[\linewidth]{\hrulefill}\par\smallskip
+\question Give two advantages of RAID over a single disk.\par\noindent\makebox[\linewidth]{\hrulefill}\par\smallskip
+\noindent\makebox[\linewidth]{\hrulefill}\par\smallskip
+\end{questions}\endgroup\newpage
+\sectiontitle{Part III: Coding (2 questions)}
+\begingroup\small\lstset{basicstyle=\codefont\fontsize{9.5}{10.5}\selectfont,aboveskip=0pt,belowskip=0pt}
+\begin{questions}\setcounter{question}{45}\renewcommand{\thequestion}{\number\numexpr\value{question}-45\relax}
+\question Dining Philosophers: Adding P5\par
+\par\smallskip
+Five philosophers P0–P4 share five forks. Each fork has a binary semaphore initialized by init\_forks(). The driver creates one thread per philosopher; think(p) and eat(p) are supplied elsewhere.\par
+\par\smallskip
+Add P5 between P4 and P0 and add fork f5. Modify the code and state any driver changes. Preserve the algorithm in the given code: P0–P4 acquire left before right, while the last philosopher acquires right before left. Show the fork indices and acquisition order for P0–P5, and explain whether the solution guarantees freedom from deadlock and starvation.\par
+\noindent\textit{Assumptions: Assume semaphore calls succeed, no thread is cancelled, think() and eat() return in finite time, and no other resources are acquired while holding forks. A runnable thread holding a fork is eventually scheduled; semaphore fairness is not assumed.}\par\smallskip
+\noindent\begin{minipage}{\linewidth}
+\begin{lstlisting}
+#include <semaphore.h>
+\end{lstlisting}
+\end{minipage}\par
+\noindent\begin{minipage}{\linewidth}
+\begin{lstlisting}
+sem_t forks[5];
+\end{lstlisting}
+\end{minipage}\par
+\noindent\begin{minipage}{\linewidth}
+\begin{lstlisting}
+void think(int p);  /* supplied elsewhere */
+void eat(int p);    /* supplied elsewhere */
+\end{lstlisting}
+\end{minipage}\par
+\noindent\begin{minipage}{\linewidth}
+\begin{lstlisting}
+void init_forks(void) {
+    for (int i = 0; i < 5; ++i)
+        sem_init(&forks[i], 0, 1);
+}
+\end{lstlisting}
+\end{minipage}\par
+\noindent\begin{minipage}{\linewidth}
+\begin{lstlisting}
+int left(int p)  { return p; }
+int right(int p) { return (p + 1) % 5; }
+\end{lstlisting}
+\end{minipage}\par
+\noindent\begin{minipage}{\linewidth}
+\begin{lstlisting}
+void getforks(int p) {
+    if (p == 4) {
+        sem_wait(&forks[right(p)]);
+        sem_wait(&forks[left(p)]);
+    } else {
+        sem_wait(&forks[left(p)]);
+        sem_wait(&forks[right(p)]);
+    }
+}
+\end{lstlisting}
+\end{minipage}\par
+\noindent\begin{minipage}{\linewidth}
+\begin{lstlisting}
+void putforks(int p) {
+    sem_post(&forks[left(p)]);
+    sem_post(&forks[right(p)]);
+}
+\end{lstlisting}
+\end{minipage}\par
+\noindent\begin{minipage}{\linewidth}
+\begin{lstlisting}
+void philosopher(int p) {
+    while (1) {
+        think(p);
+        getforks(p);
+        eat(p);
+        putforks(p);
+    }
+}
+\end{lstlisting}
+\end{minipage}\par
+\newpage
+\question Two Locks and Deadlock\par
+\par\smallskip
+Two threads use shared mutexes A and B. Both mutexes are initially unlocked. Each thread calls its corresponding function below once; critical\_section(id) accesses shared data and returns. The driver and the body of critical\_section are supplied elsewhere. No other code acquires A or B.\par
+\par\smallskip
+Can the given code deadlock? If so, give an execution sequence showing the lock held and requested by each thread. Modify the complete functions to prevent this deadlock without removing mutual exclusion. Explain your prevention argument and whether your solution guarantees that each thread eventually enters its critical section.\par
+\noindent\textit{Assumptions: Assume mutex calls succeed, critical\_section() returns, and no cancellation or other blocking occurs while a lock is held. A runnable lock holder is eventually scheduled; fairness is not assumed.}\par\smallskip
+\noindent\begin{minipage}{\linewidth}
+\begin{lstlisting}
+#include <pthread.h>
+\end{lstlisting}
+\end{minipage}\par
+\noindent\begin{minipage}{\linewidth}
+\begin{lstlisting}
+pthread_mutex_t A = PTHREAD_MUTEX_INITIALIZER;
+pthread_mutex_t B = PTHREAD_MUTEX_INITIALIZER;
+void critical_section(int thread_id); /* supplied elsewhere */
+\end{lstlisting}
+\end{minipage}\par
+\noindent\begin{minipage}{\linewidth}
+\begin{lstlisting}
+void thread0(void) {
+    pthread_mutex_lock(&A);
+    pthread_mutex_lock(&B);
+    critical_section(0);
+    pthread_mutex_unlock(&B);
+    pthread_mutex_unlock(&A);
+}
+\end{lstlisting}
+\end{minipage}\par
+\noindent\begin{minipage}{\linewidth}
+\begin{lstlisting}
+void thread1(void) {
+    pthread_mutex_lock(&B);
+    pthread_mutex_lock(&A);
+    critical_section(1);
+    pthread_mutex_unlock(&A);
+    pthread_mutex_unlock(&B);
+}
+\end{lstlisting}
+\end{minipage}\par
+\end{questions}\endgroup
+\newpage\null\vfill

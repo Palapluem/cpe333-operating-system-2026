@@ -1,0 +1,16 @@
+\providecommand{\examvariant}{v1}
+\documentclass[12pt,a4paper]{exam}
+\input{shared-layout.tex}
+
+\pagestyle{headandfoot}
+\newcommand{\solutionheader}{\textbf{CPE333 Mock Final \examvariant\ | เฉลยเพื่อทบทวน}}
+\newcommand{\solutionfooter}{เฉลยข้อสอบจำลองปลายภาค | สำหรับทบทวน | ไม่ใช่เฉลยอย่างเป็นทางการ}
+\firstpageheader{\solutionheader}{}{}
+\runningheader{\solutionheader}{}{}
+\firstpagefooter{\solutionfooter}{}{\thepage/\pageref{LastPage}}
+\runningfooter{\solutionfooter}{}{\thepage/\pageref{LastPage}}
+
+\begin{document}
+\sloppy
+\input{solutions/answers-\examvariant.tex}
+\end{document}

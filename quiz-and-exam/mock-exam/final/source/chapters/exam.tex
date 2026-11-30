@@ -1,0 +1,23 @@
+\providecommand{\examvariant}{v1}
+\documentclass[12pt,a4paper]{exam}
+\input{shared-layout.tex}
+
+\pagestyle{headandfoot}
+\extraheadheight{0.2in}
+\pointname{}
+\newcommand{\examheader}{%
+  {\small\makebox[\textwidth][l]{Name \hrulefill\quad Student ID \makebox[2.0in]{\hrulefill}}}}
+\newcommand{\examfooter}{%
+  {\small\textit{CPE333 Operating Systems Final Examination | Practice Set \examvariant}}}
+\newcommand{\exampage}{\small\textit{Page \thepage/\pageref{LastPage}}}
+\firstpageheader{\examheader}{}{}
+\runningheader{\examheader}{}{}
+\firstpagefooter{\examfooter}{}{\exampage}
+\runningfooter{\examfooter}{}{\exampage}
+
+\begin{document}
+\sloppy
+% The separately assembled cover is page 1.
+\setcounter{page}{2}
+\input{chapters/questions-\examvariant.tex}
+\end{document}

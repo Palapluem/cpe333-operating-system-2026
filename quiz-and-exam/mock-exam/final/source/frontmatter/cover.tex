@@ -1,0 +1,146 @@
+\providecommand{\examvariant}{v1}
+\documentclass[a4paper,12pt]{article}
+
+% --- ตั้งค่าขอบกระดาษ ---
+\usepackage[top=1cm, bottom=1cm, left=1cm, right=1cm]{geometry}
+
+% --- ฟอนต์ภาษาไทย ---
+\usepackage{fontspec}
+\usepackage{xunicode}
+\usepackage{xltxtra}
+\defaultfontfeatures{Mapping=tex-text}
+\setmainfont[
+    Path = fonts/,
+    Extension = .ttf,
+    BoldFont = *-Bold,
+    ItalicFont = *-Italic,
+    BoldItalicFont = *-BoldItalic
+]{THSarabunNew}
+
+% --- ตั้งค่าการตัดคำภาษาไทย ---
+\XeTeXlinebreaklocale "th"
+\XeTeXlinebreakskip = 0pt plus 1pt
+
+% --- แพ็กเกจจัดหน้า ---
+\usepackage{tikz}
+\usetikzlibrary{positioning, calc}
+\usepackage{graphicx}
+\usepackage{amssymb}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{pdfpages} % แพ็กเกจสำหรับรวม PDF
+
+% --- สร้างคำสั่งทำ Checkbox ---
+\newcommand{\boxsize}{1.1em}
+\newcommand{\checkbox}{%
+  \begin{tikzpicture}[baseline={([yshift=-.6ex]current bounding box.center)}]
+    \draw[line width=0.8pt] (0,0) rectangle (\boxsize,\boxsize);
+  \end{tikzpicture}%
+}
+\newcommand{\checkedbox}{%
+  \begin{tikzpicture}[baseline={([yshift=-.6ex]current bounding box.center)}]
+    \draw[line width=0.8pt] (0,0) rectangle (\boxsize,\boxsize);
+    \draw[thick] (0.2em,0.2em) -- (\boxsize-0.2em,\boxsize-0.2em);
+    \draw[thick] (0.2em,\boxsize-0.2em) -- (\boxsize-0.2em,0.2em);
+  \end{tikzpicture}%
+}
+
+% --- สร้างคำสั่งขีดเส้นใต้เติมเต็มพื้นที่ ---
+\newcommand{\fillrule}{%
+  \leavevmode\leaders\hrule height -3pt depth 3.4pt\hfill\kern0pt%
+}
+
+\begin{document}
+\pagestyle{empty}
+
+% ================= HEADER SECTION =================
+\noindent
+% --- โลโก้ (จัดกึ่งกลางหน้ากระดาษแบบ Absolute) ---
+\makebox[\textwidth][c]{\raisebox{-2.5cm}[0pt][0pt]{\includegraphics[width=2.5cm]{images/KMUTT_Logo.pdf}}}%
+\vspace{-\baselineskip}
+
+\noindent
+% --- คอลัมน์ซ้าย (Publish Box + วิชา) ---
+\begin{minipage}[t]{0.54\textwidth}
+    \vspace{0pt}
+    % กล่องเผยแพร่
+    \begin{tikzpicture}
+        \node[draw, line width=0.8pt, minimum width=6.8cm, minimum height=2.5cm, inner sep=5pt] {
+            \begin{minipage}{6.2cm}
+                \centering
+                \vspace*{-0.3em}
+                \textbf{\fontsize{18}{18}\selectfont \underline{การเผยแพร่ข้อสอบ}}\\[0.8em]
+                \raggedright
+                \fontsize{16}{16}\selectfont
+                \hspace{0.5cm}\checkbox\ \raisebox{0pt}{อนุญาต} \hspace{0.8cm} \checkedbox\ \raisebox{0pt}{ไม่อนุญาต}
+            \end{minipage}
+        };
+    \end{tikzpicture}
+
+    \vspace{0.3cm}
+
+    % ชื่อวิชา (อยู่ใต้กล่องซ้าย)
+    \raggedright
+    {\fontsize{24}{28}\selectfont \underline{วิชา}} \\[0.6cm]
+    {\fontsize{85}{85}\selectfont \textbf{CPE333}} \\[1.0cm]
+    {\fontsize{50}{60}\selectfont Operating System}
+\end{minipage}%
+\hfill
+% --- คอลัมน์ขวา (ข้อมูลการสอบ) ---
+\begin{minipage}[t]{0.42\textwidth}
+    \raggedleft % ดันเนื้อหาไปขวาสุดของคอลัมน์นี้
+    \begin{minipage}[t]{0.9\linewidth} % เผื่อพื้นที่ให้หมายเลขชุด v1/v2 อยู่บรรทัดเดียวกัน
+        \vspace{0pt}
+        \raggedright % ข้อความภายในยังคงชิดซ้าย
+        \fontsize{24}{28}\selectfont
+
+        \textbf{เลขที่นั่งสอบ} \rule[-2pt]{2.5cm}{0.5pt} \\[0.3em]
+
+        \textbf{\underline{วันที่สอบ}} \\
+        \rule[-2pt]{4cm}{0.5pt} \\[0.3em]
+
+        \textbf{\underline{เวลาสอบ}} \\
+        \rule[-2pt]{4cm}{0.5pt} \\[0.3em]
+
+        \textbf{\underline{ชุดฝึก}} : \examvariant
+    \end{minipage}
+\end{minipage}
+
+\vspace{0.1cm}
+
+% ================= STUDENT INFO BOX =================
+\begin{center}
+\setlength{\fboxsep}{6pt}
+\setlength{\fboxrule}{0.8pt}
+\fbox{%
+    \begin{minipage}{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}
+        \fontsize{20}{26}\selectfont
+        \begin{tabular}{@{} p{0.62\linewidth} @{\hspace{1ex}} p{\dimexpr0.38\linewidth-1ex\relax} @{}}
+            \textbf{ชื่อ-นามสกุล :} \hrulefill & \textbf{รหัสนักศึกษา :} \hrulefill \\
+        \end{tabular}
+    \end{minipage}%
+}
+\end{center}
+
+\vspace{0.1cm}
+
+% ================= INSTRUCTIONS =================
+\noindent
+\begin{tabular}{@{} p{2.8cm} p{\dimexpr\linewidth-2.8cm-0.5cm\relax} @{}}
+    \fontsize{16}{20}\selectfont \textbf{\underline{คำชี้แจง}} & \fontsize{16}{20}\selectfont 1. ข้อสอบมี 3 ส่วน รวม 47 ข้อ \\[0.4em]
+    & \fontsize{16}{20}\selectfont \hspace{0.4cm}ส่วนที่ 1 ข้อสอบปรนัย 30 ข้อ \\[0.4em]
+    & \fontsize{16}{20}\selectfont \hspace{0.4cm}ส่วนที่ 2 ข้อสอบตอบสั้น 15 ข้อ \\[0.4em]
+    & \fontsize{16}{20}\selectfont \hspace{0.4cm}ส่วนที่ 3 ข้อสอบเขียนโค้ด 2 ข้อ \\[0.4em]
+    & \fontsize{16}{20}\selectfont 2. ทำส่วนที่ 1 และ 2 ลงในตัวข้อสอบ ส่วนที่ 3 ทำลงในสมุดคำตอบ (หน้าที่เหลือใช้ทด) \\[0.4em]
+    & \fontsize{16}{20}\selectfont 3. เขียนชื่อและรหัสประจำตัวลงในข้อสอบทุกแผ่น
+\end{tabular}
+
+\vfill
+\begin{center}
+    \fontsize{16}{20}\selectfont * ข้อสอบจำลองสำหรับฝึกทบทวน ไม่ใช่ข้อสอบจริง *
+\end{center}
+
+% ================= INCLUDE PDF =================
+% The published reference cover PDF has one page. Do not append an extra cover.
+
+\end{document}

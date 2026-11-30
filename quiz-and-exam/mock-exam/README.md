@@ -1,13 +1,25 @@
 # CPE333 Mock Examinations
 
-ข้อสอบฝึกทบทวน Lecture 1–6 ไม่ใช่ข้อสอบจริง ข้อความและช่องลงนามบนปกเป็นแม่แบบ ไม่ใช่การยืนยันการรับรองจริง
+ข้อสอบในโฟลเดอร์นี้เป็นชุดฝึกทบทวน ไม่ใช่ข้อสอบจริง
+
+## Midterm — Lecture 1–6
 
 - [ข้อสอบกลางภาคพร้อมพิมพ์](midterm/output/pdf/CPE333_Midterm_Mock_Exam.pdf): 12 หน้า รวมปก, 50 คะแนน
 - [เฉลยและเกณฑ์ตรวจ](midterm/output/pdf/CPE333_Midterm_Mock_Solutions.pdf)
-- `final/`: เตรียมโฟลเดอร์ไว้ ยังไม่มีข้อสอบปลายภาค
+- ต้นฉบับ LaTeX: `midterm/`
 
-ต้นฉบับ LaTeX อยู่ใน `midterm/` แก้โจทย์ที่ `chapters/questions.tex` และเฉลยที่ `solutions/answers.tex` ได้โดยตรง ไม่ต้องใช้ Python หรือ JSON
+## Final — Lecture 7–12
 
-คอมไพล์ด้วย XeLaTeX สองรอบต่อไฟล์ โดยใช้ jobname ที่ไม่มีช่องว่าง: ปกใน `frontmatter/`, เนื้อหาใน `chapters/`, แล้วประกอบด้วย `CPE333_Midterm Exam_main.tex`; เฉลยใช้ `solutions/CPE333_Midterm_Solutions.tex` หากสร้าง component ใหม่ ให้คงชื่อ PDF ที่มีช่องว่างตามที่ไฟล์หลักอ้างไว้ และนำฉบับใช้งานไปแทนไฟล์ใน `output/pdf/`
+- [ข้อสอบชุด v1](final/output/pdf/CPE333_Mock_Final_Exam_v1.pdf)
+- [เฉลยชุด v1](final/output/pdf/CPE333_Mock_Final_Exam_v1_Solutions.pdf)
+- [ข้อสอบชุด v2](final/output/pdf/CPE333_Mock_Final_Exam_v2.pdf)
+- [เฉลยชุด v2](final/output/pdf/CPE333_Mock_Final_Exam_v2_Solutions.pdf)
+- [รวมข้อสอบเก่าที่เกี่ยวข้อง 31 ข้อ พร้อมสถานะเฉลยและหมายเหตุ](final/output/pdf/CPE333_Past_Exam_31_MCQ_Reference.pdf)
+- [เอกสารเตรียมฝึกเขียนโค้ด](final/output/pdf/CPE333_Final_Coding_Preparation.pdf)
+- [ไฟล์รวม PDF และ LaTeX](final/CPE333_Final_Mock_Exam.zip)
+- [แผนที่แหล่งข้อสอบและบันทึกตรวจทาน](final/Source_Map_and_QA.md)
+- ต้นฉบับ LaTeX และวิธีสร้าง PDF: `final/source/README.md`
 
-คงฟอนต์ โลโก้ และโครงประกอบ PDF ตาม [แม่แบบ CPE222](https://github.com/Palapluem/cpe222-past-exam-main) ข้อสอบเก่าต้นฉบับใน `../midterm/` ไม่ถูกแก้ไข
+ข้อสอบปลายภาคทั้งสองชุดมี 30 ข้อปรนัย 15 ข้อตอบสั้น และ 2 ข้อเขียนโค้ดตาม blueprint สำหรับฝึกใน Master Prompt เท่านั้น ไม่ได้ยืนยันรูปแบบ คะแนน วัน หรือเวลาสอบจริง รายละเอียดแหล่งที่มา การปรับถ้อยคำ ข้อจำกัด และผลตรวจอยู่ใน Source Map
+
+ข้อสอบกลางภาคและปลายภาคเก็บต้นฉบับแยกกัน การสร้างปลายภาคใช้ `final/source/build.sh` และไม่แก้ไฟล์ข้อสอบเก่าใน `midterm/` หรือ `final/` ซึ่งเป็นแหล่งอ้างอิง
