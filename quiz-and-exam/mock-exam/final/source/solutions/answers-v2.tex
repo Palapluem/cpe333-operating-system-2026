@@ -1,81 +1,81 @@
-% เฉลย Part I สำหรับ v2
+% เฉลย Part I ชุดที่ 2: ดัดแปลงจากโจทย์และตัวเลือกชุด 1
 \sectiontitle{Part I: Multiple Choice}
-\noindent ชุดฝึกดัดแปลงจาก bb os.pdf เรียงเลขตามต้นฉบับ; ข้อ 25 สร้างโจทย์ใหม่จากข้อความที่เห็น ไม่ใช่ข้อความต้นฉบับที่หายไป เฉลยนี้ไม่ใช่เฉลยทางการ\par\medskip
+\noindent ชุด 2 ยึดลำดับและโครงตัวเลือกชุด 1 แล้วเปลี่ยนคำถามหรือตัวเลือกเฉพาะจุด; ข้อ 25 เรียบเรียงจากข้อความต้นฉบับที่ขาด เฉลยนี้ไม่ใช่เฉลยทางการ\par\medskip
 \begin{enumerate}[leftmargin=*,itemsep=0.33em]
 \item \begin{minipage}[t]{\linewidth}
-\textbf{What is not true about concurrency?}\par
+\textbf{What is true about concurrency?}\par
 \begin{enumerate}[label=(\alph*),leftmargin=2em,itemsep=0pt,topsep=1pt]
 \item Operating system can run many processes at the same time on multi-core processor
-\item Operating system can run many threads at the same time on multi-core processor
+\item Operating system cannot run many threads at the same time on a multi-core processor
 \item Memory of a process cannot be shared with other processes
-\item When a process has several threads, race condition might occur
-\item Only one process can be executed on a single hardware execution thread at one time
+\item When a process has several threads, race condition cannot occur
+\item More than one process can be executed on a single hardware execution thread at one time
 \end{enumerate}
 \end{minipage}\par
-\textbf{คำตอบที่ตรวจแล้ว: }(C)\par
-\textbf{การเปลี่ยน: }ปรับ E ให้ระบุ hardware execution thread เพื่อแยกกรณี SMT\par
-\noindent (A) จริงได้: ต่าง process ทำงานพร้อมกันบนคนละ core ได้\par
-\noindent (B) จริงได้: threads อาจทำงานพร้อมกันบนหลาย core\par
-\noindent (C) เท็จ: processes แชร์หน่วยความจำผ่าน shared memory/mapping ได้ จึงเป็นคำตอบที่จดไว้\par
-\noindent (D) จริง: การเข้าถึง shared resource อาจทำให้เกิด race ได้\par
-\noindent (E) จริงในโมเดล hardware execution thread เดียว ซึ่งรันได้ครั้งละหนึ่ง thread\par
+\textbf{คำตอบที่ตรวจแล้ว: }(A)\par
+\textbf{การเปลี่ยน: }กลับ not true เป็น true; เติม cannot ใน B และ D และระบุ single hardware execution thread ใน E เพื่อแยกกรณี SMT\par
+\noindent (A) จริง: บน multi-core ต่าง process อาจรันพร้อมกันบนคนละ core ได้\par
+\noindent (B) เท็จ: หลาย threads อาจรันพร้อมกันบนหลาย core ได้\par
+\noindent (C) เท็จ: processes อาจแชร์ memory ผ่าน shared memory หรือ mapping ได้\par
+\noindent (D) เท็จ: หลาย threads ที่เข้าถึงข้อมูลร่วมอาจเกิด race ได้\par
+\noindent (E) เท็จในโมเดล hardware execution thread เดียว: หนึ่ง execution thread รันได้ทีละ software thread\par
 \textit{Source: bb os.pdf, PDF p. 1, Q1; Lecture 7, physical PDF pp. 3, 5, 12–15}\par
 \item \begin{minipage}[t]{\linewidth}
-\textbf{What is not true about kernel-level threads in the same process?}\par
+\textbf{What is true about kernel-level threads in the same process?}\par
 \begin{enumerate}[label=(\alph*),leftmargin=2em,itemsep=0pt,topsep=1pt]
-\item Each thread shares the same address space
-\item Each thread has its own PC
-\item All threads share resource within a process
-\item OS also needs to context-switch threads
-\item Thread shares stack but has separate data
+\item Each thread has separate address spaces
+\item Each thread does not have its own PC
+\item Threads do not share resources within a process
+\item OS never needs to context-switch between kernel-level threads
+\item Thread shares data but has separate stack
 \end{enumerate}
 \end{minipage}\par
 \textbf{คำตอบที่ตรวจแล้ว: }(E)\par
-\textbf{การเปลี่ยน: }ระบุ kernel-level threads ใน process เดียว และกลับความหมายใน A กับ E จากต้นฉบับ\par
-\noindent (A) จริง: threads ภายใน process เดียวใช้ address space ร่วมกัน\par
-\noindent (B) จริง: แต่ละ thread มี program counter ของตน\par
-\noindent (C) จริงในความหมายว่า threads ภายใน process แชร์ทรัพยากรของ process หลายอย่าง ไม่ได้หมายความว่าทุกทรัพยากรเป็นของร่วม\par
-\noindent (D) จริง: สถานะ thread ต้องถูกสลับเมื่อ scheduling/context switch\par
-\noindent (E) เท็จ: threads ใช้ข้อมูลใน address space ร่วมกัน แต่แต่ละ thread มี stack ของตน\par
+\textbf{การเปลี่ยน: }กลับ not true เป็น true ระบุ threads ใน process เดียว และกลับความหมาย B–D ให้เป็นการปฏิเสธ; E คงเดิม\par
+\noindent (A) เท็จ: threads ใน process เดียวใช้ address space ร่วมกัน\par
+\noindent (B) เท็จ: แต่ละ thread มี program counter ของตน\par
+\noindent (C) เท็จ: threads ภายใน process เดียวแชร์ทรัพยากรหลายอย่าง เช่น address space\par
+\noindent (D) เท็จ: kernel-level threads ต้องมีการสลับ execution state เมื่อ context switch\par
+\noindent (E) จริง: threads แชร์ข้อมูลใน address space เดียวกัน แต่แต่ละ thread มี stack ของตน\par
 \textit{Source: bb os.pdf, PDF p. 1, Q2; Lecture 7, physical PDF pp. 3, 5–6, 29}\par
 \item \begin{minipage}[t]{\linewidth}
-\textbf{What is not true about race condition?}\par
+\textbf{What is true about race condition?}\par
 \begin{enumerate}[label=(\alph*),leftmargin=2em,itemsep=0pt,topsep=1pt]
-\item A mutex can help prevent a race condition when entering a critical region
+\item A mutex cannot prevent a race condition when it protects a critical region
 \item Mutex allows one of several threads to enter a critical region
 \item Race condition makes process run faster
-\item Race condition might occur when threads share resources
-\item A race condition will not occur if only one thread accesses the shared data
+\item Race condition cannot occur when threads share resources
+\item A data race between threads can occur on shared data accessed by only one thread
 \end{enumerate}
 \end{minipage}\par
-\textbf{คำตอบที่ตรวจแล้ว: }(C)\par
-\textbf{การเปลี่ยน: }ปรับ A และ E ให้จำกัดเงื่อนไขที่ป้องกัน race ได้\par
-\noindent (A) mutex ช่วยป้องกัน race ได้เมื่อใช้ป้องกัน shared data อย่างถูกต้อง\par
-\noindent (B) จริงเมื่อหมายถึงให้เข้าได้ไม่เกินหนึ่ง thread ในเวลาเดียวกัน\par
-\noindent (C) เท็จ: race เป็นผลลัพธ์ที่ขึ้นกับ timing ไม่ได้ทำให้เร็วขึ้นโดยเป็นคุณสมบัติ\par
-\noindent (D) จริง: การใช้ shared resource ที่ขาด synchronization อาจเกิด race\par
-\noindent (E) หากมีเพียง thread เดียวเข้าถึงข้อมูลร่วม จะไม่มี race ระหว่าง threads บนข้อมูลนั้น\par
+\textbf{คำตอบที่ตรวจแล้ว: }(B)\par
+\textbf{การเปลี่ยน: }กลับ not true เป็น true; เติม cannot ใน A และ D และระบุเงื่อนไขการเข้าถึงข้อมูลใน E\par
+\noindent (A) เท็จ: mutex ช่วยป้องกัน race ได้เมื่อใช้ป้องกันการเข้าถึงข้อมูลร่วมอย่างถูกต้อง\par
+\noindent (B) จริง: mutual exclusion ให้เข้า critical region ได้ไม่เกินหนึ่ง thread พร้อมกัน\par
+\noindent (C) เท็จ: race ทำให้ผลลัพธ์ขึ้นกับ timing ไม่ได้เป็นคุณสมบัติที่ทำให้ process เร็วขึ้น\par
+\noindent (D) เท็จ: threads ที่ใช้ทรัพยากรร่วมอาจเกิด race หากเข้าถึงโดยไม่มี synchronization ที่เหมาะสม\par
+\noindent (E) เท็จสำหรับข้อมูลนั้น: หากมีเพียงหนึ่ง thread เข้าถึง จะไม่มี data race ระหว่าง threads บนข้อมูลนั้น\par
 \textit{Source: bb os.pdf, PDF p. 1, Q3; Lecture 7, physical PDF pp. 12–15}\par
 \item \begin{minipage}[t]{\linewidth}
-\textbf{Which code statement does not itself access shared data? Assume count, sum and i are shared except for the local i declared in the for loop.}\par
+\textbf{Which statement does not itself access shared data? Assume count, sum and i are shared except for the local i declared in the for loop.}\par
 \begin{enumerate}[label=(\alph*),leftmargin=2em,itemsep=0pt,topsep=1pt]
 \item for(int i=10;i>0;i{-}{-});
 \item count = count + 1
 \item sum += i
 \item i++
-\item all of them can be a critical region
+\item None of the above
 \end{enumerate}
 \end{minipage}\par
 \textbf{คำตอบที่ตรวจแล้ว: }(A)\par
-\textbf{การเปลี่ยน: }ปรับคำถามให้ระบุ shared และ local data; ตัวเลือกคงเดิม\par
-\noindent (A) ตัวแปร i ใน for เป็น local และ loop body ว่าง จึงไม่แตะข้อมูลร่วม\par
-\noindent (B) count ถูกกำหนดให้ shared จึงเข้าถึงข้อมูลร่วม\par
-\noindent (C) sum และ i ถูกกำหนดให้ shared\par
-\noindent (D) i ถูกกำหนดให้ shared\par
-\noindent (E) ไม่ตอบคำถามว่าคำสั่งใดไม่เข้าถึง shared data; คำว่า critical region ในต้นฉบับมีขอบเขตต่างกัน\par
+\textbf{การเปลี่ยน: }โจทย์เดิมไม่ได้กำหนดตัวแปรร่วม จึงเพิ่มสมมติฐานและเปลี่ยน E เพื่อให้แยกคำตอบเดียวได้\par
+\noindent (A) ถูก: i ที่ประกาศใน for เป็น local และ loop มี empty body จึงไม่แตะ shared data ด้วยตัวเอง\par
+\noindent (B) count เป็น shared และมีทั้ง read กับ write\par
+\noindent (C) sum เป็น shared และนิพจน์ยังอ่าน i ที่เป็น shared\par
+\noindent (D) i เป็น shared; i++ อ่านและเขียน i\par
+\noindent (E) ไม่ถูก: ตัวเลือก A ไม่แตะ shared data ตามสมมติฐาน\par
 \textit{Source: bb os.pdf, PDF p. 1, 2, Q4; Lecture 7, physical PDF pp. 12, 15}\par
 \item \begin{minipage}[t]{\linewidth}
-\textbf{Which function causes the main thread to wait for child thread to terminate?}\par
+\textbf{Which function waits on a condition variable while releasing an associated mutex?}\par
 \begin{enumerate}[label=(\alph*),leftmargin=2em,itemsep=0pt,topsep=1pt]
 \item pthread\_cond\_wait
 \item pthread\_join
@@ -84,88 +84,88 @@
 \item pthread\_mutex\_init
 \end{enumerate}
 \end{minipage}\par
-\textbf{คำตอบที่ตรวจแล้ว: }(B)\par
-\textbf{การเปลี่ยน: }เปลี่ยน system call เป็น function ให้ตรงชนิดของ pthread API\par
-\noindent (A) ไม่ใช่: รอ condition variable และปล่อย mutex ระหว่างรอ ไม่ได้ join thread เป้าหมายโดยตัวเอง\par
-\noindent (B) ตรงเจตนา: pthread\_join รอ thread ที่ระบุสิ้นสุด แต่เป็น POSIX library function ไม่จำเป็นต้องเป็น system call โดยตรง\par
-\noindent (C) ไม่ใช่: ใช้สร้าง thread\par
-\noindent (D) ไม่ใช่: ใช้ initialize condition variable\par
-\noindent (E) ไม่ใช่: ใช้ initialize mutex\par
-\textit{Source: bb os.pdf, PDF p. 2, Q5; Lecture 7, physical PDF p. 22}\par
+\textbf{คำตอบที่ตรวจแล้ว: }(A)\par
+\textbf{การเปลี่ยน: }เปลี่ยนจากรอ thread สิ้นสุดเป็นรอ condition variable และระบุ mutex ที่ปล่อยระหว่างรอ; ตัวเลือกเดิมทั้งหมด\par
+\noindent (A) ถูก: pthread\_cond\_wait รอบน condition variable ปล่อย mutex ขณะรอ แล้วจับกลับก่อน return; ต้องตรวจ predicate ซ้ำ\par
+\noindent (B) pthread\_join รอ thread ที่ระบุสิ้นสุด ไม่ใช่การรอบน condition variable\par
+\noindent (C) pthread\_create สร้าง thread\par
+\noindent (D) pthread\_cond\_init initialize condition variable ไม่ใช่การรอ\par
+\noindent (E) pthread\_mutex\_init initialize mutex ไม่ใช่การรอ condition variable\par
+\textit{Source: bb os.pdf, PDF p. 2, Q5; Lecture 7, physical PDF p. 22; Lecture 9, physical PDF pp. 8–9}\par
 \item \begin{minipage}[t]{\linewidth}
-\textbf{What is not true about lock?}\par
+\textbf{What is true about lock?}\par
 \begin{enumerate}[label=(\alph*),leftmargin=2em,itemsep=0pt,topsep=1pt]
-\item compare\_and\_swap can be used to build a hardware-supported lock
+\item compare\_and\_swap is a hardware lock rather than an atomic instruction
 \item Spin lock wastes CPU cycles waiting
-\item The non-atomic software test-and-set in the lecture is not correct
+\item The non-atomic software test and set in the lecture is correct
 \item We cannot create a pure software lock
-\item We can disable interrupts to create a lock on a single processor
+\item In a multiprocessor system, disabling interrupts on one processor creates a lock for all processors
 \end{enumerate}
 \end{minipage}\par
-\textbf{คำตอบที่ตรวจแล้ว: }(D)\par
-\textbf{การเปลี่ยน: }ปรับ A, C, D และ E ให้ระบุ primitive, ความไม่เป็น atomic และสมมติฐาน single processor; D เปลี่ยนเป็นข้อความเท็จ\par
-\noindent (A) CAS เป็น atomic primitive ที่นำไปสร้าง lock ได้\par
-\noindent (B) จริง: spinning ใช้ CPU cycles ระหว่างรอ\par
-\noindent (C) test-and-set แบบ check แล้ว set โดยไม่ atomic ไม่รับประกัน mutual exclusion\par
-\noindent (D) เท็จ: Peterson เป็นตัวอย่าง pure software lock ภายใต้สมมติฐานที่เหมาะสม\par
-\noindent (E) การปิด interrupts ใช้ป้องกันการสลับบน single processor ได้ภายใต้ข้อจำกัดของระบบ\par
+\textbf{คำตอบที่ตรวจแล้ว: }(B)\par
+\textbf{การเปลี่ยน: }กลับ not true เป็น true และปรับ A, C, D, E ด้วยคำปฏิเสธหรือเงื่อนไข multicore\par
+\noindent (A) เท็จ: CAS เป็น atomic hardware primitive สำหรับสร้าง lock ไม่ใช่ complete lock โดยตัวมันเอง\par
+\noindent (B) จริง: การ spin ระหว่างรอใช้ CPU cycles\par
+\noindent (C) เท็จสำหรับโค้ด check-then-set แบบไม่ atomic ใน lecture ซึ่งถูก interleave ได้\par
+\noindent (D) เท็จ: pure software lock เช่น Peterson สามารถทำได้ภายใต้สมมติฐานและ memory ordering ที่เหมาะสม\par
+\noindent (E) เท็จบน multicore: การปิด interrupt บน CPU หนึ่งไม่ได้หยุด CPU อื่น\par
 \textit{Source: bb os.pdf, PDF p. 2, Q6; Lecture 8, physical PDF pp. 7–12, 15–17}\par
 \item \begin{minipage}[t]{\linewidth}
 \textbf{What is true about lock?}\par
 \begin{enumerate}[label=(\alph*),leftmargin=2em,itemsep=0pt,topsep=1pt]
-\item A ticket lock built with fetch-and-add cannot establish an order of lock requests
-\item Compare-and-swap is fairer than test-and-set
+\item A ticket lock using fetch and add does not preserve ticket order
+\item Compare-and-swap is not necessarily fairer than test-and-set
 \item Process can only wait for lock by spinning
 \item Load-linked automatically assigns a lock-request ticket
-\item Starvation might happen when using only test-and-set
+\item Starvation cannot happen when using only test-and-set
 \end{enumerate}
 \end{minipage}\par
-\textbf{คำตอบที่ตรวจแล้ว: }(E)\par
-\textbf{การเปลี่ยน: }ปรับ A ให้หมายถึง ticket lock และ D ให้หมายถึงการแจก ticket อัตโนมัติ\par
-\noindent (A) เท็จ: ticket lock ใช้ fetch-and-add จัดลำดับ ticket\par
-\noindent (B) เท็จโดยทั่วไป: CAS แบบแข่งขันไม่มีหลักประกัน fairness เหนือ TAS โดยตัวมันเอง\par
-\noindent (C) เท็จ: การรออาจใช้ sleep/park หรือ blocking lock\par
-\noindent (D) เท็จ: load-linked โหลดค่าพร้อม reservation ไม่ได้แจก ticket อัตโนมัติ\par
-\noindent (E) จริง: TAS spin lock อาจ starvation เพราะไม่รับประกัน fairness\par
+\textbf{คำตอบที่ตรวจแล้ว: }(B)\par
+\textbf{การเปลี่ยน: }เพิ่ม not ใน B, เปลี่ยน might เป็น cannot ใน E และระบุ A/D ให้แยกจากความหมายดั้งเดิมของ primitive\par
+\noindent (A) เท็จ: ticket lock ใช้ fetch-and-add แจก ticket และให้เข้าตามลำดับ ticket\par
+\noindent (B) จริง: CAS เพียงอย่างเดียวไม่รับประกัน fairness เหนือ test-and-set\par
+\noindent (C) เท็จ: รอ lock ด้วย sleep, park หรือ blocking ได้ด้วย\par
+\noindent (D) เท็จ: load-linked โหลดค่าพร้อม reservation ไม่ได้จัด ticket อัตโนมัติ\par
+\noindent (E) เท็จ: test-and-set spin lock อาจ starvation เมื่อไม่มี fairness\par
 \textit{Source: bb os.pdf, PDF p. 2, 3, Q7; Lecture 8, physical PDF pp. 12, 15–19, 27}\par
 \item \begin{minipage}[t]{\linewidth}
-\textbf{Which choice lists all the shown software approaches for reducing wasted CPU cycles while waiting for a lock?}\par
+\textbf{Which software approach continuously spins rather than yielding or blocking while waiting for a lock?}\par
 \begin{enumerate}[label=(\alph*),leftmargin=2em,itemsep=0pt,topsep=1pt]
-\item Sleep instead of spin
+\item Spin instead of sleep
 \item Yield system call
 \item Park when the lock is unavailable
 \item Use a waiting queue with blocking for lock requests
-\item All are software supports for reducing wasted cycles
+\item None are software supports for reducing wasted cycles
 \end{enumerate}
 \end{minipage}\par
-\textbf{คำตอบที่ตรวจแล้ว: }(E)\par
-\textbf{การเปลี่ยน: }ปรับคำถามและ C–E ให้หมายถึงวิธีลดการรอเสีย CPU และ queue ที่ใช้ร่วมกับ blocking\par
-\noindent (A) ช่วยลด CPU spinning เมื่อรอ โดยต้องมีวิธี wakeup ที่ถูกต้อง\par
-\noindent (B) ช่วยให้ thread อื่นรัน แต่การวน yield อาจยังใช้ cycles มาก ไม่ได้กำจัดการสูญเปล่าทั้งหมด\par
-\noindent (C) park เมื่อ lock ไม่ว่างช่วยหยุดการ spin\par
-\noindent (D) queue ร่วมกับ blocking ช่วยจัดการผู้รอ\par
-\noindent (E) ครอบคลุม A–D ที่ช่วยลดการเสีย CPU แม้ yield ไม่ได้กำจัดทั้งหมด\par
+\textbf{คำตอบที่ตรวจแล้ว: }(A)\par
+\textbf{การเปลี่ยน: }เปลี่ยน A จาก sleep เป็น spin และปรับ E; ระบุว่า queue ใช้ร่วมกับ blocking และถามวิธีที่ spin ต่อเนื่อง\par
+\noindent (A) ถูก: การ spin ซ้ำใช้ CPU cycles ระหว่างรอโดยไม่ yield หรือ block\par
+\noindent (B) yield คืนเวลา CPU ให้ scheduler แต่การวน yield ซ้ำยังอาจเสีย cycles ได้\par
+\noindent (C) park ทำให้ thread รอโดยไม่ต้อง spin ตลอดเวลา\par
+\noindent (D) waiting queue ร่วมกับ blocking ช่วยพักผู้รอและปลุกภายหลัง\par
+\noindent (E) เป็นข้อความสรุป ไม่ใช่วิธี spin; B, C และ D ช่วยลดการ spin ได้\par
 \textit{Source: bb os.pdf, PDF p. 3, Q8; Lecture 8, physical PDF pp. 25–28}\par
 \item \begin{minipage}[t]{\linewidth}
-\textbf{In the two-condition-variable solution (empty: free slot; full: item), which statement is not true?}\par
+\textbf{What is not true about the bounded buffer problem? In the two-condition-variable solution, empty signals free slots and full signals available items.}\par
 \begin{enumerate}[label=(\alph*),leftmargin=2em,itemsep=0pt,topsep=1pt]
-\item The lecture’s single-condition-variable version using signal can fail
-\item Producer is waiting on empty condition
+\item A bounded-buffer program can use one condition variable with broadcast and predicate rechecking
+\item Producer is waiting on the full condition
 \item Consumer is waiting on full condition
-\item Mutex is used to count available items
-\item This solution uses a mutex and separate full and empty conditions
+\item Mutex is used to protect access to the buffer
+\item The solution uses a mutex, full, and empty
 \end{enumerate}
 \end{minipage}\par
-\textbf{คำตอบที่ตรวจแล้ว: }(D)\par
-\textbf{การเปลี่ยน: }จำกัดคำถามเป็นวิธีใน lecture และปรับ A กับ E ให้มีคำตอบเดียว\par
-\noindent (A) จริงสำหรับตัวอย่าง single-CV และ signal ใน lecture ซึ่งอาจปลุกผิดชนิด\par
-\noindent (B) จริงสำหรับตัวอย่างที่ empty หมายถึงมีที่ว่าง: producer รอเมื่อ buffer เต็ม\par
-\noindent (C) จริงสำหรับชื่อตัวแปร full/fill ในตัวอย่าง: consumer รอเมื่อไม่มี item\par
-\noindent (D) เท็จ: mutex ป้องกัน critical section; count หรือ counting semaphore ใช้นับจำนวน\par
-\noindent (E) จริงสำหรับวิธีสอง condition variables ที่กำหนด\par
+\textbf{คำตอบที่ตรวจแล้ว: }(B)\par
+\textbf{การเปลี่ยน: }ระบุความหมาย empty/full; เปลี่ยน B ให้สลับ full/empty และปรับ A, D, E เพื่อแยก protocol จากข้อสรุปทั่วไป\par
+\noindent (A) จริงได้สำหรับอีก implementation: ใช้ condition variable เดียวร่วมกับ broadcast และตรวจ predicate ซ้ำด้วย while\par
+\noindent (B) เท็จใน protocol นี้: producer รอ empty เมื่อ buffer เต็ม ส่วน full/fill ใช้แจ้งว่ามี item\par
+\noindent (C) จริง: consumer รอ full/fill เมื่อ buffer ว่าง\par
+\noindent (D) จริง: mutex ป้องกันการเข้าถึง buffer และตัวแปรร่วม\par
+\noindent (E) จริงสำหรับวิธี two-condition-variable ที่โจทย์กำหนด\par
 \textit{Source: bb os.pdf, PDF p. 3, Q9; Lecture 9, physical PDF pp. 14, 17–22, 30–31}\par
 \item \begin{minipage}[t]{\linewidth}
-\textbf{What does a producer signal after it produces something?}\par
+\textbf{What does a producer signal when it produces something? Assume fill means an available item.}\par
 \begin{enumerate}[label=(\alph*),leftmargin=2em,itemsep=0pt,topsep=1pt]
 \item mutex\_lock(\&mutex)
 \item mutex\_unlock(\&mutex)
@@ -175,15 +175,15 @@
 \end{enumerate}
 \end{minipage}\par
 \textbf{คำตอบที่ตรวจแล้ว: }(C)\par
-\textbf{การเปลี่ยน: }จำกัดคำถามเป็น signal ของ producer หลังผลิต\par
-\noindent (A) เป็น call ที่ producer ใช้ก่อนเข้าจัดการ buffer ในตัวอย่าง จึงอาจตรงกับคำถามกว้าง ๆ\par
-\noindent (B) เป็น call ที่ producer ใช้เมื่อออกจาก critical section เช่นกัน\par
-\noindent (C) เป็น call ที่คาด: signal ผู้บริโภคว่ามีของหลัง put ใน protocol ที่ใช้ fill\par
-\noindent (D) โดย protocol นี้ไม่ใช่ signal ที่ producer ใช้แจ้งว่ามี item; empty ใช้แจ้งที่ว่าง\par
-\noindent (E) โดย protocol นี้ producer ไม่รอ fill; consumer อาจรอ fill เมื่อ buffer ว่าง\par
+\textbf{การเปลี่ยน: }คงตัวเลือกเดิมและเปลี่ยน call เป็น signal พร้อมกำหนดความหมาย fill เพื่อเลือกคำตอบเดียว\par
+\noindent (A) mutex\_lock ใช้เข้า critical section ไม่ใช่ condition signal หลังผลิต\par
+\noindent (B) mutex\_unlock ปล่อย mutex ไม่ใช่ condition signal\par
+\noindent (C) ถูก: producer signal fill เพื่อแจ้ง consumer ว่ามี item หลัง put\par
+\noindent (D) signal empty ใช้แจ้ง producer ว่ามีช่องว่างหลัง consumer นำ item ออก\par
+\noindent (E) cond\_wait(\&fill,\&mutex) ใช้รอ item ไม่ใช่การ signal หลัง producer ผลิต\par
 \textit{Source: bb os.pdf, PDF p. 3, 4, Q10; Lecture 9, physical PDF pp. 19–22}\par
 \item \begin{minipage}[t]{\linewidth}
-\textbf{What does a consumer signal after it consumes something?}\par
+\textbf{What does a consumer call to wait when the buffer is empty? Assume it holds mutex and fill means an available item.}\par
 \begin{enumerate}[label=(\alph*),leftmargin=2em,itemsep=0pt,topsep=1pt]
 \item mutex\_lock(\&mutex)
 \item mutex\_unlock(\&mutex)
@@ -192,49 +192,49 @@
 \item cond\_wait(\&fill,\&mutex)
 \end{enumerate}
 \end{minipage}\par
-\textbf{คำตอบที่ตรวจแล้ว: }(D)\par
-\textbf{การเปลี่ยน: }จำกัดคำถามเป็น signal ของ consumer หลังบริโภค\par
-\noindent (A) เป็น call ที่ consumer ใช้ก่อนแก้ buffer ในตัวอย่าง\par
-\noindent (B) เป็น call ที่ consumer ใช้หลังออกจาก critical section\par
-\noindent (C) โดย protocol นี้ consumer ไม่ signal fill หลังนำ item ออก\par
-\noindent (D) ตรงเจตนา: signal empty หลัง get เพื่อแจ้ง producer ว่ามีที่ว่าง\par
-\noindent (E) consumer อาจเรียกเมื่อ buffer ว่าง ก่อนที่จะ consume ไม่ใช่ signal หลัง consume\par
+\textbf{คำตอบที่ตรวจแล้ว: }(E)\par
+\textbf{การเปลี่ยน: }เปลี่ยนจากถาม call ทั่วไปเป็น call ที่รอเมื่อ buffer ว่าง โดยคงตัวเลือกเดิมและระบุความหมาย fill\par
+\noindent (A) mutex\_lock ใช้เข้า critical section ไม่ใช่ condition wait ที่รอ item\par
+\noindent (B) mutex\_unlock ปล่อย mutex ไม่ใช่การรอ item\par
+\noindent (C) signal fill แจ้งว่ามี item ไม่ใช่การรอ\par
+\noindent (D) signal empty แจ้งว่ามีช่องว่าง ไม่ใช่การรอ item\par
+\noindent (E) ถูก: consumer รอ fill พร้อม mutex เมื่อไม่มี item และตรวจ predicate ซ้ำเมื่อกลับจาก wait\par
 \textit{Source: bb os.pdf, PDF p. 4, Q11; Lecture 9, physical PDF pp. 19–22}\par
 \item \begin{minipage}[t]{\linewidth}
-\textbf{What is true about semaphore?}\par
+\textbf{What is not true about semaphore?}\par
 \begin{enumerate}[label=(\alph*),leftmargin=2em,itemsep=0pt,topsep=1pt]
-\item There are binary and continuous semaphore
-\item When sem\_post is called, value is decreased by 1
-\item When sem\_wait is called, value is increased by 1
+\item There are binary and counting semaphores
+\item When sem\_post succeeds, it releases one semaphore permit
+\item When sem\_wait succeeds, value is decreased by 1
 \item Semaphore value can only be 0 and 1
-\item Semaphore can be used to create mutex
+\item Semaphore can be used to provide mutual exclusion
 \end{enumerate}
 \end{minipage}\par
-\textbf{คำตอบที่ตรวจแล้ว: }(E)\par
-\textbf{การเปลี่ยน: }ทั้งสองชุดแก้ไวยากรณ์ใน C และคงคำว่า continuous ใน A ตามข้อเดิม\par
-\noindent (A) เท็จตามศัพท์มาตรฐาน: binary กับ counting semaphore; “continuous” คงตามต้นฉบับ ไม่ถือว่าเป็น counting โดยไม่มีหลักฐาน\par
-\noindent (B) เท็จ: sem\_post เพิ่ม count หรือปลุกผู้รอภายใต้ semantics ของ semaphore\par
-\noindent (C) เท็จ: sem\_wait ลด count เมื่อได้ทรัพยากร หรือรอเมื่อยังใช้ไม่ได้\par
-\noindent (D) เท็จทั่วไป: counting semaphore มีค่าเกิน 1 ได้; ข้อนี้จำกัดอยู่ที่ binary semaphore\par
-\noindent (E) จริง: binary semaphore ที่ initialize เป็น 1 ใช้สร้าง mutual exclusion ได้ แม้ semantics เรื่อง ownership จะต่างจาก POSIX mutex\par
+\textbf{คำตอบที่ตรวจแล้ว: }(D)\par
+\textbf{การเปลี่ยน: }กลับ true เป็น not true; แก้ continuous เป็น counting ใน A ระบุการรับ/ปล่อยสิทธิ์ใน B และ C และระบุ mutual exclusion ใน E\par
+\noindent (A) จริง: binary semaphore และ counting semaphore เป็นชนิดที่ใช้ในเนื้อหา\par
+\noindent (B) จริง: sem\_post ที่สำเร็จเพิ่มสิทธิ์หนึ่งหน่วยและอาจปลุกผู้รอ\par
+\noindent (C) จริงเมื่อ wait สำเร็จ: รับสิทธิ์หนึ่งหน่วยจาก semaphore\par
+\noindent (D) เท็จทั่วไป: counting semaphore อาจมีค่ามากกว่า 1\par
+\noindent (E) จริง: semaphore เริ่ม 1 ใช้จัด mutual exclusion ได้ แม้ ownership ต่างจาก pthread mutex\par
 \textit{Source: bb os.pdf, PDF p. 4, Q12; Lecture 9, physical PDF pp. 25–27, 30–31}\par
 \item \begin{minipage}[t]{\linewidth}
-\textbf{Which statement is not true?}\par
+\textbf{Which statement is true in the resource request/use/release model?}\par
 \begin{enumerate}[label=(\alph*),leftmargin=2em,itemsep=0pt,topsep=1pt]
 \item Each resource type only has one instance
-\item A process has to request for a resource before use
-\item A process needs to hold a resource while using it
+\item A process does not have to request a resource before use
+\item A process does not need to hold a resource while using it
 \item When a process finishes the task, resources can be released
-\item A process can hold a processor while it is executing
+\item A process cannot hold processor
 \end{enumerate}
 \end{minipage}\par
-\textbf{คำตอบที่ตรวจแล้ว: }(A)\par
-\textbf{การเปลี่ยน: }ปรับ E จาก cannot เป็น can\par
-\noindent (A) เท็จ: resource type อาจมีหลาย instances\par
-\noindent (B) จริงใน abstract request/use/release model ของ lecture\par
-\noindent (C) จริงใน model: process ใช้ resource ที่ได้รับมอบหมายอยู่\par
-\noindent (D) จริง: เมื่อเสร็จสามารถคืน resource ได้\par
-\noindent (E) จริง: process ใช้ processor ระหว่างทำงาน\par
+\textbf{คำตอบที่ตรวจแล้ว: }(D)\par
+\textbf{การเปลี่ยน: }กลับ not true เป็น true; เพิ่ม not ใน B และ C และระบุ request/use/release model\par
+\noindent (A) เท็จ: resource type หนึ่งอาจมีหลาย instances\par
+\noindent (B) เท็จใน request/use/release model: ต้องขอและได้รับ resource ก่อนใช้\par
+\noindent (C) เท็จในโมเดล: process ต้องได้รับจัดสรร resource ที่กำลังใช้\par
+\noindent (D) จริง: เมื่อทำงานเสร็จสามารถคืน resource ได้\par
+\noindent (E) เท็จ: processor เป็น resource ที่จัดสรรให้ process หรือ thread ขณะรัน แม้อาจ preempt ได้\par
 \textit{Source: bb os.pdf, PDF p. 4, Q13; Lecture 10, physical PDF pp. 3, 6}\par
 \item \begin{minipage}[t]{\linewidth}
 \textbf{Which problem involving processes waiting indefinitely for one another can be caused by resource allocation?}\par
@@ -247,69 +247,69 @@
 \end{enumerate}
 \end{minipage}\par
 \textbf{คำตอบที่ตรวจแล้ว: }(B)\par
-\textbf{การเปลี่ยน: }เพิ่มเงื่อนไขว่ารอซึ่งกันและกัน จึงชี้ไปที่ deadlock\par
-\noindent (A) อาจเกิดจากการเข้าถึง shared state ที่จัดการไม่เหมาะสม แต่ไม่ใช่คำตอบเฉพาะของ deadlock\par
-\noindent (B) จริง: การจัดสรรและรอ resources อาจก่อ deadlock\par
-\noindent (C) Thrashing เกี่ยวกับการสลับหน้าหน่วยความจำบ่อยจนงานเดินหน้าได้น้อย จึงไม่ตรงกับการรอทรัพยากรซึ่งกันและกันตามโจทย์\par
-\noindent (D) เกิดได้จากการจัดสรร memory เป็นหน่วยใหญ่กว่าที่ใช้ จึงเป็นอีกปัญหาที่เกี่ยวข้องกับ resource allocation\par
-\noindent (E) zombie คือ process ที่เสร็จแต่สถานะยังไม่ถูก parent เก็บ ไม่ใช่ตัวอย่างหลักของ resource-allocation deadlock\par
+\textbf{การเปลี่ยน: }คงตัวเลือกและเพิ่มเงื่อนไขการรอกัน เพื่อแยก deadlock จากปัญหาการจัดสรรชนิดอื่น\par
+\noindent (A) race เกี่ยวกับลำดับการเข้าถึงข้อมูลร่วม ไม่ใช่นิยามวงรอ indefinite ในโจทย์\par
+\noindent (B) ถูก: deadlock ทำให้ชุดของ processes รอเหตุการณ์หรือ resources จากกันโดยไปต่อไม่ได้\par
+\noindent (C) thrashing เกี่ยวกับ page replacement และ working set\par
+\noindent (D) internal fragmentation คือพื้นที่ภายในหน่วยจัดสรรที่ไม่ได้ใช้\par
+\noindent (E) zombie คือ process ที่สิ้นสุดแล้วแต่ parent ยังไม่เก็บสถานะ\par
 \textit{Source: bb os.pdf, PDF p. 5, Q14; Lecture 10, physical PDF pp. 3–4}\par
 \item \begin{minipage}[t]{\linewidth}
-\textbf{What is true about deadlock?}\par
+\textbf{What is not true about deadlock? A process may contain multiple threads.}\par
 \begin{enumerate}[label=(\alph*),leftmargin=2em,itemsep=0pt,topsep=1pt]
 \item A deadlock needs more than one process to occur
-\item Deadlock will occur when many processes are waiting for CPU
-\item Deadlock will occur when virtual memory is running low
-\item Deadlock will occur if process need to hold resources and wait for other resources
+\item Deadlock may occur when processes are waiting for resources
+\item Deadlock does not necessarily occur when virtual memory is running low
+\item Deadlock may occur if processes hold resources and wait for other resources
 \item Deadlock can occur even if there is only one resource type
 \end{enumerate}
 \end{minipage}\par
-\textbf{คำตอบที่ตรวจแล้ว: }(E)\par
-\textbf{การเปลี่ยน: }ปรับ E จาก will เป็น can เพราะ deadlock เป็นความเป็นไปได้\par
-\noindent (A) เท็จทั่วไป: threads ใน process เดียวอาจ deadlock กัน และ nonrecursive lock อาจ self-deadlock; lecture ใช้ process หรือ thread เป็นตัวรอ\par
-\noindent (B) เท็จ: รอ CPU จำนวนมากไม่ได้ทำให้เกิด deadlock เสมอ\par
-\noindent (C) เท็จ: หน่วยความจำเหลือน้อยไม่เพียงพอให้สรุป deadlock\par
-\noindent (D) เท็จ: hold-and-wait เพียงข้อเดียวไม่เพียงพอ ต้องพิจารณาเงื่อนไขอื่นด้วย\par
-\noindent (E) จริง: resource ชนิดเดียวที่มีหลาย instances ก็เกิด deadlock ได้\par
+\textbf{คำตอบที่ตรวจแล้ว: }(A)\par
+\textbf{การเปลี่ยน: }เปลี่ยน true เป็น not true; ระบุว่า process อาจมีหลาย threads และเปลี่ยน will เป็น may/can ในตัวเลือกที่เกี่ยวข้อง\par
+\noindent (A) เท็จ: threads สองตัวใน process เดียวอาจถือ mutex คนละตัวแล้วรอ mutex ของอีกฝ่ายจน deadlock\par
+\noindent (B) จริง: การรอ resources อาจเป็นส่วนหนึ่งของสถานการณ์ deadlock แต่รออย่างเดียวไม่เพียงพอ\par
+\noindent (C) จริง: virtual memory เหลือน้อยเพียงอย่างเดียวไม่ได้ยืนยัน deadlock\par
+\noindent (D) จริงในความหมาย may: hold-and-wait อาจเป็นส่วนหนึ่งของ deadlock แต่เพียงข้อเดียวไม่เพียงพอ\par
+\noindent (E) จริงได้: resource type เดียวมีหลาย instances และต่างฝ่ายถือบางส่วนพร้อมรอเพิ่มได้\par
 \textit{Source: bb os.pdf, PDF p. 5, Q15; Lecture 10, physical PDF pp. 3–5}\par
 \item \begin{minipage}[t]{\linewidth}
-\textbf{What is not one of the four conditions of deadlock?}\par
+\textbf{What is one of the four conditions of deadlock?}\par
 \begin{enumerate}[label=(\alph*),leftmargin=2em,itemsep=0pt,topsep=1pt]
 \item Mutual exclusion
-\item Non-preemption
-\item Resource preemption
-\item Hold and wait
-\item Circular wait
-\end{enumerate}
-\end{minipage}\par
-\textbf{คำตอบที่ตรวจแล้ว: }(C)\par
-\textbf{การเปลี่ยน: }เปลี่ยนตัวเลือก C จาก virtualization เป็น resource preemption\par
-\noindent (A) เป็นหนึ่งในสี่ Coffman conditions\par
-\noindent (B) เป็นหนึ่งในสี่: resource ไม่ถูกยึดคืนโดยบังคับในแบบจำลอง\par
-\noindent (C) ไม่ใช่หนึ่งในสี่เงื่อนไข จึงเป็นคำตอบ\par
-\noindent (D) เป็นหนึ่งในสี่: ถือ resource และรอเพิ่ม\par
-\noindent (E) เป็นหนึ่งในสี่: วงจรของการรอ\par
-\textit{Source: bb os.pdf, PDF p. 5, Q16; Lecture 10, physical PDF p. 5}\par
-\item \begin{minipage}[t]{\linewidth}
-\textbf{Which condition is necessary, but not sufficient in general, for a resource-allocation deadlock?}\par
-\begin{enumerate}[label=(\alph*),leftmargin=2em,itemsep=0pt,topsep=1pt]
-\item Resource allocation graph has circle
-\item Banker’s algorithm is in a safe state
-\item There is no resource in holding
-\item Resource can be preempted
-\item Resource allocation graph has no circle
+\item Preemption
+\item Virtualization
+\item No hold and wait
+\item No circular wait
 \end{enumerate}
 \end{minipage}\par
 \textbf{คำตอบที่ตรวจแล้ว: }(A)\par
-\textbf{การเปลี่ยน: }ปรับคำถามให้ถามเงื่อนไขจำเป็น ไม่ใช่เหตุการณ์ที่อาจเกิดร่วมกัน\par
-\noindent (A) ตรงเจตนา: cycle เป็นเงื่อนไขจำเป็นของ resource deadlock; single instance เพียงพอด้วย ส่วนหลาย instances อาจยังไม่ deadlock\par
-\noindent (B) ใน safe state และภายใต้ avoidance protocol ไม่เกิด deadlock ในปัจจุบัน\par
-\noindent (C) ในแบบจำลองทรัพยากรที่ทุก wait ต้องมี resource holder จะไม่มี hold-and-wait หากไม่มี resource ถูกถือ\par
-\noindent (D) กำกวม: การมี resource บางชนิดที่ preempt ได้ไม่ได้บอกว่าทุก resource ในวงสามารถ preempt หรือจะถูกยึดคืน จึงยังอาจเกิด deadlock ได้\par
-\noindent (E) จริงตามกราฟ resource-allocation แบบมาตรฐานว่าไม่มี cycle จึงไม่มี resource deadlock\par
+\textbf{การเปลี่ยน: }กลับ not one เป็น one; เปลี่ยน non-preemption เป็น preemption และเพิ่ม no ใน D และ E\par
+\noindent (A) ถูก: mutual exclusion เป็นหนึ่งในสี่ Coffman conditions\par
+\noindent (B) ไม่ใช่: เงื่อนไขที่จำเป็นคือ no preemption\par
+\noindent (C) ไม่ใช่หนึ่งในสี่เงื่อนไข\par
+\noindent (D) ไม่ใช่: เงื่อนไขที่จำเป็นคือ hold and wait\par
+\noindent (E) ไม่ใช่: เงื่อนไขที่จำเป็นคือ circular wait\par
+\textit{Source: bb os.pdf, PDF p. 5, Q16; Lecture 10, physical PDF p. 5}\par
+\item \begin{minipage}[t]{\linewidth}
+\textbf{When might a deadlock occur? Assume one nonpreemptable instance per resource type and a graph with current request and allocation edges only.}\par
+\begin{enumerate}[label=(\alph*),leftmargin=2em,itemsep=0pt,topsep=1pt]
+\item Resource allocation graph has no cycle
+\item Banker’s algorithm is in a safe state
+\item There is no resource in holding
+\item No process is waiting for a resource
+\item Resource allocation graph has a cycle
+\end{enumerate}
+\end{minipage}\par
+\textbf{คำตอบที่ตรวจแล้ว: }(E)\par
+\textbf{การเปลี่ยน: }สลับมี/ไม่มี cycle ใน A และ E, ปรับ D และระบุ single-instance graph ที่มี request/allocation edges ปัจจุบัน\par
+\noindent (A) ไม่มี cycle จึงไม่มี resource-allocation deadlock ในแบบจำลองนี้\par
+\noindent (B) safe state มี safe sequence และไม่เป็น deadlock ตามโมเดล Banker\par
+\noindent (C) หากไม่มี resource ถูกถือ จะไม่มีวงรอของ resource holders\par
+\noindent (D) หากไม่มี process รอ resource จะไม่มี wait cycle\par
+\noindent (E) ถูก: cycle ของ current request/allocation edges ใน resource-allocation graph ที่มี instance เดียวต่อ type บ่งชี้ deadlock\par
 \textit{Source: bb os.pdf, PDF p. 5, 6, Q17; Lecture 10, physical PDF pp. 5, 11, 23}\par
 \item \begin{minipage}[t]{\linewidth}
-\textbf{Which choice lists all of the following deadlock management methods that prevent deadlock?}\par
+\textbf{Which choice lists both deadlock management methods that prevent deadlock?}\par
 \begin{enumerate}[label=(\alph*),leftmargin=2em,itemsep=0pt,topsep=1pt]
 \item Prevention
 \item Avoidance
@@ -319,15 +319,15 @@
 \end{enumerate}
 \end{minipage}\par
 \textbf{คำตอบที่ตรวจแล้ว: }(D)\par
-\textbf{การเปลี่ยน: }ปรับคำถามให้เลือกชุดวิธีที่ครอบคลุมครบ\par
-\noindent (A) จริง: prevention ที่ถูกต้องป้องกันอย่างน้อยหนึ่งเงื่อนไขจำเป็น\par
-\noindent (B) จริง: avoidance ที่ถูกต้องไม่อนุญาต state ที่ทำให้เสียความปลอดภัยตามโมเดล\par
-\noindent (C) ไม่จริง: detection ยอมให้เกิดแล้วตรวจ\par
-\noindent (D) จริงและครอบคลุมทั้ง (a) และ (b) จึงเป็นคำตอบรวมที่ตั้งใจ\par
-\noindent (E) เท็จ: prevention/avoidance มีจุดประสงค์ป้องกัน deadlock\par
+\textbf{การเปลี่ยน: }คงตัวเลือกทั้งหมดและระบุว่าต้องเลือกคำตอบที่รวมทั้งสองวิธี เพื่อแยกจากตัวเลือกเดี่ยว\par
+\noindent (A) prevention เป็นหนึ่งวิธี แต่ข้อนี้ถามให้ระบุทั้งสองวิธี\par
+\noindent (B) avoidance เป็นหนึ่งวิธี แต่ยังไม่ครบทั้งคู่\par
+\noindent (C) detection ยอมให้ deadlock เกิดแล้วจึงตรวจ ไม่ได้ป้องกัน\par
+\noindent (D) ถูก: prevention และ avoidance ป้องกัน deadlock ในโมเดลที่กำหนด\par
+\noindent (E) เท็จ: prevention และ avoidance มีจุดประสงค์ป้องกัน deadlock\par
 \textit{Source: bb os.pdf, PDF p. 6, Q18; Lecture 10, physical PDF pp. 12–13, 22–24}\par
 \item \begin{minipage}[t]{\linewidth}
-\textbf{Which deadlock management needs recovery?}\par
+\textbf{Which deadlock management does not need recovery because it tests for a safe state before granting a request?}\par
 \begin{enumerate}[label=(\alph*),leftmargin=2em,itemsep=0pt,topsep=1pt]
 \item Prevention
 \item Avoidance
@@ -336,16 +336,16 @@
 \item All managements need recovery scheme
 \end{enumerate}
 \end{minipage}\par
-\textbf{คำตอบที่ตรวจแล้ว: }(C)\par
-\textbf{การเปลี่ยน: }คงข้อความเดิม โดยหมายถึงการจัดการที่ต้องแก้ deadlock หลังตรวจพบ\par
-\noindent (A) ไม่ใช่: prevention ออกแบบไม่ให้ deadlock เกิด\par
-\noindent (B) ไม่ใช่: avoidance หลีกเลี่ยง unsafe allocations\par
-\noindent (C) ใช่ในกรอบจัดการ deadlock: detection ยอมให้เกิดแล้วจึงต้องมีแนวทาง recovery เมื่อพบ\par
-\noindent (D) ไม่ใช่: ทั้งสองแนวมุ่งหลีกเลี่ยงการเกิด\par
-\noindent (E) ไม่จริงในโมเดลอุดมคติ: ไม่ใช่ทุกแนวต้อง recovery จาก deadlock\par
-\textit{Source: bb os.pdf, PDF p. 6, Q19; Lecture 10, physical PDF pp. 12, 31, 34}\par
+\textbf{คำตอบที่ตรวจแล้ว: }(B)\par
+\textbf{การเปลี่ยน: }เพิ่ม not และเงื่อนไขตรวจ safe state ก่อนอนุมัติ request; คงตัวเลือกเดิมทั้งหมด\par
+\noindent (A) prevention ตัดเงื่อนไขจำเป็นของ deadlock แต่ไม่ได้อาศัยการทดสอบ safe state หลัง request เป็นหลัก\par
+\noindent (B) ถูก: avoidance เช่น Banker ทดสอบ state หลังทดลองจัดสรรก่อนอนุมัติ\par
+\noindent (C) detection ยอมให้เกิด deadlock แล้วต้องมีแนวทาง recovery\par
+\noindent (D) ไม่ตรง: prevention ไม่ใช่วิธีที่อาศัย safe-state test แม้ทั้งคู่มุ่งป้องกัน deadlock\par
+\noindent (E) เท็จ: ไม่ใช่ทุกวิธีต้อง recovery จาก deadlock\par
+\textit{Source: bb os.pdf, PDF p. 6, Q19; Lecture 10, physical PDF pp. 12, 31, 34; Lecture 10, physical PDF pp. 24–25}\par
 \item \begin{minipage}[t]{\linewidth}
-\textbf{Which problem would requesting resources in increasing order solve?}\par
+\textbf{Which deadlock condition is directly prevented by requesting all resources at once? Assume a process holds none while waiting.}\par
 \begin{enumerate}[label=(\alph*),leftmargin=2em,itemsep=0pt,topsep=1pt]
 \item No preemption
 \item Hold and wait
@@ -354,16 +354,16 @@
 \item Starvation
 \end{enumerate}
 \end{minipage}\par
-\textbf{คำตอบที่ตรวจแล้ว: }(D)\par
-\textbf{การเปลี่ยน: }ทั้งสองชุดแก้ไวยากรณ์ของคำถาม เหตุผลใช้สมมติฐานว่าทุก process ขอทรัพยากรตามลำดับเดียวกัน\par
-\noindent (A) ไม่ใช่: การเรียงลำดับคำขอไม่ทำให้ resource preempt ได้\par
-\noindent (B) ไม่ใช่: thread ยังอาจถือ resource ระหว่างรอ resource ถัดไป\par
-\noindent (C) ไม่ใช่: resource ยังอาจจำเป็นต้องมี mutual exclusion\par
-\noindent (D) ใช่: strict global increasing acquisition order ตัดวงจร circular wait\par
-\noindent (E) ไม่รับประกัน: order อย่างเดียวไม่รับประกัน fairness หรือ starvation freedom\par
-\textit{Source: bb os.pdf, PDF p. 6, 7, Q20; Lecture 10, physical PDF pp. 5, 15}\par
+\textbf{คำตอบที่ตรวจแล้ว: }(B)\par
+\textbf{การเปลี่ยน: }เปลี่ยนจากการขอเรียงเลขเป็นการขอทั้งหมดในครั้งเดียว และระบุว่าไม่ถือ resource ระหว่างรอ\par
+\noindent (A) การขอพร้อมกันไม่ได้ทำให้ resource ที่ถือถูก preempt ได้\par
+\noindent (B) ถูก: process ไม่ถือ resource ระหว่างรอชุดที่ต้องการ จึงตัด hold-and-wait โดยตรง\par
+\noindent (C) resource ยังอาจต้องให้ใช้แบบ mutual exclusion\par
+\noindent (D) วงรออาจไม่เกิดเป็นผลตามมา แต่เงื่อนไขที่วิธีนี้ตัดโดยตรงคือ hold-and-wait\par
+\noindent (E) ยังไม่รับประกัน fairness หรือป้องกัน starvation\par
+\textit{Source: bb os.pdf, PDF p. 6, 7, Q20; Lecture 10, physical PDF pp. 5, 15; Lecture 10, physical PDF p. 19}\par
 \item \begin{minipage}[t]{\linewidth}
-\textbf{Which method can help solve no preemption?}\par
+\textbf{Which pair of operations can try a lock and a semaphore without waiting, so held resources can be released if a request fails?}\par
 \begin{enumerate}[label=(\alph*),leftmargin=2em,itemsep=0pt,topsep=1pt]
 \item test\_and\_set
 \item yield
@@ -372,32 +372,31 @@
 \item request resource in increasing order
 \end{enumerate}
 \end{minipage}\par
-\textbf{คำตอบที่ตรวจแล้ว: }ยังระบุคำตอบเดียวไม่ได้\par
-\textbf{การเปลี่ยน: }เพิ่มคำว่า help ในคำถามโดยคงตัวเลือกเดิม; คำถามยังไม่ระบุ protocol ที่ใช้กับทรัพยากร\par
-\noindent (A) เป็น primitive สำหรับ atomic lock acquisition ไม่ทำให้ resource ที่ถือถูกปล่อยเมื่อคำขอล้มเหลวโดยตัวเอง\par
-\noindent (B) yield คืนเวลา CPU ให้ scheduler แต่ไม่ปล่อย mutex/semaphore ที่ถืออยู่โดยอัตโนมัติ; บันทึกเลือกข้อนี้\par
-\noindent (C) ใช้ประกอบ protocol ที่ปล่อย resources ที่ถือเมื่อขอ resource ถัดไปไม่สำเร็จได้; try เพียงอย่างเดียวไม่ปล่อย resource\par
-\noindent (D) เป็น atomic primitive ใช้สร้าง ticket lock ไม่ใช่การยึดคืน resource\par
-\noindent (E) ใช้ตัด circular wait ไม่ใช่แก้ no-preemption โดยตรง\par
-\textbf{ข้อสังเกต: }C อาจช่วยได้เมื่อรวมกับ protocol ที่ปล่อย resource เมื่อขอไม่สำเร็จ ส่วน B ที่มีผู้บันทึกไว้เพียงคืน CPU และไม่ปล่อย lock อัตโนมัติ จึงไม่สรุปคำตอบเดียวจากข้อความนี้\par
+\textbf{คำตอบที่ตรวจแล้ว: }(C)\par
+\textbf{การเปลี่ยน: }คงตัวเลือกเดิมและระบุให้เลือกคู่ operation ที่ลองทั้ง lock/semaphore แบบไม่ block; การปล่อยของที่ถือเป็นหน้าที่ของ protocol\par
+\noindent (A) test-and-set เป็น atomic primitive ที่อาจใช้ประกอบ try-lock ได้ แต่ไม่ใช่คู่ชื่อ operations สำหรับทั้ง lock และ semaphore\par
+\noindent (B) yield คืนเวลา CPU แต่ไม่ปล่อย locks หรือ resources โดยอัตโนมัติ\par
+\noindent (C) ถูก: try\_lock และ try\_wait ลองขอโดยไม่รอ แล้ว protocol ต้องปล่อย resource ที่ถือเมื่อไม่สำเร็จ\par
+\noindent (D) fetch-and-add เป็น atomic primitive ไม่ใช่คู่ lock/semaphore acquisition operations\par
+\noindent (E) เรียงลำดับการขอตัด circular wait แต่ไม่ได้ระบุคู่ operations ที่ลองขอโดยไม่รอ\par
 \textit{Source: bb os.pdf, PDF p. 7, Q21; Lecture 7, physical PDF p. 25; Lecture 8, physical PDF pp. 25–26; Lecture 10, physical PDF p. 20}\par
 \item \begin{minipage}[t]{\linewidth}
-\textbf{What is not true about Banker’s algorithm?}\par
+\textbf{What is true about Banker’s algorithm?}\par
 \begin{enumerate}[label=(\alph*),leftmargin=2em,itemsep=0pt,topsep=1pt]
-\item Process must declare maximum number of resources
-\item Deadlock might occur in safe state
+\item Process need not declare maximum number of resources
+\item A system can already be deadlocked while in a safe state
 \item Need is Max minus allocation
-\item Deadlock might occur in an unsafe state
-\item A valid available request can be granted if the resulting state is safe
+\item Deadlock will occur in unsafe state
+\item Request must always be granted if available resources are sufficient
 \end{enumerate}
 \end{minipage}\par
-\textbf{คำตอบที่ตรวจแล้ว: }(B)\par
-\textbf{การเปลี่ยน: }ปรับ D เป็น might และเพิ่ม safety test ใน E\par
-\noindent (A) จริงใน Banker model: ต้องทราบ maximum demand ของแต่ละ resource type ล่วงหน้า\par
-\noindent (B) เท็จเมื่อหมายถึงสถานะปัจจุบันในแบบจำลอง: safe state ยังไม่ deadlocked และมี safe sequence ภายใต้ assumptions\par
-\noindent (C) จริง: Need = Max − Allocation แยกตาม process และ resource type\par
-\noindent (D) จริง: unsafe state อาจนำไปสู่ deadlock แต่ไม่รับประกัน\par
-\noindent (E) จริงเมื่อ request ถูกต้อง มี resource พอ และสถานะผลลัพธ์ปลอดภัย\par
+\textbf{คำตอบที่ตรวจแล้ว: }(C)\par
+\textbf{การเปลี่ยน: }เปลี่ยน not true เป็น true; เติม not ใน A ระบุ B ว่า deadlocked อยู่แล้ว และปรับ E ให้เป็นคำกล่าวแบบ always ส่วน D คง will ตามต้นฉบับ\par
+\noindent (A) เท็จ: Banker ต้องทราบ maximum demand ของแต่ละ process และ resource type\par
+\noindent (B) เท็จ: safe state มี safe sequence และไม่ใช่สถานะที่ deadlocked อยู่\par
+\noindent (C) จริง: Need = Max - Allocation คำนวณแยกต่อ process และ resource type\par
+\noindent (D) เท็จ: unsafe ไม่ได้หมายความว่าต้องเกิด deadlock แน่นอน\par
+\noindent (E) เท็จ: แม้ resources ว่างพอ ต้องตรวจว่า state หลังทดลองจัดสรรยังปลอดภัยก่อน\par
 \textit{Source: bb os.pdf, PDF p. 7, Q22; Lecture 10, physical PDF pp. 22–25}\par
 \item \begin{minipage}[t]{\linewidth}
 \textbf{Which deadlock recovery method terminates processes?}\par
@@ -410,33 +409,33 @@
 \end{enumerate}
 \end{minipage}\par
 \textbf{คำตอบที่ตรวจแล้ว: }(B)\par
-\textbf{การเปลี่ยน: }จำกัดคำถามเป็น recovery ด้วยการ terminate process\par
-\noindent (A) การปฏิเสธหรือชะลอคำขอเป็นแนว avoidance/prevention; เพียงปฏิเสธไม่แก้ deadlock ที่เกิดขึ้นแล้วโดยทั่วไป\par
-\noindent (B) จริง: terminate หนึ่งหรือหลาย processes เพื่อทำลายวงรอ\par
-\noindent (C) จริงเมื่อ resource นั้น preempt/rollback ได้: ยึด resource คืนเป็น recovery อีกแนว ไม่ควรเหมาว่าทำได้ทุก resource\par
-\noindent (D) เพียงใส่ wait queue ไม่ทำลายวง deadlock\par
-\noindent (E) เพียงใส่ ready queue ไม่ได้ปล่อย resources ที่รอ จึงไม่ใช่ recovery โดยตัวเอง\par
+\textbf{การเปลี่ยน: }คงตัวเลือกเดิมและระบุว่าโจทย์ถามวิธี terminate processes ตาม lecture\par
+\noindent (A) deny request เป็นแนว prevention/avoidance และโดยลำพังไม่แก้วง deadlock ที่เกิดแล้ว\par
+\noindent (B) ถูก: terminate หนึ่งหรือหลาย deadlocked processes เพื่อทำลายวงรอ\par
+\noindent (C) preempt resource เป็นอีกแนว recovery เมื่อ resource รองรับ แต่ไม่ได้ตอบว่า terminate processes\par
+\noindent (D) ใส่ wait queue ไม่ได้ปล่อย resource จากวง deadlock\par
+\noindent (E) ใส่ ready queue อย่างเดียวไม่ได้ยุติ process หรือทำลายวงรอ\par
 \textit{Source: bb os.pdf, PDF p. 7, 8, Q23; Lecture 10, physical PDF pp. 31–34}\par
 \item \begin{minipage}[t]{\linewidth}
 \textbf{For resource types with one instance each, which statement is not true?}\par
 \begin{enumerate}[label=(\alph*),leftmargin=2em,itemsep=0pt,topsep=1pt]
-\item A wait-for graph has the same nodes and edges as a resource allocation graph
+\item Wait-for graph contains only process nodes
 \item Resource allocation graph is used in deadlock avoidance
 \item Resource allocation graph is used in deadlock detection
-\item There is no resource in wait-for graph
+\item There is a resource node in wait-for graph
 \item Deadlock occurs when there is a loop in wait-for graph
 \end{enumerate}
 \end{minipage}\par
-\textbf{คำตอบที่ตรวจแล้ว: }(A)\par
-\textbf{การเปลี่ยน: }ระบุ single-instance model และปรับ A ให้เปรียบเทียบ nodes/edges ชัดเจน\par
-\noindent (A) เท็จ: wait-for graph ไม่มี resource nodes จึงไม่มี nodes และ edges เหมือน resource allocation graph\par
-\noindent (B) จริง: ใช้ RAG พร้อม claim edges สำหรับ avoidance ใน single-instance model\par
-\noindent (C) จริงได้: RAG ใช้ตรวจ deadlock; single-instance ใช้วงจร/แปลงเป็น WFG ได้ ส่วน multiple-instance cycle อย่างเดียวไม่พอ; บันทึกจึงเลือก (c) ผิด\par
-\noindent (D) จริงในความหมายไม่มี resource nodes: โหนดเป็น processes และขอบเป็น wait-for relation\par
-\noindent (E) จริงภายใต้ single-instance WFG มาตรฐานของ lecture; หากไม่ระบุ model อาจสรุปเกินหลักฐาน\par
+\textbf{คำตอบที่ตรวจแล้ว: }(D)\par
+\textbf{การเปลี่ยน: }ระบุ single-instance model; ปรับ A ให้ชัด และกลับ no resource เป็น resource node ใน D\par
+\noindent (A) จริง: wait-for graph มี process nodes และ edges แสดงการรอกัน\par
+\noindent (B) จริงใน single-instance model: resource-allocation graph พร้อม claim edges ใช้ในการ avoidance\par
+\noindent (C) จริง: resource-allocation graph ใช้พิจารณา deadlock detection ได้\par
+\noindent (D) เท็จ: wait-for graph แปลง resource nodes ออก เหลือโหนด process\par
+\noindent (E) จริงใน single-instance model ที่โจทย์ระบุ: cycle ใน wait-for graph แสดง deadlock\par
 \textit{Source: bb os.pdf, PDF p. 8, Q24; Lecture 10, physical PDF pp. 7–11, 29–33}\par
 \item \begin{minipage}[t]{\linewidth}
-\textbf{Which method maps device registers into a memory address space?}\par
+\textbf{Which method transfers data directly between an I/O device and main memory without the CPU copying each data item?}\par
 \begin{enumerate}[label=(\alph*),leftmargin=2em,itemsep=0pt,topsep=1pt]
 \item System call
 \item Interrupt
@@ -445,34 +444,34 @@
 \item Polling
 \end{enumerate}
 \end{minipage}\par
-\textbf{คำตอบที่ตรวจแล้ว: }(D)\par
-\textbf{การเปลี่ยน: }RECONSTRUCTED: แต่ง stem ใหม่เป็นข้อฝึกจากหัวข้อและตัวเลือกที่มองเห็น ส่วนท้ายโจทย์เดิมขาด ไม่ได้พบหรือถอดข้อความเดิมที่ขาด\par
-\noindent (A) system call เป็นช่องทางเรียกบริการ OS ไม่ใช่ชื่อการแมป device registers\par
-\noindent (B) interrupt เป็นการแจ้งเหตุแก่ CPU ไม่ใช่ชื่อวิธี map registers\par
-\noindent (C) DMA ใช้ถ่ายโอนข้อมูลระหว่าง device กับ memory ไม่ใช่ชื่อการ map registers\par
-\noindent (D) memory-mapped I/O แมป device registers เข้าสู่ address space; เป็นคำตอบของโจทย์ฝึกที่สร้างใหม่\par
-\noindent (E) Polling คือการตรวจสถานะอุปกรณ์ซ้ำ ๆ ส่วนการแมปรีจิสเตอร์อยู่ในข้อ D\par
-\textit{Source: bb os.pdf, PDF p. 8, Q25; Lecture 11, physical PDF pp. 11–12}\par
+\textbf{คำตอบที่ตรวจแล้ว: }(C)\par
+\textbf{การเปลี่ยน: }โจทย์เก่าข้อ 25 ขาดตอนท้าย จึงสร้างโจทย์ฝึกที่เทียบ DMA กับการแมป device registers โดยคงตัวเลือก\par
+\noindent (A) system call เป็นช่องทางเรียกบริการ OS ไม่ใช่กลไก device-to-memory transfer\par
+\noindent (B) interrupt แจ้งเหตุหรือการเสร็จงานให้ CPU\par
+\noindent (C) ถูก: DMA controller ถ่ายโอนข้อมูลระหว่างอุปกรณ์กับ memory โดย CPU ตั้งค่าการทำงาน\par
+\noindent (D) Memory-Mapped I/O เป็นการแมป device registers เข้าพื้นที่ address ไม่ใช่ชื่อกลไก bulk transfer นี้\par
+\noindent (E) polling คือการตรวจสถานะอุปกรณ์ซ้ำ ๆ\par
+\textit{Source: bb os.pdf, PDF p. 8, Q25; Lecture 11, physical PDF pp. 11–12; Lecture 11, physical PDF pp. 11–12, 22–24}\par
 \item \begin{minipage}[t]{\linewidth}
 \textbf{Which statement is not true?}\par
 \begin{enumerate}[label=(\alph*),leftmargin=2em,itemsep=0pt,topsep=1pt]
-\item Polling is always the most efficient method to access I/O
+\item Polling can be the most efficient method to access I/O in some cases
 \item Interrupt can be hardware and software
-\item Interrupt frees up processor to do something else
+\item Interrupt prevents the processor from doing anything else while a device is busy
 \item DMA moves data from device directly into memory
 \item Interrupt vector table stores locations of service routines
 \end{enumerate}
 \end{minipage}\par
-\textbf{คำตอบที่ตรวจแล้ว: }(A)\par
-\textbf{การเปลี่ยน: }เพิ่ม always ใน A เพื่อให้ชัดว่ากำลังกล่าวถึงอุปกรณ์และภาระงานทุกกรณี\par
-\noindent (A) เท็จ: polling ไม่ได้มีประสิทธิภาพที่สุดเสมอ ขึ้นกับ workload\par
-\noindent (B) จริงตามการจัดหมวด hardware interrupt และ software trap/interrupt ใน lecture\par
-\noindent (C) จริงโดยทั่วไป: ระหว่างรอ I/O แบบ interrupt-driven CPU สามารถทำงานอื่นได้ แต่ยังมี overhead ของ interrupt\par
-\noindent (D) จริงสำหรับ device-to-memory DMA: hardware ถ่ายข้อมูลได้โดย CPU ไม่ต้อง copy ทีละข้อมูล\par
-\noindent (E) จริง: interrupt vector table เก็บ vector/ตำแหน่งที่นำไปยัง interrupt service routines\par
+\textbf{คำตอบที่ตรวจแล้ว: }(C)\par
+\textbf{การเปลี่ยน: }เปลี่ยน A ให้เป็น can ... in some cases และกลับความหมาย C\par
+\noindent (A) จริงได้: polling เหมาะกับบาง workload ที่อุปกรณ์ตอบเร็วและมี interrupt overhead สูง\par
+\noindent (B) จริงตามหมวด hardware interrupt และ software interrupt/trap ใน lecture\par
+\noindent (C) เท็จ: ระหว่างอุปกรณ์ทำงาน CPU สามารถไปทำงานอื่นและรับ interrupt เมื่อมีเหตุการณ์\par
+\noindent (D) จริงสำหรับ device-to-memory DMA: hardware ถ่ายโอนข้อมูลโดย CPU ไม่ต้องคัดลอกทีละค่า\par
+\noindent (E) จริง: interrupt vector table เก็บตำแหน่งหรือข้อมูลที่นำไปยัง service routines\par
 \textit{Source: bb os.pdf, PDF p. 8, Q26; Lecture 11, physical PDF pp. 14–18, 21–23}\par
 \item \begin{minipage}[t]{\linewidth}
-\textbf{Which layer knows how to read and write specific block of device?}\par
+\textbf{In an operating-system I/O stack, which layer provides the generic block read/write interface to file systems above device-specific drivers?}\par
 \begin{enumerate}[label=(\alph*),leftmargin=2em,itemsep=0pt,topsep=1pt]
 \item Application layer
 \item File system
@@ -481,16 +480,16 @@
 \item All layers can directly read and write blocks on device
 \end{enumerate}
 \end{minipage}\par
-\textbf{คำตอบที่ตรวจแล้ว: }(D)\par
-\textbf{การเปลี่ยน: }คงโจทย์และตัวเลือกในบริบท file-system stack ของ lecture\par
-\noindent (A) application ใช้บริการผ่าน OS interface ไม่จัดการรายละเอียดเฉพาะอุปกรณ์ใน stack มาตรฐาน\par
-\noindent (B) file system จัดโครงสร้างไฟล์และขอ block I/O ผ่านชั้นล่าง\par
-\noindent (C) generic block layer ให้ abstraction ทั่วไป แต่ไม่ต้องรู้รายละเอียดเฉพาะฮาร์ดแวร์แต่ละชนิด\par
-\noindent (D) ตรงตาม lecture: driver รู้วิธีอ่าน/เขียน block บนอุปกรณ์เฉพาะ\par
-\noindent (E) เท็จใน stack ที่ยกมา: แต่ละชั้นไม่ได้ติดต่อ hardware block โดยตรงทั้งหมด\par
+\textbf{คำตอบที่ตรวจแล้ว: }(C)\par
+\textbf{การเปลี่ยน: }เปลี่ยนจากถาม device-specific layer เป็น generic block read/write interface ใน stack; ตัวเลือกเดิมทั้งหมด\par
+\noindent (A) application เรียกใช้บริการ OS ไม่ใช่ชั้น generic block ที่จัดการคำขอ block I/O\par
+\noindent (B) file system ใช้บริการ generic block เพื่อจัดโครงสร้างไฟล์\par
+\noindent (C) ถูก: generic block layer ให้ basic block read/write interface แก่ file system\par
+\noindent (D) device driver จัดการรายละเอียดการอ่านเขียนของ device เฉพาะ\par
+\noindent (E) เท็จ: ไม่ใช่ทุกชั้นที่อ่านเขียน device โดยตรง\par
 \textit{Source: bb os.pdf, PDF p. 9, Q27; Lecture 11, physical PDF pp. 25–27}\par
 \item \begin{minipage}[t]{\linewidth}
-\textbf{Which Disk Scheduling Algorithms might cause starvation? Assume SCAN and LOOK complete each sweep.}\par
+\textbf{Which Disk Scheduling Algorithm avoids starvation by serving requests in arrival order?}\par
 \begin{enumerate}[label=(\alph*),leftmargin=2em,itemsep=0pt,topsep=1pt]
 \item FCFS
 \item SSTF
@@ -499,16 +498,16 @@
 \item No starvation in disk scheduling
 \end{enumerate}
 \end{minipage}\par
-\textbf{คำตอบที่ตรวจแล้ว: }(B)\par
-\textbf{การเปลี่ยน: }เพิ่มสมมติฐานว่า SCAN และ LOOK กวาดแต่ละรอบจนเสร็จ\par
-\noindent (A) ในโมเดลคิวปกติ FCFS ให้บริการตามลำดับ ไม่ปล่อยคำขอเก่าแพ้คำขอใหม่\par
-\noindent (B) จริง: SSTF อาจเลือกคำขอใกล้หัวอ่านซ้ำ ๆ จนคำขอไกลรอไม่สิ้นสุด\par
-\noindent (C) ใน idealized elevator model ของ lecture SCAN กวาดทุก track และลดปัญหา starvation\par
-\noindent (D) ในโมเดล lecture LOOK กวาดถึงคำขอสุดท้ายแต่ละทิศและกลับ; ไม่ใช่ตัวอย่าง starvation ที่สไลด์ระบุ\par
-\noindent (E) เท็จ: SSTF อาจ starvation\par
+\textbf{คำตอบที่ตรวจแล้ว: }(A)\par
+\textbf{การเปลี่ยน: }เปลี่ยนจากถาม algorithm ที่อาจ starvation เป็นวิธีที่ไม่ starvation โดยใช้ลำดับ arrival; ตัวเลือกเดิม\par
+\noindent (A) ถูก: FCFS ให้บริการตามลำดับที่คำขอเข้ามา\par
+\noindent (B) SSTF เลือกคำขอที่ seek distance สั้นที่สุดจากตำแหน่งปัจจุบัน\par
+\noindent (C) SCAN กวาดหัวอ่านตามทิศทางแล้วกลับ\par
+\noindent (D) LOOK กวาดถึงคำขอสุดท้ายในแต่ละทิศก่อนกลับ\par
+\noindent (E) เป็นข้อความทั่วไป ไม่ใช่ชื่อ algorithm ที่ทำตามลำดับ arrival\par
 \textit{Source: bb os.pdf, PDF p. 9, Q28; Lecture 11, physical PDF pp. 34–35}\par
 \item \begin{minipage}[t]{\linewidth}
-\textbf{Which Disk Scheduling Algorithm sweeps from the outermost to innermost track and back, even when there are no requests at the ends?}\par
+\textbf{Which Disk Scheduling Algorithm sweeps in both directions but turns around at the last pending request in its current direction?}\par
 \begin{enumerate}[label=(\alph*),leftmargin=2em,itemsep=0pt,topsep=1pt]
 \item FCFS
 \item SSTF
@@ -517,34 +516,34 @@
 \item LOOK
 \end{enumerate}
 \end{minipage}\par
-\textbf{คำตอบที่ตรวจแล้ว: }(D)\par
-\textbf{การเปลี่ยน: }ระบุ outer/inner เป็นขอบ track และกำหนดให้กวาดถึงขอบแม้ไม่มี request เพื่อแยก SCAN จาก LOOK\par
-\noindent (A) FCFS ทำตามลำดับมาถึง ไม่จำเป็นต้องกวาดสองทิศ\par
-\noindent (B) SSTF เลือก seek ใกล้ที่สุด ไม่จำเป็นต้องกวาดถึงขอบ\par
-\noindent (C) SPTF เลือก positioning time รวม seek/rotation ไม่ใช่นิยามการกวาดนี้\par
-\noindent (D) ตรงนิยาม lecture: SCAN กวาดจาก outer ไป inner แล้วกลับ\par
-\noindent (E) LOOK กลับเมื่อถึงคำขอสุดท้ายในแต่ละทิศ ไม่จำเป็นต้องถึงขอบ disk\par
+\textbf{คำตอบที่ตรวจแล้ว: }(E)\par
+\textbf{การเปลี่ยน: }คงโครงคำถามแบบ sweep แต่เปลี่ยนจุดกลับจากขอบ track เป็นคำขอสุดท้ายในทิศทางปัจจุบัน\par
+\noindent (A) FCFS ใช้ลำดับ arrival ไม่จำเป็นต้องกวาด\par
+\noindent (B) SSTF เลือก seek distance สั้นที่สุด ไม่จำเป็นต้องกวาดต่อเนื่อง\par
+\noindent (C) SPTF พิจารณา positioning time รวม rotational latency\par
+\noindent (D) SCAN ตามแบบจำลองนี้กวาดไปถึงขอบ disk ก่อนกลับ\par
+\noindent (E) ถูก: LOOK กลับทิศที่คำขอสุดท้ายในทิศทางปัจจุบัน ไม่จำเป็นต้องถึงขอบ\par
 \textit{Source: bb os.pdf, PDF p. 9, Q29; Lecture 11, physical PDF p. 35}\par
 \item \begin{minipage}[t]{\linewidth}
-\textbf{What is not true about RAID?}\par
+\textbf{What is true about RAID?}\par
 \begin{enumerate}[label=(\alph*),leftmargin=2em,itemsep=0pt,topsep=1pt]
 \item RAID 0 is striping with no mirror
-\item RAID 1 is mirror with no striping
-\item RAID 2 has error correcting code
-\item RAID 3 is Bit-striping and dedicated parity disk
+\item RAID 1 is striping with no mirror
+\item RAID 2 has no error correcting code
+\item RAID 3 is Bit-striping and distributed parity disk
 \item RAID 4 is Block-striping and block-mirroring
 \end{enumerate}
 \end{minipage}\par
-\textbf{คำตอบที่ตรวจแล้ว: }(E)\par
-\textbf{การเปลี่ยน: }ทั้งสองชุดแก้ stripping เป็น striping ใน A และ B ตามศัพท์ของ RAID\par
+\textbf{คำตอบที่ตรวจแล้ว: }(A)\par
+\textbf{การเปลี่ยน: }เปลี่ยน not true เป็น true; ปรับ B, C, D ให้ผิด และคง A/E เดิม\par
 \noindent (A) จริง: RAID 0 ใช้ striping โดยไม่มี mirroring\par
-\noindent (B) จริง: RAID 1 ใช้ mirroring โดยไม่มี striping\par
-\noindent (C) จริงตามตาราง RAID ใน lecture: ใช้ error-correcting code\par
-\noindent (D) จริงตามโมเดลใน lecture: bit-striping และ dedicated parity disk\par
-\noindent (E) เท็จ: RAID 4 ใช้ block striping กับ dedicated parity disk ไม่ใช่ block mirroring\par
-\textit{Source: bb os.pdf, PDF p. 9, 10, Q30; Lecture 12, physical PDF pp. 30–31}\par
+\noindent (B) เท็จ: RAID 1 เป็น mirroring ในโมเดลพื้นฐาน\par
+\noindent (C) เท็จตามตาราง lecture: RAID 2 ใช้ error-correcting code\par
+\noindent (D) เท็จตามตาราง lecture: RAID 3 ใช้ dedicated parity ไม่ใช่ distributed parity\par
+\noindent (E) เท็จ: RAID 4 ใช้ block striping กับ dedicated parity ไม่ใช่ block mirroring\par
+\textit{Source: bb os.pdf, PDF pp. 9–10, Q30; Lecture 12, physical PDF p. 33}\par
 \item \begin{minipage}[t]{\linewidth}
-\textbf{Which file allocation method is FAT?}\par
+\textbf{Which file allocation method requires consecutive disk blocks?}\par
 \begin{enumerate}[label=(\alph*),leftmargin=2em,itemsep=0pt,topsep=1pt]
 \item Linked allocation
 \item Contiguous allocation
@@ -553,14 +552,14 @@
 \item Combined scheme
 \end{enumerate}
 \end{minipage}\par
-\textbf{คำตอบที่ตรวจแล้ว: }(A)\par
-\textbf{การเปลี่ยน: }คงข้อความเดิม โดย FAT เป็น linked-allocation variation\par
-\noindent (A) ถูก: FAT เป็น variation ของ linked allocation ที่เก็บ next-block links ในตารางแยก\par
-\noindent (B) ไม่ใช่: contiguous allocation ต้องวาง blocks ต่อเนื่องกัน\par
-\noindent (C) ไม่ใช่หมวดที่สไลด์จัด FAT: แม้ใช้ index เข้าถึงตาราง FAT แต่ links สร้าง chain\par
-\noindent (D) ไม่ใช่: multilevel indexed allocation ใช้ลำดับชั้น index blocks\par
-\noindent (E) ไม่ใช่: combined scheme เช่น inode ผสม direct และ indirect pointers\par
-\textit{Source: bb os.pdf, PDF p. 10, Q31; Lecture 12, physical PDF pp. 20, 22–25}\par
+\textbf{คำตอบที่ตรวจแล้ว: }(B)\par
+\textbf{การเปลี่ยน: }เปลี่ยนจากถาม FAT เป็นวิธีที่ต้องวาง blocks ต่อเนื่อง โดยคงตัวเลือกเดิม\par
+\noindent (A) linked allocation เชื่อม blocks ด้วย pointers ไม่จำเป็นต้องอยู่ติดกัน\par
+\noindent (B) ถูก: contiguous allocation จัด file ใน blocks ที่ต่อเนื่องกัน\par
+\noindent (C) indexed allocation ใช้ index ชี้ data blocks ไม่กำหนดให้ติดกัน\par
+\noindent (D) multi-level indexed allocation ใช้ index หลายชั้น ไม่บังคับ data blocks ติดกัน\par
+\noindent (E) combined scheme ผสม direct/indirect pointers ไม่บังคับ blocks ติดกัน\par
+\textit{Source: bb os.pdf, PDF p. 10, Q31; Lecture 12, physical PDF pp. 20, 22–25; Lecture 12, physical PDF p. 21}\par
 \end{enumerate}\newpage
 \sectiontitle{Part II: Short Answer}
 \noindent Each item is worth one point. Accept equivalent technical terms where noted.\par\medskip

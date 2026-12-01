@@ -1,46 +1,46 @@
-% เนื้อหาโจทย์สำหรับ v2
+% ชุดที่ 2: ดัดแปลงอย่างจำกัดจากชุดที่ 1
 \sectiontitle{Part I: Multiple Choice (31 questions)}
 \noindent Mark your answers on the provided answer sheet.\par\smallskip
 \begingroup\fontsize{10}{11}\selectfont
 \begin{questions}\setlength{\itemsep}{0.02cm}
 \question \begin{minipage}[t]{\linewidth}
-What is not true about concurrency?
+What is true about concurrency?
 \begin{verticalchoices}
 \item Operating system can run many processes at the same time on multi-core processor
-\item Operating system can run many threads at the same time on multi-core processor
+\item Operating system cannot run many threads at the same time on a multi-core processor
 \item Memory of a process cannot be shared with other processes
-\item When a process has several threads, race condition might occur
-\item Only one process can be executed on a single hardware execution thread at one time
+\item When a process has several threads, race condition cannot occur
+\item More than one process can be executed on a single hardware execution thread at one time
 \end{verticalchoices}\end{minipage}
 \question \begin{minipage}[t]{\linewidth}
-What is not true about kernel-level threads in the same process?
+What is true about kernel-level threads in the same process?
 \begin{verticalchoices}
-\item Each thread shares the same address space
-\item Each thread has its own PC
-\item All threads share resource within a process
-\item OS also needs to context-switch threads
-\item Thread shares stack but has separate data
+\item Each thread has separate address spaces
+\item Each thread does not have its own PC
+\item Threads do not share resources within a process
+\item OS never needs to context-switch between kernel-level threads
+\item Thread shares data but has separate stack
 \end{verticalchoices}\end{minipage}
 \question \begin{minipage}[t]{\linewidth}
-What is not true about race condition?
+What is true about race condition?
 \begin{verticalchoices}
-\item A mutex can help prevent a race condition when entering a critical region
+\item A mutex cannot prevent a race condition when it protects a critical region
 \item Mutex allows one of several threads to enter a critical region
 \item Race condition makes process run faster
-\item Race condition might occur when threads share resources
-\item A race condition will not occur if only one thread accesses the shared data
+\item Race condition cannot occur when threads share resources
+\item A data race between threads can occur on shared data accessed by only one thread
 \end{verticalchoices}\end{minipage}
 \question \begin{minipage}[t]{\linewidth}
-Which code statement does not itself access shared data? Assume count, sum and i are shared except for the local i declared in the for loop.
+Which statement does not itself access shared data? Assume count, sum and i are shared except for the local i declared in the for loop.
 \begin{verticalchoices}
 \item for(int i=10;i>0;i{-}{-});
 \item count = count + 1
 \item sum += i
 \item i++
-\item all of them can be a critical region
+\item None of the above
 \end{verticalchoices}\end{minipage}
 \question \begin{minipage}[t]{\linewidth}
-Which function causes the main thread to wait for child thread to terminate?
+Which function waits on a condition variable while releasing an associated mutex?
 \begin{verticalchoices}
 \item pthread\_cond\_wait
 \item pthread\_join
@@ -49,43 +49,43 @@ Which function causes the main thread to wait for child thread to terminate?
 \item pthread\_mutex\_init
 \end{verticalchoices}\end{minipage}
 \question \begin{minipage}[t]{\linewidth}
-What is not true about lock?
+What is true about lock?
 \begin{verticalchoices}
-\item compare\_and\_swap can be used to build a hardware-supported lock
+\item compare\_and\_swap is a hardware lock rather than an atomic instruction
 \item Spin lock wastes CPU cycles waiting
-\item The non-atomic software test-and-set in the lecture is not correct
+\item The non-atomic software test and set in the lecture is correct
 \item We cannot create a pure software lock
-\item We can disable interrupts to create a lock on a single processor
+\item In a multiprocessor system, disabling interrupts on one processor creates a lock for all processors
 \end{verticalchoices}\end{minipage}\newpage
 \question \begin{minipage}[t]{\linewidth}
 What is true about lock?
 \begin{verticalchoices}
-\item A ticket lock built with fetch-and-add cannot establish an order of lock requests
-\item Compare-and-swap is fairer than test-and-set
+\item A ticket lock using fetch and add does not preserve ticket order
+\item Compare-and-swap is not necessarily fairer than test-and-set
 \item Process can only wait for lock by spinning
 \item Load-linked automatically assigns a lock-request ticket
-\item Starvation might happen when using only test-and-set
+\item Starvation cannot happen when using only test-and-set
 \end{verticalchoices}\end{minipage}
 \question \begin{minipage}[t]{\linewidth}
-Which choice lists all the shown software approaches for reducing wasted CPU cycles while waiting for a lock?
+Which software approach continuously spins rather than yielding or blocking while waiting for a lock?
 \begin{verticalchoices}
-\item Sleep instead of spin
+\item Spin instead of sleep
 \item Yield system call
 \item Park when the lock is unavailable
 \item Use a waiting queue with blocking for lock requests
-\item All are software supports for reducing wasted cycles
+\item None are software supports for reducing wasted cycles
 \end{verticalchoices}\end{minipage}
 \question \begin{minipage}[t]{\linewidth}
-In the two-condition-variable solution (empty: free slot; full: item), which statement is not true?
+What is not true about the bounded buffer problem? In the two-condition-variable solution, empty signals free slots and full signals available items.
 \begin{verticalchoices}
-\item The lecture’s single-condition-variable version using signal can fail
-\item Producer is waiting on empty condition
+\item A bounded-buffer program can use one condition variable with broadcast and predicate rechecking
+\item Producer is waiting on the full condition
 \item Consumer is waiting on full condition
-\item Mutex is used to count available items
-\item This solution uses a mutex and separate full and empty conditions
+\item Mutex is used to protect access to the buffer
+\item The solution uses a mutex, full, and empty
 \end{verticalchoices}\end{minipage}
 \question \begin{minipage}[t]{\linewidth}
-What does a producer signal after it produces something?
+What does a producer signal when it produces something? Assume fill means an available item.
 \begin{verticalchoices}
 \item mutex\_lock(\&mutex)
 \item mutex\_unlock(\&mutex)
@@ -94,7 +94,7 @@ What does a producer signal after it produces something?
 \item cond\_wait(\&fill,\&mutex)
 \end{verticalchoices}\end{minipage}
 \question \begin{minipage}[t]{\linewidth}
-What does a consumer signal after it consumes something?
+What does a consumer call to wait when the buffer is empty? Assume it holds mutex and fill means an available item.
 \begin{verticalchoices}
 \item mutex\_lock(\&mutex)
 \item mutex\_unlock(\&mutex)
@@ -103,22 +103,22 @@ What does a consumer signal after it consumes something?
 \item cond\_wait(\&fill,\&mutex)
 \end{verticalchoices}\end{minipage}
 \question \begin{minipage}[t]{\linewidth}
-What is true about semaphore?
+What is not true about semaphore?
 \begin{verticalchoices}
-\item There are binary and continuous semaphore
-\item When sem\_post is called, value is decreased by 1
-\item When sem\_wait is called, value is increased by 1
+\item There are binary and counting semaphores
+\item When sem\_post succeeds, it releases one semaphore permit
+\item When sem\_wait succeeds, value is decreased by 1
 \item Semaphore value can only be 0 and 1
-\item Semaphore can be used to create mutex
+\item Semaphore can be used to provide mutual exclusion
 \end{verticalchoices}\end{minipage}\newpage
 \question \begin{minipage}[t]{\linewidth}
-Which statement is not true?
+Which statement is true in the resource request/use/release model?
 \begin{verticalchoices}
 \item Each resource type only has one instance
-\item A process has to request for a resource before use
-\item A process needs to hold a resource while using it
+\item A process does not have to request a resource before use
+\item A process does not need to hold a resource while using it
 \item When a process finishes the task, resources can be released
-\item A process can hold a processor while it is executing
+\item A process cannot hold processor
 \end{verticalchoices}\end{minipage}
 \question \begin{minipage}[t]{\linewidth}
 Which problem involving processes waiting indefinitely for one another can be caused by resource allocation?
@@ -130,34 +130,34 @@ Which problem involving processes waiting indefinitely for one another can be ca
 \item Zombie
 \end{verticalchoices}\end{minipage}
 \question \begin{minipage}[t]{\linewidth}
-What is true about deadlock?
+What is not true about deadlock? A process may contain multiple threads.
 \begin{verticalchoices}
 \item A deadlock needs more than one process to occur
-\item Deadlock will occur when many processes are waiting for CPU
-\item Deadlock will occur when virtual memory is running low
-\item Deadlock will occur if process need to hold resources and wait for other resources
+\item Deadlock may occur when processes are waiting for resources
+\item Deadlock does not necessarily occur when virtual memory is running low
+\item Deadlock may occur if processes hold resources and wait for other resources
 \item Deadlock can occur even if there is only one resource type
 \end{verticalchoices}\end{minipage}
 \question \begin{minipage}[t]{\linewidth}
-What is not one of the four conditions of deadlock?
+What is one of the four conditions of deadlock?
 \begin{verticalchoices}
 \item Mutual exclusion
-\item Non-preemption
-\item Resource preemption
-\item Hold and wait
-\item Circular wait
+\item Preemption
+\item Virtualization
+\item No hold and wait
+\item No circular wait
 \end{verticalchoices}\end{minipage}
 \question \begin{minipage}[t]{\linewidth}
-Which condition is necessary, but not sufficient in general, for a resource-allocation deadlock?
+When might a deadlock occur? Assume one nonpreemptable instance per resource type and a graph with current request and allocation edges only.
 \begin{verticalchoices}
-\item Resource allocation graph has circle
+\item Resource allocation graph has no cycle
 \item Banker’s algorithm is in a safe state
 \item There is no resource in holding
-\item Resource can be preempted
-\item Resource allocation graph has no circle
+\item No process is waiting for a resource
+\item Resource allocation graph has a cycle
 \end{verticalchoices}\end{minipage}
 \question \begin{minipage}[t]{\linewidth}
-Which choice lists all of the following deadlock management methods that prevent deadlock?
+Which choice lists both deadlock management methods that prevent deadlock?
 \begin{verticalchoices}
 \item Prevention
 \item Avoidance
@@ -166,7 +166,7 @@ Which choice lists all of the following deadlock management methods that prevent
 \item Deadlock will occur in all management
 \end{verticalchoices}\end{minipage}\newpage
 \question \begin{minipage}[t]{\linewidth}
-Which deadlock management needs recovery?
+Which deadlock management does not need recovery because it tests for a safe state before granting a request?
 \begin{verticalchoices}
 \item Prevention
 \item Avoidance
@@ -175,7 +175,7 @@ Which deadlock management needs recovery?
 \item All managements need recovery scheme
 \end{verticalchoices}\end{minipage}
 \question \begin{minipage}[t]{\linewidth}
-Which problem would requesting resources in increasing order solve?
+Which deadlock condition is directly prevented by requesting all resources at once? Assume a process holds none while waiting.
 \begin{verticalchoices}
 \item No preemption
 \item Hold and wait
@@ -184,7 +184,7 @@ Which problem would requesting resources in increasing order solve?
 \item Starvation
 \end{verticalchoices}\end{minipage}
 \question \begin{minipage}[t]{\linewidth}
-Which method can help solve no preemption?
+Which pair of operations can try a lock and a semaphore without waiting, so held resources can be released if a request fails?
 \begin{verticalchoices}
 \item test\_and\_set
 \item yield
@@ -193,13 +193,13 @@ Which method can help solve no preemption?
 \item request resource in increasing order
 \end{verticalchoices}\end{minipage}
 \question \begin{minipage}[t]{\linewidth}
-What is not true about Banker’s algorithm?
+What is true about Banker’s algorithm?
 \begin{verticalchoices}
-\item Process must declare maximum number of resources
-\item Deadlock might occur in safe state
+\item Process need not declare maximum number of resources
+\item A system can already be deadlocked while in a safe state
 \item Need is Max minus allocation
-\item Deadlock might occur in an unsafe state
-\item A valid available request can be granted if the resulting state is safe
+\item Deadlock will occur in unsafe state
+\item Request must always be granted if available resources are sufficient
 \end{verticalchoices}\end{minipage}
 \question \begin{minipage}[t]{\linewidth}
 Which deadlock recovery method terminates processes?
@@ -213,14 +213,14 @@ Which deadlock recovery method terminates processes?
 \question \begin{minipage}[t]{\linewidth}
 For resource types with one instance each, which statement is not true?
 \begin{verticalchoices}
-\item A wait-for graph has the same nodes and edges as a resource allocation graph
+\item Wait-for graph contains only process nodes
 \item Resource allocation graph is used in deadlock avoidance
 \item Resource allocation graph is used in deadlock detection
-\item There is no resource in wait-for graph
+\item There is a resource node in wait-for graph
 \item Deadlock occurs when there is a loop in wait-for graph
 \end{verticalchoices}\end{minipage}\newpage
 \question \begin{minipage}[t]{\linewidth}
-Which method maps device registers into a memory address space?
+Which method transfers data directly between an I/O device and main memory without the CPU copying each data item?
 \begin{verticalchoices}
 \item System call
 \item Interrupt
@@ -231,14 +231,14 @@ Which method maps device registers into a memory address space?
 \question \begin{minipage}[t]{\linewidth}
 Which statement is not true?
 \begin{verticalchoices}
-\item Polling is always the most efficient method to access I/O
+\item Polling can be the most efficient method to access I/O in some cases
 \item Interrupt can be hardware and software
-\item Interrupt frees up processor to do something else
+\item Interrupt prevents the processor from doing anything else while a device is busy
 \item DMA moves data from device directly into memory
 \item Interrupt vector table stores locations of service routines
 \end{verticalchoices}\end{minipage}
 \question \begin{minipage}[t]{\linewidth}
-Which layer knows how to read and write specific block of device?
+In an operating-system I/O stack, which layer provides the generic block read/write interface to file systems above device-specific drivers?
 \begin{verticalchoices}
 \item Application layer
 \item File system
@@ -247,7 +247,7 @@ Which layer knows how to read and write specific block of device?
 \item All layers can directly read and write blocks on device
 \end{verticalchoices}\end{minipage}
 \question \begin{minipage}[t]{\linewidth}
-Which Disk Scheduling Algorithms might cause starvation? Assume SCAN and LOOK complete each sweep.
+Which Disk Scheduling Algorithm avoids starvation by serving requests in arrival order?
 \begin{verticalchoices}
 \item FCFS
 \item SSTF
@@ -256,7 +256,7 @@ Which Disk Scheduling Algorithms might cause starvation? Assume SCAN and LOOK co
 \item No starvation in disk scheduling
 \end{verticalchoices}\end{minipage}
 \question \begin{minipage}[t]{\linewidth}
-Which Disk Scheduling Algorithm sweeps from the outermost to innermost track and back, even when there are no requests at the ends?
+Which Disk Scheduling Algorithm sweeps in both directions but turns around at the last pending request in its current direction?
 \begin{verticalchoices}
 \item FCFS
 \item SSTF
@@ -265,16 +265,16 @@ Which Disk Scheduling Algorithm sweeps from the outermost to innermost track and
 \item LOOK
 \end{verticalchoices}\end{minipage}
 \question \begin{minipage}[t]{\linewidth}
-What is not true about RAID?
+What is true about RAID?
 \begin{verticalchoices}
 \item RAID 0 is striping with no mirror
-\item RAID 1 is mirror with no striping
-\item RAID 2 has error correcting code
-\item RAID 3 is Bit-striping and dedicated parity disk
+\item RAID 1 is striping with no mirror
+\item RAID 2 has no error correcting code
+\item RAID 3 is Bit-striping and distributed parity disk
 \item RAID 4 is Block-striping and block-mirroring
 \end{verticalchoices}\end{minipage}
 \question \begin{minipage}[t]{\linewidth}
-Which file allocation method is FAT?
+Which file allocation method requires consecutive disk blocks?
 \begin{verticalchoices}
 \item Linked allocation
 \item Contiguous allocation
