@@ -8,108 +8,103 @@
 \newfontfamily\thaifont[Script=Thai]{Sarabun}
 \newfontfamily\thaifonttt[Script=Thai]{Sarabun}
 \IfFontExistsTF{Menlo}{\newfontfamily\codefont{Menlo}}{\newfontfamily\codefont{Latin Modern Mono}}
-\pagestyle{empty}\setlength{\parindent}{0pt}
-\lstset{basicstyle=\codefont\fontsize{4.7}{4.9}\selectfont,columns=fullflexible,keepspaces=true,showstringspaces=false,breaklines=false,aboveskip=0pt,belowskip=0pt}
-\newcommand{\head}[1]{\vspace{0.5pt}\noindent{#1}\par}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\lstset{basicstyle=\codefont\fontsize{4.2}{4.35}\selectfont,columns=fullflexible,keepspaces=true,showstringspaces=false,breaklines=false,aboveskip=0pt,belowskip=0pt}
+\tikzset{card/.style={scale=0.72,transform shape,draw=black!22,line width=.22pt,inner sep=1.4mm}}
+\newcommand{\cardtext}{\color{black!25}\fontsize{6.0}{6.25}\selectfont\raggedright}
+\newcommand{\cardtitle}[1]{CPE333 FINAL · ทบทวนก่อนสอบ\hfill#1\par}
+\newcommand{\topic}[1]{\vspace{0.8pt}#1\par}
+\newcommand{\divider}{\par\vspace{1.1pt}{\color{black!22}\hrule height .22pt}\vspace{0.6pt}}
+
 \begin{document}
 \begin{tikzpicture}[remember picture,overlay]
-\node[anchor=north west,scale=0.72,transform shape,draw=black!22,line width=.22pt,inner sep=1.4mm]
-at ([xshift=8mm,yshift=-8mm]current page.north west) {
+\node[card,anchor=north west] at ([xshift=8mm,yshift=-8mm]current page.north west) {
 \begin{minipage}[t][102.2mm][t]{72.2mm}
-\color{black!25}\fontsize{6.5}{6.9}\selectfont\raggedright
-{CPE333 FINAL · โค้ดที่ควรจำ}\hfill{A}\par
-\head{Dining Philosophers · เพิ่ม P5 เป็นคนที่ 6}
+\cardtext
+\cardtitle{A}
+\topic{ทวน Lecture 7 · Threads และ Race Condition}
+Concurrency สลับงานได้บน core เดียว ส่วน parallelism รันพร้อมกันจริง.\par
+Threads ใน process เดียวแชร์ code/data/heap และ address space แต่มี PC, registers, stack แยกกัน. สลับ thread ผ่าน Thread Control Block (TCB).\par
+Race: ผลขึ้นกับ interleaving. ใน \texttt{counter++} ถ้าอ่านค่าเดิมทั้งคู่ก่อนเขียนจะเกิด lost update ได้. ใช้ mutex ครอบ critical section. Volatile ไม่ทำให้ atomic.\par
+\texttt{pthread\_create()} รับ entry แบบ \texttt{void *entry(void *)}. \texttt{pthread\_join()} รอ thread จบ.\par
+\topic{ทวน Lecture 8 · Locks}
+Mutual exclusion เข้าได้ทีละคน. Progress เลือกผู้เข้าได้เมื่อว่าง. Bounded waiting จำกัดครั้งที่ถูกแซง. เทียบ performance ตอนแย่ง lock ด้วย.\par
+อ่าน flag แล้ว set แยกกันยัง race. ปิด interrupt บน core เดียวคุม core อื่นไม่ได้.\par
+Test-and-Set (TAS) คืนค่าเดิมแล้วเขียน. Compare-and-Swap (CAS) เขียนเมื่อค่าเดิมตรง expected. ทั้งคู่ไม่รับประกัน fairness.\par
+Fetch-and-Add (FAA) คืนค่าเดิมแล้วเพิ่ม. Ticket lock: \texttt{mine=FAA(ticket)} → รอ \texttt{turn==mine} → เข้า → เพิ่ม turn.\par
+Spin วนใช้ CPU. Yield สละ CPU. Park หลับรอ unpark.\par
+\divider
+\topic{แนวข้อเขียนชุด 1–2 ข้อ 1 · Dining Philosophers}
+โค้ดเดิมชุด 2: ทุกคนถือส้อมซ้ายก่อน. P0 ถือ f0 รอ f1 ไล่ถึง P4 ถือ f4 รอ f0. ชุด 1 เดิมให้ P4 หยิบขวาก่อน.\par
 \begin{lstlisting}
-#include <pthread.h>
-#include <semaphore.h>
-#define N 6
-sem_t f[N];
-void think(int p); void eat(int p); /* given */
-int left(int p) { return p; }
-int right(int p) { return (p+1)%N; }
+enum { N = 6 };
+sem_t forks[N];                         /* <semaphore.h> */
 void init_forks(void) {
-  for (int i=0;i<N;i++) sem_init(&f[i],0,1);
+  for (int i = 0; i < N; ++i) sem_init(&forks[i], 0, 1);
 }
+int right(int p) { return (p + 1) % N; }
 void getforks(int p) {
-  int a=left(p), b=right(p);
-  if (p==N-1) { a=right(p); b=left(p); }
-  sem_wait(&f[a]); sem_wait(&f[b]);
+  int first = p, second = right(p);
+  if (p == N - 1) { first = right(p); second = p; }
+  sem_wait(&forks[first]);
+  sem_wait(&forks[second]);
 }
 void putforks(int p) {
-  sem_post(&f[left(p)]); sem_post(&f[right(p)]);
-}
-void philosopher(int p) {
-  while (1) { think(p); getforks(p); eat(p); putforks(p); }
-}
-void *entry(void *arg) {
-  philosopher(*(int *)arg); return NULL;
-}
-int main(void) {
-  pthread_t t[N]; int id[N]; init_forks();
-  for (int i=0;i<N;i++) {
-    id[i]=i; pthread_create(&t[i],0,entry,&id[i]);
-  }
-  for (int i=0;i<N;i++) pthread_join(t[i],0);
+  sem_post(&forks[p]);
+  sem_post(&forks[right(p)]);
 }
 \end{lstlisting}
-N=6 ต้องมี fork 6 ตัว; P5 หยิบ f0 ก่อน f5; ID แยกและมีอายุจน thread ใช้เสร็จ. join รอไม่จบเพราะ philosopher วนตลอด.\par
-{ถ้าทุกคนหยิบซ้ายก่อน:} P0 ถือ f0 รอ f1, …, P4 ถือ f4 รอ f0 → วงรอ\par
-{แนวแก้:} ให้คนสุดท้ายหยิบกลับลำดับ; ตัด circular wait แต่ไม่รับประกัน starvation freedom.
-\vfill
+P0–P4 หยิบ $f_p\to f_{p+1}$, P5 หยิบ f0→f5. ขอจากเลขน้อยไปมากจึงตัด circular wait. ยังอาจมีคนอดกินถ้าไม่มี fairness.\par
+Driver: init ครั้งเดียว สร้าง threads ID 0–5. ส่ง \texttt{\&id[i]} ที่อยู่จนอ่านเสร็จ.\par
+Entry เรียก \texttt{philosopher(*(int *)arg)}. วน think → หยิบ → eat → คืน.\par
 \end{minipage}};
-\end{tikzpicture}\null
-\newpage
+\end{tikzpicture}\null\newpage
 \begin{tikzpicture}[remember picture,overlay]
-\node[anchor=north east,scale=0.72,transform shape,draw=black!22,line width=.22pt,inner sep=1.4mm]
-at ([xshift=-8mm,yshift=-8mm]current page.north east) {
+\node[card,anchor=north east] at ([xshift=-8mm,yshift=-8mm]current page.north east) {
 \begin{minipage}[t][102.2mm][t]{72.2mm}
-\color{black!25}\fontsize{6.5}{6.9}\selectfont\raggedright
-{CPE333 FINAL · โค้ดที่ควรจำ}\hfill{B}\par
-\head{Mock: Mutex สองตัว · ใช้ลำดับเดียวกัน}
+\cardtext
+\cardtitle{B}
+\topic{ทวน Lecture 9 · Condition Variables และ Semaphores}
+ถือ m แล้ว \texttt{while(!ready) pthread\_cond\_wait(\&cv,\&m)}. Wait ปล่อย m พร้อมรอและจับกลับก่อน return. Signal ปลุก ≥1 ถ้ามีผู้รอ, broadcast ทุกคน. Signal ไม่สะสม.\par
+CV buffer: P รอ empty ปลุก fill. C รอ fill ปลุก empty.\par
+Semaphore: wait จองสิทธิ์หรือ block. Post เพิ่มและสะสมได้. Init 0 รอสัญญาณ, 1 ใช้ล็อก, k มี k สิทธิ์.\par
+\topic{ทวน Lecture 10 · Deadlock}
+ต้องมีครบ: mutual exclusion, hold and wait, no preemption, circular wait.\par
+Prevention: ขอพร้อมกันตัด hold and wait. เรียงลำดับตัด circular wait.\par
+ลองขอไม่รอ: \texttt{pthread\_mutex\_trylock}, \texttt{sem\_trywait}. ขอไม่ได้ให้คืนที่ถือ.\par
+RAG: P→R ขอ, R→P ถือ. ไม่มีวงคือไม่ deadlock. มีวงคือ deadlock เสมอเมื่อมี 1 instance ต่อชนิด. หลาย instance อาจไม่ติด.\par
+Banker: Need=Max−Alloc. Work=Available. วนเลือก Need$_i\le$Work แล้วคืน Alloc$_i$ เข้า Work. ครบทุก process คือพบ safe sequence.\par
+Avoidance ให้เมื่อจำลองแล้ว safe. Unsafe อาจยังไม่ติด.\par
+Recovery ยุติทุกตัวที่ติดหรือทีละตัวจนวงหาย.\par
+\divider
+\topic{แนวข้อเขียนชุด 1 ข้อ 2 · Mutex A/B}
+เดิม T0 ถือ A รอ B, T1 ถือ B รอ A. ให้ทั้งคู่เรียก \texttt{work(id)}.\par
 \begin{lstlisting}
-#include <pthread.h>
-pthread_mutex_t A=PTHREAD_MUTEX_INITIALIZER;
-pthread_mutex_t B=PTHREAD_MUTEX_INITIALIZER;
-void critical_section(int id); /* given */
-void thread0(void) {
-  pthread_mutex_lock(&A); pthread_mutex_lock(&B);
-  critical_section(0);
-  pthread_mutex_unlock(&B); pthread_mutex_unlock(&A);
-}
-void thread1(void) {
-  pthread_mutex_lock(&A); pthread_mutex_lock(&B);
-  critical_section(1);
+void work(int id) {                /* A, B initialized */
+  pthread_mutex_lock(&A);   pthread_mutex_lock(&B);
+  critical_section(id);
   pthread_mutex_unlock(&B); pthread_mutex_unlock(&A);
 }
 \end{lstlisting}
-ทุก thread ขอ A→B แล้วคืน B→A จึงตัด circular wait; fairness ยังไม่รับประกัน.\par
-\head{Mock: Bounded Buffer · Semaphore}
+ขอ A→B ตัดวงรอ. เข้าได้คนละครั้งเมื่อได้รันและคำขอ lock คืบหน้า.\par
+\topic{แนวข้อเขียนชุด 2 ข้อ 2 · Bounded Buffer}
+เดิมว่าง: C ถือ mutex รอ full=0. เดิมเต็ม: P ถือ mutex รอ empty=0. อีกฝั่งรอ mutex.\par
+Init: empty=3, full=0, mutex=1. \texttt{put/get} ปรับดัชนี modulo 3.\par
 \begin{lstlisting}
-#include <semaphore.h>
-#define CAP 3
-int b[CAP], in=0, out=0;
-sem_t empty, full, mutex;
-void init(void) {
-  sem_init(&empty,0,CAP); sem_init(&full,0,0);
-  sem_init(&mutex,0,1);
-}
-void put(int x) { b[in]=x; in=(in+1)%CAP; }
-int get(void) { int x=b[out]; out=(out+1)%CAP; return x; }
-void producer(int x) {
-  sem_wait(&empty); sem_wait(&mutex); put(x);
+void producer(int item) {
+  sem_wait(&empty); sem_wait(&mutex);
+  put(item);
   sem_post(&mutex); sem_post(&full);
 }
 int consumer(void) {
-  sem_wait(&full); sem_wait(&mutex); int x=get();
-  sem_post(&mutex); sem_post(&empty); return x;
+  sem_wait(&full); sem_wait(&mutex);
+  int item = get();
+  sem_post(&mutex); sem_post(&empty);
+  return item;
 }
 \end{lstlisting}
-{ลำดับสำคัญ:} รอ empty/full ก่อน mutex; แก้ buffer; คืน mutex; post อีกฝั่ง.\par
-{Trace ที่ mock ถาม:} buffer ว่าง: C ถือ mutex รอ full, P รอ mutex. เต็ม: P ถือ mutex รอ empty, C รอ mutex.\par
-{Condition variable:} lock; while(predicate ไม่จริง) cond\_wait(cv,mutex); ปรับ buffer; signal อีกฝั่ง; unlock. wait จับ mutex กลับ; ใช้ while.\par
-{จำ:} CV signal ไม่สะสม; sem\_post เก็บ permit.
-
-\vfill
+รอ empty/full โดยไม่ถือ mutex. ต้องมีคู่ทำงานและได้รัน. Fairness ไม่รับประกัน.\par
 \end{minipage}};
 \end{tikzpicture}\null
 \end{document}
