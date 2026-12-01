@@ -214,7 +214,7 @@ For resource types with one instance each, which statement is not true?
 \item Deadlock occurs when there is a loop in wait-for graph
 \end{verticalchoices}\end{minipage}
 \question \begin{minipage}[t]{\linewidth}
-Which of the following lists the file-allocation methods?
+Which choice includes all three file-allocation methods discussed in the lecture?
 \begin{verticalchoices}
 \item Contiguous allocation
 \item Linked allocation
@@ -287,25 +287,25 @@ Which statement is not true about locks?
 \item Disabling interrupts can provide mutual exclusion on one processor
 \end{verticalchoices}\end{minipage}
 \end{questions}\endgroup\newpage
-\sectiontitle{Part II: Fill in the Blanks (15 questions)}
-\noindent Write one answer in each blank.\par\smallskip
+\sectiontitle{Part II: Short Answer (15 questions)}
+\noindent Answer briefly in the space below each question.\par\smallskip
 \begingroup\small
-\begin{questions}\setcounter{question}{31}\renewcommand{\thequestion}{\number\numexpr\value{question}-31\relax}\setlength{\itemsep}{0.1cm}
-\question Threads in the same process share an \makebox[4cm]{\hrulefill}; each thread has its own stack.
-\question The POSIX function that waits for a specified thread to terminate is \makebox[4cm]{\hrulefill}.
-\question A race condition can make the result depend on the \makebox[3.5cm]{\hrulefill} of concurrent operations.
-\question In a ticket lock, fetch-and-add assigns each waiting thread a unique \makebox[3cm]{\hrulefill}.
-\question The requirement that limits overtaking of a waiting process is \makebox[4cm]{\hrulefill}.
-\question A condition-variable wait releases and later reacquires the associated \makebox[4cm]{\hrulefill}.
-\question In semaphore notation, the V (signal/post) operation \makebox[4cm]{\hrulefill} the semaphore value when no waiter is directly awakened.
-\question In a bounded buffer, a producer waits on the \makebox[3.5cm]{\hrulefill} semaphore when no slots are free.
-\question Holding a resource while waiting for another is the \makebox[3.5cm]{\hrulefill} deadlock condition.
-\question A process order that lets every process finish with available or released resources is a \makebox[3cm]{\hrulefill} sequence.
-\question A strict global resource order prevents \makebox[3cm]{\hrulefill} wait.
-\question DMA transfers data directly between a device and \makebox[3.5cm]{\hrulefill}.
-\question A device signals I/O completion by raising an \makebox[3cm]{\hrulefill}.
-\question A directory entry maps a file name to an \makebox[3cm]{\hrulefill}.
-\question Unused space inside a file’s final allocated block is internal \makebox[3.5cm]{\hrulefill}.
+\begin{questions}\setcounter{question}{31}\renewcommand{\thequestion}{\number\numexpr\value{question}-31\relax}
+\question What do threads in the same process share?\par\vspace{0.18in}
+\question Which POSIX function waits for a thread to terminate?\par\vspace{0.18in}
+\question What can make a race condition produce different results?\par\vspace{0.18in}
+\question What does fetch-and-add assign to each thread in a ticket lock?\par\vspace{0.18in}
+\question What requirement limits overtaking of a waiting process?\par\vspace{0.18in}
+\question What lock does a condition-variable wait release and reacquire?\par\vspace{0.18in}
+\question What does semaphore V/post do when no waiter is awakened?\par\vspace{0.18in}
+\question Which semaphore counts free slots in a bounded buffer?\par\vspace{0.18in}
+\question What is hold-and-wait?\par\vspace{0.18in}
+\question What is a safe sequence?\par\vspace{0.18in}
+\question Which deadlock condition does global resource ordering prevent?\par\vspace{0.18in}
+\question Between a device and what does DMA transfer data?\par\vspace{0.18in}
+\question How can a device notify the CPU that I/O is complete?\par\vspace{0.18in}
+\question In an inode-based filesystem, what does a directory entry map a name to?\par\vspace{0.18in}
+\question What is unused space inside an allocated file block called?\par\vspace{0.18in}
 \end{questions}\endgroup\newpage
 \sectiontitle{Part III: Written Questions (2 questions)}
 \begingroup\small\lstset{basicstyle=\codefont\fontsize{9.5}{10.5}\selectfont,aboveskip=0pt,belowskip=0pt}

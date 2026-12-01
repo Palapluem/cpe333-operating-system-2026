@@ -214,7 +214,7 @@ For resource types with one instance each, which statement is not true?
 \item Deadlock occurs when there is a loop in wait-for graph
 \end{verticalchoices}\end{minipage}
 \question \begin{minipage}[t]{\linewidth}
-Which of the following lists the file-allocation methods?
+Which choice includes all three file-allocation methods discussed in the lecture?
 \begin{verticalchoices}
 \item Contiguous allocation
 \item Linked allocation
@@ -287,25 +287,25 @@ Which statement is not true about locks?
 \item Disabling interrupts can provide mutual exclusion on one processor
 \end{verticalchoices}\end{minipage}
 \end{questions}\endgroup\newpage
-\sectiontitle{Part II: Fill in the Blanks (15 questions)}
-\noindent Write one answer in each blank.\par\smallskip
+\sectiontitle{Part II: Short Answer (15 questions)}
+\noindent Answer briefly in the space below each question.\par\smallskip
 \begingroup\small
-\begin{questions}\setcounter{question}{31}\renewcommand{\thequestion}{\number\numexpr\value{question}-31\relax}\setlength{\itemsep}{0.1cm}
-\question Each thread has its own program counter and \makebox[3cm]{\hrulefill} state.
-\question A timing-dependent result from concurrent operations on shared data is a \makebox[3cm]{\hrulefill} condition.
-\question Hardware primitives used to protect lock operations are guaranteed to execute \makebox[4cm]{\hrulefill}.
-\question A lock that repeatedly checks availability uses \makebox[3cm]{\hrulefill} waiting.
-\question The critical-section rule that selection is not postponed indefinitely when the section is free is \makebox[2cm]{\hrulefill}.
-\question A counting semaphore initialized to 3 can represent three available \makebox[3cm]{\hrulefill} for identical resources.
-\question A condition-variable wait releases and reacquires the associated \makebox[3cm]{\hrulefill}.
-\question The POSIX function that wakes one condition-variable waiter is \makebox[4.4cm]{\hrulefill}.
-\question A global resource order breaks the \makebox[3cm]{\hrulefill}-wait condition.
-\question A state with no safe sequence is \makebox[3cm]{\hrulefill}; deadlock has not necessarily occurred.
-\question Terminating one or more processes is a deadlock \makebox[3cm]{\hrulefill} method.
-\question SSTF may cause \makebox[3cm]{\hrulefill} if closer requests repeatedly bypass a distant request.
-\question Interrupt-driven I/O notifies the processor with an \makebox[3cm]{\hrulefill}.
-\question FAT stands for \makebox[4cm]{\hrulefill}.
-\question A hard link increases the inode’s \makebox[3cm]{\hrulefill} count.
+\begin{questions}\setcounter{question}{31}\renewcommand{\thequestion}{\number\numexpr\value{question}-31\relax}
+\question Give one item of execution state private to each thread.\par\vspace{0.18in}
+\question What is a race condition?\par\vspace{0.18in}
+\question What property must a hardware lock primitive provide?\par\vspace{0.18in}
+\question What is spin waiting?\par\vspace{0.18in}
+\question What does the critical-section progress requirement mean?\par\vspace{0.18in}
+\question What can a counting semaphore initialized to 3 represent?\par\vspace{0.18in}
+\question What happens to the mutex during a condition-variable wait?\par\vspace{0.18in}
+\question Which POSIX function signals a condition variable to wake a waiter?\par\vspace{0.18in}
+\question Which deadlock condition does global resource ordering prevent?\par\vspace{0.18in}
+\question Does an unsafe state necessarily mean deadlock? Explain briefly.\par\vspace{0.18in}
+\question Give one method of recovering from deadlock.\par\vspace{0.18in}
+\question Why can SSTF disk scheduling cause starvation?\par\vspace{0.18in}
+\question How does interrupt-driven I/O notify the processor?\par\vspace{0.18in}
+\question What does FAT stand for?\par\vspace{0.18in}
+\question What happens to an inode’s link count when a hard link is added?\par\vspace{0.18in}
 \end{questions}\endgroup\newpage
 \sectiontitle{Part III: Written Questions (2 questions)}
 \begingroup\small\lstset{basicstyle=\codefont\fontsize{9.5}{10.5}\selectfont,aboveskip=0pt,belowskip=0pt}

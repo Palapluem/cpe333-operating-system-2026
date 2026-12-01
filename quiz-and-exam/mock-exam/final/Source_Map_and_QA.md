@@ -32,7 +32,7 @@
 
 ## ขอบเขตการอนุมาน
 
-คำชี้แจงภาพล่าสุดที่ผู้ใช้ส่งมาเป็นข้อกำหนดของ mock ฉบับนี้ และแทนจำนวน 30/15/2 ใน Master Prompt รุ่นก่อน: 11 หน้า (รวมปก), 50 คะแนน, Part I ปรนัย 31 ข้อ/15 คะแนน, Part II เติมคำ 15 ข้อ/15 คะแนน และ Part III อัตนัย 2 ข้อ/20 คะแนน. Part I ทำในกระดาษคำตอบแยก; Part II–III ทำในเล่ม; เขียนชื่อและรหัสทุกแผ่น. อนุญาตเฉพาะเครื่องคิดเลขรุ่นและยี่ห้อตามที่มหาวิทยาลัยกำหนด และห้ามนำเอกสารเข้าห้องสอบ. ภาพไม่ได้ระบุวันหรือเวลา จึงคงช่องเหล่านั้นว่างไว้. โจทย์เขียนทั้งสองข้อยังเป็นโจทย์ฝึกที่สร้าง/เรียบเรียงจากหลักฐานที่มี ไม่อ้างว่าเป็นโจทย์จริงฉบับเต็ม.
+คำชี้แจงภาพล่าสุดที่ผู้ใช้ส่งมาเป็นข้อกำหนดของ mock ฉบับนี้ และแทนจำนวน 30/15/2 ใน Master Prompt รุ่นก่อน: 11 หน้า (รวมปก), 50 คะแนน, Part I ปรนัย 31 ข้อ/15 คะแนน, Part II คำตอบสั้น 15 ข้อ/15 คะแนน (ปรับรูปแบบตามคำขอล่าสุดของผู้ใช้) และ Part III อัตนัย 2 ข้อ/20 คะแนน. Part I ทำในกระดาษคำตอบแยก; Part II–III ทำในเล่ม; เขียนชื่อและรหัสทุกแผ่น. อนุญาตเฉพาะเครื่องคิดเลขรุ่นและยี่ห้อตามที่มหาวิทยาลัยกำหนด และห้ามนำเอกสารเข้าห้องสอบ. ภาพไม่ได้ระบุวันหรือเวลา จึงคงช่องเหล่านั้นว่างไว้. โจทย์เขียนทั้งสองข้อยังเป็นโจทย์ฝึกที่สร้าง/เรียบเรียงจากหลักฐานที่มี ไม่อ้างว่าเป็นโจทย์จริงฉบับเต็ม.
 
 ## Source map และการเปลี่ยนถ้อยคำ
 
@@ -87,27 +87,27 @@
 | 30 | bb os.pdf, PDF p. 10, Q31 | use_original | A |
 | 31 | bb os.pdf, PDF pp. 2–3, Q6; แก้ primitive/lock และเงื่อนไข single-processor ตาม Lecture 8 | adapted | D |
 
-### V1 Part II — Fill in the Blanks
+### V1 Part II — Short Answer
 
-แต่ละข้อมีช่องว่างคำตอบหนึ่งช่องและมีค่า 1 คะแนนตามสัดส่วน 15 ข้อ/15 คะแนน. โจทย์ชุดนี้เป็นการย่อแนวคิดจากข้อสอบเก่าและสไลด์ให้เป็นคำตอบเติมคำ ไม่อ้างว่าเป็นข้อความต้นฉบับทุกข้อ.
+แต่ละข้อมีพื้นที่ว่างใต้โจทย์โดยไม่มีเส้นและมีค่า 1 คะแนนตามสัดส่วน 15 ข้อ/15 คะแนน. โจทย์ชุดนี้เป็นคำถามสั้นที่เรียบเรียงจากแนวคิดในข้อสอบเก่าและสไลด์ ไม่อ้างว่าเป็นข้อความต้นฉบับทุกข้อ.
 
 | ข้อ | คำตอบ | แหล่งเนื้อหา |
 |---:|---|---|
 | 1 | address space | Lecture 7, PDF pp. 5–6, 29; OS_Final.pdf, PDF p. 35, Part 2-1 Q1 |
 | 2 | pthread_join | Lecture 7, PDF p. 22; bb os.pdf, PDF p. 2, Q5 |
-| 3 | interleaving | Lecture 7, PDF pp. 12–15; OS_Final.pdf, PDF p. 35, Part 2-1 Q2 |
+| 3 | interleaving / relative timing | Lecture 7, PDF pp. 12–15; OS_Final.pdf, PDF p. 35, Part 2-1 Q2 |
 | 4 | ticket | Lecture 8, PDF pp. 18–22; อิงแนว lock ใน bb os.pdf, PDF pp. 2–3, Q7 โดยหลีกเลี่ยงข้อความ LL/SC ที่มีบันทึกว่าอาจไม่ได้สอน |
 | 5 | bounded waiting | Lecture 8, PDF p. 4; Final_2014.pdf, PDF p. 2, Section 1, Q1.3 |
 | 6 | mutex | Lecture 9, PDF pp. 8–9; Final_2017.pdf, PDF p. 5, Q3 |
 | 7 | increments | Lecture 9, PDF pp. 25–27; Final_2016.pdf, PDF p. 3, Q1.9 |
 | 8 | empty | Lecture 9, PDF pp. 10–12, 19–22; bb os.pdf, PDF p. 3, Q9 |
-| 9 | hold-and-wait | Lecture 10, PDF p. 5; bb os.pdf, PDF p. 5, Q16 |
-| 10 | safe | Lecture 10, PDF pp. 22–25; bb os.pdf, PDF p. 7, Q22 |
-| 11 | circular | Lecture 10, PDF p. 15; bb os.pdf, PDF pp. 6–7, Q20 |
+| 9 | holding a resource while waiting for another | Lecture 10, PDF p. 5; bb os.pdf, PDF p. 5, Q16 |
+| 10 | safe completion order | Lecture 10, PDF pp. 22–25; bb os.pdf, PDF p. 7, Q22 |
+| 11 | circular wait | Lecture 10, PDF p. 15; bb os.pdf, PDF pp. 6–7, Q20 |
 | 12 | main memory | Lecture 11, PDF pp. 21–23; bb os.pdf, PDF p. 8, Q25 |
 | 13 | interrupt | Lecture 11, PDF pp. 14–18; bb os.pdf, PDF p. 8, Q26 |
 | 14 | inode | Lecture 12, PDF pp. 16–18, 25; Final_2017.pdf, PDF p. 3, Multiple Choice Q8 |
-| 15 | fragmentation | Lecture 12, PDF pp. 21–22, 27; Final_2017.pdf, PDF p. 11, Q16 |
+| 15 | internal fragmentation | Lecture 12, PDF pp. 21–22, 27; Final_2017.pdf, PDF p. 11, Q16 |
 
 ### V1 Part III
 
@@ -151,27 +151,27 @@
 | 30 | bb os.pdf, PDF p. 10, Q31 | use_original | A |
 | 31 | bb os.pdf, PDF pp. 2–3, Q6; แก้ primitive/lock และเงื่อนไข single-processor ตาม Lecture 8 | adapted | D |
 
-### V2 Part II — Fill in the Blanks
+### V2 Part II — Short Answer
 
-แต่ละข้อมีช่องว่างคำตอบหนึ่งช่องและมีค่า 1 คะแนนตามสัดส่วน 15 ข้อ/15 คะแนน. โจทย์ชุดนี้เป็นการย่อแนวคิดจากข้อสอบเก่าและสไลด์ให้เป็นคำตอบเติมคำ ไม่อ้างว่าเป็นข้อความต้นฉบับทุกข้อ.
+แต่ละข้อมีพื้นที่ว่างใต้โจทย์โดยไม่มีเส้นและมีค่า 1 คะแนนตามสัดส่วน 15 ข้อ/15 คะแนน. โจทย์ชุดนี้เป็นคำถามสั้นที่เรียบเรียงจากแนวคิดในข้อสอบเก่าและสไลด์ ไม่อ้างว่าเป็นข้อความต้นฉบับทุกข้อ.
 
 | ข้อ | คำตอบ | แหล่งเนื้อหา |
 |---:|---|---|
-| 1 | register | Lecture 7, PDF pp. 5–6, 29; Final_2014.pdf, PDF p. 1, Section 1, Q1.1 |
-| 2 | race | Lecture 7, PDF pp. 12–15; Final_2017.pdf, PDF p. 4, Q2 |
-| 3 | atomically | Lecture 8, PDF pp. 11–17; bb os.pdf, PDF pp. 2–3, Q6–Q7 |
-| 4 | spin | Lecture 8, PDF pp. 23–28; OS_Final.pdf, PDF p. 35, Part 2-1 Q4 |
-| 5 | progress | Lecture 8, PDF p. 4; Final_2014.pdf, PDF p. 2, Section 1, Q1.3 |
-| 6 | permits | Lecture 9, PDF pp. 25–27, 30; Final_2014.pdf, PDF p. 3, Section 1, Q1.8 |
-| 7 | mutex | Lecture 9, PDF pp. 8–9; Final_2017.pdf, PDF p. 5, Q3 |
+| 1 | register state / program counter / stack | Lecture 7, PDF pp. 5–6, 29; Final_2014.pdf, PDF p. 1, Section 1, Q1.1 |
+| 2 | timing-dependent outcome on shared data | Lecture 7, PDF pp. 12–15; Final_2017.pdf, PDF p. 4, Q2 |
+| 3 | atomicity | Lecture 8, PDF pp. 11–17; bb os.pdf, PDF pp. 2–3, Q6–Q7 |
+| 4 | repeatedly checking a lock | Lecture 8, PDF pp. 23–28; OS_Final.pdf, PDF p. 35, Part 2-1 Q4 |
+| 5 | selection cannot be postponed indefinitely | Lecture 8, PDF p. 4; Final_2014.pdf, PDF p. 2, Section 1, Q1.3 |
+| 6 | three available permits | Lecture 9, PDF pp. 25–27, 30; Final_2014.pdf, PDF p. 3, Section 1, Q1.8 |
+| 7 | releases and reacquires the mutex | Lecture 9, PDF pp. 8–9; Final_2017.pdf, PDF p. 5, Q3 |
 | 8 | pthread_cond_signal() | Lecture 9, PDF pp. 6–9; Final_2016.pdf, PDF p. 2, Q1.6 |
-| 9 | circular | Lecture 10, PDF p. 15; bb os.pdf, PDF pp. 6–7, Q20 |
-| 10 | unsafe | Lecture 10, PDF pp. 22–25; bb os.pdf, PDF p. 7, Q22 |
-| 11 | recovery | Lecture 10, PDF pp. 31–34; bb os.pdf, PDF p. 6, Q19 |
-| 12 | starvation | Lecture 11, PDF pp. 34–35; bb os.pdf, PDF p. 9, Q28 |
+| 9 | circular wait | Lecture 10, PDF p. 15; bb os.pdf, PDF pp. 6–7, Q20 |
+| 10 | no; unsafe does not necessarily mean deadlock | Lecture 10, PDF pp. 22–25; bb os.pdf, PDF p. 7, Q22 |
+| 11 | terminate deadlocked process(es) | Lecture 10, PDF pp. 31–34; bb os.pdf, PDF p. 6, Q19 |
+| 12 | nearby requests may repeatedly bypass a distant request | Lecture 11, PDF pp. 34–35; bb os.pdf, PDF p. 9, Q28 |
 | 13 | interrupt | Lecture 11, PDF pp. 14–18; bb os.pdf, PDF p. 8, Q26 |
 | 14 | File Allocation Table | Lecture 12, PDF pp. 22–25; bb os.pdf, PDF p. 10, Q31 |
-| 15 | link | Lecture 12, PDF pp. 16–18, 25; Final_2017.pdf, PDF p. 10, Q15 |
+| 15 | link count increases by one | Lecture 12, PDF pp. 16–18, 25; Final_2017.pdf, PDF p. 10, Q15 |
 
 ### V2 Part III
 
@@ -248,8 +248,10 @@
 - ปกคงโครงเดิมของ mock กลางภาค: กล่องเผยแพร่ โลโก้ สองคอลัมน์ กล่องข้อมูลนักศึกษา และกรอบลายเซ็น; แก้ข้อความจำนวนข้อ คะแนน วิธีส่งคำตอบ และเงื่อนไขตามภาพล่าสุด. ตั้งช่องเผยแพร่เป็น “ไม่อนุญาต” ตามรูปแบบที่ผู้ใช้เคยกำหนด. วันที่/เวลายังเว้นว่างเพราะภาพไม่ได้ระบุ
 - ปกแสดง 11 หน้า รวมปก, 50 คะแนน, Part I 31 ข้อ/15 คะแนน, Part II 15 ข้อ/15 คะแนน และ Part III 2 ข้อ/20 คะแนน; คำชี้แจงระบุ Part I ใช้กระดาษคำตอบแยก, Parts II–III เขียนในเล่ม และให้กรอกชื่อ/รหัสทุกแผ่น
 - เงื่อนไขบนปกตรงภาพ: อนุญาตเครื่องคิดเลขรุ่นและยี่ห้อที่มหาวิทยาลัยกำหนด; ห้ามนำเอกสารเข้าห้องสอบ. คงข้อความว่าเป็นข้อสอบจำลองและไม่แสดงการรับรองอย่างเป็นทางการ
-- แต่ละชุดมี 31 MCQ ตัวเลือกแนวตั้ง 5 ตัวเลือกต่อข้อ, 15 fill-in ที่มีช่องตอบในบรรทัดเดียว และโจทย์เขียน 2 ข้อ. ทั้งสองโจทย์ Part III มีหน้าคำถามพร้อม code และหน้าว่างสำหรับเขียน/แสดงวิธีทำแยกหลังโจทย์. หน้ากระดาษคำตอบ Part III มี Name/Student ID ด้วย
-- ตรวจเฉลยให้สอดคล้องกับจำนวนข้อและ prompts ใหม่: 31 วิเคราะห์ตัวเลือกครบ A–E, 15 คำตอบเติมคำพร้อมคำอธิบาย/แหล่งที่มา, 2 เฉลยวิธีทำละเอียด. แก้เฉลย V1 Part II ข้อ 14 เป็น `inode` และ V2 Part II ข้อ 9 เป็น `circular` ให้ตรงกับช่องว่าง; คะแนนรวม Part III แสดงเป็น 20 โดยไม่เดาคะแนนย่อยต่อข้อ
+- แต่ละชุดมี 31 MCQ ตัวเลือกแนวตั้ง 5 ตัวเลือกต่อข้อ, 15 short answer ที่เว้นพื้นที่ว่างใต้แต่ละข้อโดยไม่มีเส้น และโจทย์เขียน 2 ข้อ. ทั้งสองโจทย์ Part III มีหน้าคำถามพร้อม code และหน้าว่างสำหรับเขียน/แสดงวิธีทำแยกหลังโจทย์. หน้ากระดาษคำตอบ Part III มี Name/Student ID ด้วย
+- ตรวจเฉลยให้สอดคล้องกับจำนวนข้อและ prompts ใหม่: 31 วิเคราะห์ตัวเลือกครบ A–E, 15 คำตอบสั้นพร้อมคำอธิบาย/แหล่งที่มา, 2 เฉลยวิธีทำละเอียด. ปรับคำถามและเฉลย Part II ให้สอดคล้องกัน; คะแนนรวม Part III แสดงเป็น 20 โดยไม่เดาคะแนนย่อยต่อข้อ
 - ตรวจขอบเขตกับ Lecture 7–12: Part I–III ครอบคลุม threads/races/locks, synchronization, deadlock, I/O/storage และ file systems. ไม่ใช้ LL/SC เป็นคำถามเพราะมีบันทึกใน Lecture 8 ว่าไม่สอน; ข้อที่เดิมมีคำตอบกำกวมได้รับเงื่อนไขหรือ stem ที่แคบลง เช่น lock wait queue, deadlock detection/recovery และ bounded-buffer signal
 - โจทย์เพิ่มและคำตอบของ Part III ยังคง assumptions ให้ครบเรื่องจำนวน fork/IDs, lock order, semaphore fairness, bounded-buffer initial state และ scheduling; โจทย์เหล่านี้ระบุว่า reconstructed/practice ไม่ใช่โจทย์ปีเก่าที่ถอดได้ครบ. ระบุว่า driver เรียก helper ผ่าน Pthreads entry wrapper เพื่อไม่สื่อว่า helper signatures เป็น callback ของ `pthread_create` โดยตรง
-- Build ล่าสุดผ่านและได้ 11 หน้าใน v1/v2: หน้า 1 ปก, หน้า 2–6 ปรนัย (แบ่งข้อ 1–6, 7–12, 13–18, 19–24, 25–31), หน้า 7 เติมคำ, หน้า 8 โจทย์อัตนัยข้อ 1, หน้า 9 พื้นที่เขียน, หน้า 10 โจทย์ข้อ 2 และหน้า 11 พื้นที่เขียน. ตรวจภาพปก, หน้าเติมคำ, โจทย์/โค้ด และหน้าพื้นที่เขียนแล้ว; Header Name/Student ID และ footer หน้าที่ X/11 แสดงบนหน้า 2–11
+- Build ล่าสุดผ่านและได้ 11 หน้าใน v1/v2: หน้า 1 ปก, หน้า 2–6 ปรนัย (แบ่งข้อ 1–6, 7–12, 13–18, 19–24, 25–31), หน้า 7 คำตอบสั้น, หน้า 8 โจทย์อัตนัยข้อ 1, หน้า 9 พื้นที่เขียน, หน้า 10 โจทย์ข้อ 2 และหน้า 11 พื้นที่เขียน. ตรวจภาพปก, หน้าคำตอบสั้น, โจทย์/โค้ด และหน้าพื้นที่เขียนแล้ว; Header Name/Student ID และ footer หน้าที่ X/11 แสดงบนหน้า 2–11
+
+- ตรวจเพิ่มเติม: แก้ Part I ข้อ 24 ทั้งสองชุดให้ถามชุดที่ครอบคลุม file-allocation methods ทั้งสามตาม Lecture 12 หน้า PDF 20 โดยชัดเจน เพื่อไม่ให้ตัวเลือก A–C ตีความว่าตอบได้ด้วย

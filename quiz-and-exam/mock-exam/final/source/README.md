@@ -3,7 +3,7 @@
 ต้นฉบับข้อสอบฝึก 2 ชุด ชุดละ 11 หน้า รวมปก และ 50 คะแนน ตามคำชี้แจงล่าสุดที่ผู้ใช้ให้:
 
 - Part I: 31 Multiple Choice questions, 15 points; responses go on a separate answer sheet.
-- Part II: 15 Fill-in-the-Blank questions, 15 points; blanks are in the booklet.
+- Part II: 15 Short Answer questions, 15 points; write brief answers in the space beneath each question.
 - Part III: 2 Written Questions, 20 points; each prompt is followed by a blank answer/work page in the booklet.
 
 | เนื้อหา | ชุด v1 | ชุด v2 |
