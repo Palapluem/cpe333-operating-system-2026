@@ -85,7 +85,7 @@ In the two-condition-variable solution (empty: free slot; full: item), which sta
 \item This solution uses a mutex and separate full and empty conditions
 \end{verticalchoices}\end{minipage}
 \question \begin{minipage}[t]{\linewidth}
-Which condition-variable signal does the producer call after it produces an item, in the lecture’s bounded-buffer solution?
+What does a producer signal after it produces something?
 \begin{verticalchoices}
 \item mutex\_lock(\&mutex)
 \item mutex\_unlock(\&mutex)
@@ -94,7 +94,7 @@ Which condition-variable signal does the producer call after it produces an item
 \item cond\_wait(\&fill,\&mutex)
 \end{verticalchoices}\end{minipage}
 \question \begin{minipage}[t]{\linewidth}
-Which condition-variable signal does the consumer call after it consumes an item, in the lecture’s bounded-buffer solution?
+What does a consumer signal after it consumes something?
 \begin{verticalchoices}
 \item mutex\_lock(\&mutex)
 \item mutex\_unlock(\&mutex)
