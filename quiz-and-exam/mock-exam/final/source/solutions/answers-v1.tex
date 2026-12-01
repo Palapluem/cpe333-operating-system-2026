@@ -287,64 +287,64 @@
 \begin{enumerate}[leftmargin=*,itemsep=0.35em]
 \item \textbf{Question:} What do threads in the same process share?\par
 \textbf{Answer (EN):} address space.\par
-\textbf{คำอธิบาย:} Threads in one process use the same virtual address space, but each thread keeps its own stack and register state.\par
+\textbf{คำอธิบาย:} Threads ใน process เดียวกันใช้ virtual address space ร่วมกัน แต่แต่ละ thread มี stack และ register state ของตน\par
 \textit{Source:} Lecture 7, PDF pp. 5–6, 29; related past-exam thread questions in Final\_2014.pdf, PDF p. 1, and OS\_Final.pdf, PDF p. 35.\par\smallskip
 \item \textbf{Question:} Which POSIX function waits for a thread to terminate?\par
 \textbf{Answer (EN):} pthread\_join.\par
-\textbf{คำอธิบาย:} pthread\_join waits for the thread identified by its first argument; it is a POSIX thread-library function.\par
+\textbf{คำอธิบาย:} pthread\_join รอ thread ที่ระบุให้สิ้นสุด เป็นฟังก์ชันใน POSIX thread library\par
 \textit{Source:} Lecture 7, PDF p. 22; bb os.pdf, PDF p. 2, Q5.\par\smallskip
 \item \textbf{Question:} What can make a race condition produce different results?\par
 \textbf{Answer (EN):} The interleaving (relative timing or order) of concurrent operations.\par
-\textbf{คำอธิบาย:} Different valid execution interleavings can produce different results, including lost updates, when shared accesses are not synchronized.\par
+\textbf{คำอธิบาย:} เมื่อเข้าถึงข้อมูลร่วมกันโดยไม่มี synchronization ลำดับการทำงานที่สลับกันอาจทำให้ผลลัพธ์ต่างกัน\par
 \textit{Source:} Lecture 7, PDF pp. 12–15; OS\_Final.pdf, PDF p. 35, Part 2-1, Q2.\par\smallskip
-\item \textbf{Question:} What does fetch-and-add assign to each thread in a ticket lock?\par
-\textbf{Answer (EN):} ticket.\par
-\textbf{คำอธิบาย:} Fetch-and-add returns a distinct ticket number; the lock admits a thread when its ticket reaches the serving turn.\par
-\textit{Source:} Lecture 8, PDF pp. 18–22; bb os.pdf, PDF p. 2–3, Q7, with the ambiguous source wording avoided.\par\smallskip
+\item \textbf{Question:} Give two atomic hardware instructions used to build locks.\par
+\textbf{Answer (EN):} Test-and-Set; Compare-and-Swap.\par
+\textbf{คำอธิบาย:} ทั้งสองเป็นคำสั่งที่ฮาร์ดแวร์รับประกัน atomicity จึงนำไปใช้สร้าง lock ได้; Fetch-and-Add เป็นอีกคำตอบที่รับได้\par
+\textit{Source:} Lecture 8, PDF p. 12.\par\smallskip
 \item \textbf{Question:} What requirement limits overtaking of a waiting process?\par
 \textbf{Answer (EN):} bounded waiting.\par
-\textbf{คำอธิบาย:} Bounded waiting limits overtaking. Mutual exclusion and progress are the other standard requirements.\par
+\textbf{คำอธิบาย:} Bounded waiting จำกัดจำนวนครั้งที่ผู้รออาจถูก process อื่นแซงก่อนจะได้เข้า critical section\par
 \textit{Source:} Lecture 8, PDF p. 4; Final\_2014.pdf, PDF p. 2, Section 1, Q1.3.\par\smallskip
 \item \textbf{Question:} What lock does a condition-variable wait release and reacquire?\par
 \textbf{Answer (EN):} mutex.\par
-\textbf{คำอธิบาย:} The caller holds the mutex when waiting; wait releases it as the thread sleeps and reacquires it before returning.\par
+\textbf{คำอธิบาย:} ผู้เรียกต้องถือ mutex ก่อน wait; wait ปล่อย mutex ขณะรอและจับกลับก่อนคืนค่า\par
 \textit{Source:} Lecture 9, PDF pp. 8–9; Final\_2017.pdf, PDF p. 5, Q3.\par\smallskip
-\item \textbf{Question:} What does semaphore V/post do when no waiter is awakened?\par
-\textbf{Answer (EN):} increments.\par
-\textbf{คำอธิบาย:} A V/post operation adds a permit when there is no blocked waiter to wake; otherwise it may wake a waiter.\par
-\textit{Source:} Lecture 9, PDF pp. 25–27; Final\_2016.pdf, PDF p. 3, Q1.9.\par\smallskip
+\item \textbf{Question:} What does semaphore post do when no thread is waiting?\par
+\textbf{Answer (EN):} It increments the semaphore value by one.\par
+\textbf{คำอธิบาย:} เมื่อไม่มี thread รอ post เพิ่มสิทธิ์ที่ใช้ได้หนึ่งหน่วยให้การ wait ครั้งต่อไป\par
+\textit{Source:} Lecture 9, PDF pp. 25–26.\par\smallskip
 \item \textbf{Question:} Which semaphore counts free slots in a bounded buffer?\par
 \textbf{Answer (EN):} empty.\par
-\textbf{คำอธิบาย:} The empty count represents free slots. A producer must wait when that count is zero.\par
+\textbf{คำอธิบาย:} empty นับสิทธิ์ช่องว่าง ผู้ผลิตต้องรอเมื่อไม่มีช่องว่าง\par
 \textit{Source:} Lecture 9, PDF pp. 10–12, 19–22; bb os.pdf, PDF p. 3, Q9.\par\smallskip
 \item \textbf{Question:} What is hold-and-wait?\par
 \textbf{Answer (EN):} Holding a resource while waiting to acquire another.\par
-\textbf{คำอธิบาย:} A process holds an allocated resource while requesting another resource that is not currently available.\par
+\textbf{คำอธิบาย:} process ถือทรัพยากรอย่างน้อยหนึ่งรายการขณะรอทรัพยากรเพิ่มเติม\par
 \textit{Source:} Lecture 10, PDF p. 5; bb os.pdf, PDF p. 5, Q16.\par\smallskip
 \item \textbf{Question:} What is a safe sequence?\par
 \textbf{Answer (EN):} An order in which each process can obtain its remaining resources, finish, and release them.\par
-\textbf{คำอธิบาย:} A safe sequence orders processes so each can obtain its remaining need, finish, and release resources for later processes.\par
+\textbf{คำอธิบาย:} เป็นลำดับที่แต่ละ process ได้ทรัพยากรที่ยังต้องการ จบงาน และคืนทรัพยากรให้ process ถัดไปได้\par
 \textit{Source:} Lecture 10, PDF pp. 22–25; bb os.pdf, PDF p. 7, Q22.\par\smallskip
-\item \textbf{Question:} Which deadlock condition does global resource ordering prevent?\par
+\item \textbf{Question:} Which deadlock condition does resource ordering prevent?\par
 \textbf{Answer (EN):} Circular wait.\par
-\textbf{คำอธิบาย:} A strict global order prevents a cycle in the resource-wait relation; every acquisition must follow that same order.\par
+\textbf{คำอธิบาย:} การกำหนดลำดับทรัพยากรและให้ทุก process ขอไปในทิศทางเดียวกันทำให้เกิดวงจรการรอไม่ได้\par
 \textit{Source:} Lecture 10, PDF p. 15; bb os.pdf, PDF pp. 6–7, Q20.\par\smallskip
-\item \textbf{Question:} Between a device and what does DMA transfer data?\par
-\textbf{Answer (EN):} main memory.\par
-\textbf{คำอธิบาย:} Direct Memory Access lets a controller transfer a block to or from memory; the CPU still initiates or manages the operation.\par
-\textit{Source:} Lecture 11, PDF pp. 21–23; bb os.pdf, PDF p. 8, Q25.\par\smallskip
+\item \textbf{Question:} What does DMA stand for?\par
+\textbf{Answer (EN):} Direct Memory Access.\par
+\textbf{คำอธิบาย:} DMA ให้ตัวควบคุมถ่ายโอนข้อมูลระหว่างอุปกรณ์กับหน่วยความจำ โดย CPU ยังต้องตั้งค่าและจัดการการทำงาน\par
+\textit{Source:} Lecture 11, PDF pp. 21–23.\par\smallskip
 \item \textbf{Question:} How can a device notify the CPU that I/O is complete?\par
 \textbf{Answer (EN):} interrupt.\par
-\textbf{คำอธิบาย:} The device signals an event; the processor runs the relevant interrupt handler rather than continuously polling status.\par
+\textbf{คำอธิบาย:} อุปกรณ์ส่ง interrupt แจ้ง CPU ให้เรียก handler โดยไม่ต้องตรวจสถานะวนตลอดเวลา\par
 \textit{Source:} Lecture 11, PDF pp. 14–18; bb os.pdf, PDF p. 8, Q26.\par\smallskip
-\item \textbf{Question:} In an inode-based filesystem, what does a directory entry map a name to?\par
-\textbf{Answer (EN):} inode.\par
-\textbf{คำอธิบาย:} The directory maps a name to an inode number; the inode stores metadata and block-location information, not the filename.\par
-\textit{Source:} Lecture 12, PDF pp. 16–18, 25; Final\_2017.pdf, PDF p. 3, Multiple Choice Q8.\par\smallskip
-\item \textbf{Question:} What is unused space inside an allocated file block called?\par
-\textbf{Answer (EN):} Internal fragmentation.\par
-\textbf{คำอธิบาย:} The unused bytes inside the allocated final block are internal fragmentation; this is distinct from external fragmentation.\par
-\textit{Source:} Lecture 12, PDF pp. 21–22, 27; Final\_2017.pdf, PDF p. 11, Q16.\par\smallskip
+\item \textbf{Question:} In an inode-based file system, a file name maps to what?\par
+\textbf{Answer (EN):} An inode number.\par
+\textbf{คำอธิบาย:} directory entry จับคู่ชื่อไฟล์กับหมายเลข inode ซึ่งใช้ระบุ metadata ของไฟล์\par
+\textit{Source:} Lecture 12, PDF pp. 16–18, 25.\par\smallskip
+\item \textbf{Question:} Give two file allocation methods.\par
+\textbf{Answer (EN):} Contiguous allocation; linked allocation.\par
+\textbf{คำอธิบาย:} ตอบ indexed allocation แทนวิธีใดวิธีหนึ่งได้ ทั้งสามเป็นวิธีจัดสรรพื้นที่ไฟล์ที่กล่าวในสไลด์\par
+\textit{Source:} Lecture 12, PDF p. 20.\par\smallskip
 \end{enumerate}\newpage
 \sectiontitle{Part III: Written Questions (20 points)}
 \begin{enumerate}[leftmargin=*,itemsep=1em]

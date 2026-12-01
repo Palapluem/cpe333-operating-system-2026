@@ -11,7 +11,7 @@
 | ข้อสอบ | `chapters/questions-v1.tex` | `chapters/questions-v2.tex` |
 | เฉลย | `solutions/answers-v1.tex` | `solutions/answers-v2.tex` |
 
-ปกอยู่ใน `frontmatter/cover.tex` และคงโครงจากแม่แบบกลางภาค. เนื้อหาข้อสอบและเฉลยใช้ `shared-layout.tex`; `main.tex` รวมปกกับเนื้อหา. วันและเวลาสอบเว้นว่างไว้ เนื่องจากคำชี้แจงล่าสุดไม่ได้ระบุค่า.
+ปกอยู่ใน `frontmatter/cover.tex` และคงโครงจากแม่แบบกลางภาค. เนื้อหาข้อสอบและเฉลยใช้ `shared-layout.tex`; `main.tex` รวมปกกับเนื้อหา. วันสอบ 2 ธันวาคม 2569 เวลา 13.00–16.00 น. ตามข้อมูลที่ผู้ใช้แจ้ง.
 
 คลังข้อสอบเก่าและเอกสารเตรียมโค้ดอยู่ที่ `solutions/reference-content.tex` และ `solutions/coding-prep-content.tex`. แหล่งที่มารายข้อและผลตรวจอยู่ใน `../Source_Map_and_QA.md`.
 

@@ -285,66 +285,66 @@
 \sectiontitle{Part II: Short Answer}
 \noindent Each item is worth one point. Accept equivalent technical terms where noted.\par\medskip
 \begin{enumerate}[leftmargin=*,itemsep=0.35em]
-\item \textbf{Question:} Give one item of execution state private to each thread.\par
-\textbf{Answer (EN):} Register state (also accept the program counter or stack).\par
-\textbf{คำอธิบาย:} A thread has its own execution state, including a program counter, registers, and stack, while threads in one process share the address space.\par
+\item \textbf{Question:} Give two items of execution state private to each thread.\par
+\textbf{Answer (EN):} Registers and stack.\par
+\textbf{คำอธิบาย:} แต่ละ thread มีสถานะการทำงานของตัวเอง เช่น registers และ stack; ยอมรับ program counter เป็นอีกตัวอย่าง โดยไม่นับซ้ำหากถือว่าเป็นส่วนหนึ่งของ register state\par
 \textit{Source:} Lecture 7, PDF pp. 5–6, 29; Final\_2014.pdf, PDF p. 1, Section 1, Q1.1.\par\smallskip
 \item \textbf{Question:} What is a race condition?\par
 \textbf{Answer (EN):} An outcome that depends on the relative timing or order of concurrent operations on shared data.\par
-\textbf{คำอธิบาย:} A race condition is about an outcome depending on the relative timing/order of concurrent operations; it may cause an incorrect result.\par
+\textbf{คำอธิบาย:} Race condition เกิดเมื่อผลลัพธ์ขึ้นกับจังหวะหรือลำดับการทำงานร่วมกันบนข้อมูลที่ใช้ร่วมกัน\par
 \textit{Source:} Lecture 7, PDF pp. 12–15; Final\_2017.pdf, PDF p. 4, Q2.\par\smallskip
 \item \textbf{Question:} What property must a hardware lock primitive provide?\par
 \textbf{Answer (EN):} Atomicity: the operation is indivisible with respect to competing operations.\par
-\textbf{คำอธิบาย:} Atomicity means the primitive is indivisible with respect to competing operations; it is the hardware basis for TAS, CAS, and fetch-and-add.\par
+\textbf{คำอธิบาย:} Atomicity ทำให้คำสั่งเป็นหน่วยเดียวเมื่อเทียบกับการทำงานที่แข่งขันกัน เป็นพื้นฐานของคำสั่งอย่าง TAS และ CAS\par
 \textit{Source:} Lecture 8, PDF pp. 11–17; bb os.pdf, PDF p. 2–3, Q6–Q7.\par\smallskip
 \item \textbf{Question:} What is spin waiting?\par
 \textbf{Answer (EN):} Repeatedly checking a lock while waiting, consuming CPU time.\par
-\textbf{คำอธิบาย:} A spinning thread remains runnable and repeatedly checks the lock, consuming processor cycles while it waits.\par
+\textbf{คำอธิบาย:} thread วนตรวจ lock ซ้ำระหว่างรอ จึงใช้ CPU cycles ไปด้วย\par
 \textit{Source:} Lecture 8, PDF pp. 23–28; OS\_Final.pdf, PDF p. 35, Part 2-1, Q4.\par\smallskip
 \item \textbf{Question:} What does the critical-section progress requirement mean?\par
 \textbf{Answer (EN):} If the critical section is free and processes wish to enter, the selection cannot be postponed indefinitely.\par
-\textbf{คำอธิบาย:} Progress prevents an indefinitely postponed choice when the critical section is free and some process wishes to enter.\par
+\textbf{คำอธิบาย:} เมื่อ critical section ว่างและมีผู้ต้องการเข้า การเลือกผู้เข้าไม่ควรถูกเลื่อนออกไปอย่างไม่มีกำหนด\par
 \textit{Source:} Lecture 8, PDF p. 4; Final\_2014.pdf, PDF p. 2, Section 1, Q1.3.\par\smallskip
 \item \textbf{Question:} What can a counting semaphore initialized to 3 represent?\par
 \textbf{Answer (EN):} Three available permits (or instances) of an identical resource.\par
-\textbf{คำอธิบาย:} The semaphore count represents the number of available instances/permits; each successful wait consumes one until a post returns it.\par
+\textbf{คำอธิบาย:} นับสิทธิ์หรือ instance ของทรัพยากรชนิดเดียวกันที่พร้อมใช้สามหน่วย\par
 \textit{Source:} Lecture 9, PDF pp. 25–27, 30; Final\_2014.pdf, PDF p. 3, Section 1, Q1.8.\par\smallskip
 \item \textbf{Question:} What happens to the mutex during a condition-variable wait?\par
 \textbf{Answer (EN):} It releases the held mutex while waiting and reacquires it before returning.\par
-\textbf{คำอธิบาย:} The wait operation releases the held mutex while sleeping and reacquires it before returning to the caller.\par
+\textbf{คำอธิบาย:} wait ปล่อย mutex ขณะรอและจับกลับก่อนคืนค่าให้ผู้เรียก\par
 \textit{Source:} Lecture 9, PDF pp. 8–9; Final\_2017.pdf, PDF p. 5, Q3.\par\smallskip
-\item \textbf{Question:} Which POSIX function signals a condition variable to wake a waiter?\par
+\item \textbf{Question:} Which POSIX function signals a condition variable to wake one waiter?\par
 \textbf{Answer (EN):} pthread\_cond\_signal().\par
-\textbf{คำอธิบาย:} pthread\_cond\_signal wakes one waiting thread, if any. The predicate must still be checked under the mutex after wakeup.\par
+\textbf{คำอธิบาย:} ฟังก์ชันนี้ส่งสัญญาณปลุก thread ที่รอ condition variable หนึ่งตัว หากมีผู้รอ; เมื่อกลับจาก wait ต้องตรวจ predicate ซ้ำภายใต้ mutex\par
 \textit{Source:} Lecture 9, PDF pp. 6–9; Final\_2016.pdf, PDF p. 2, Q1.6.\par\smallskip
-\item \textbf{Question:} Which deadlock condition does global resource ordering prevent?\par
+\item \textbf{Question:} Which deadlock condition does resource ordering prevent?\par
 \textbf{Answer (EN):} Circular wait.\par
-\textbf{คำอธิบาย:} A strict total order on resource types prevents a circular chain of requests.\par
+\textbf{คำอธิบาย:} การขอทรัพยากรตามลำดับรวมที่กำหนดทำให้การรอไม่ย้อนกลับมาเป็นวงจร\par
 \textit{Source:} Lecture 10, PDF p. 15; bb os.pdf, PDF pp. 6–7, Q20.\par\smallskip
-\item \textbf{Question:} Does an unsafe state necessarily mean deadlock? Explain briefly.\par
-\textbf{Answer (EN):} No. An unsafe state lacks a safe sequence; deadlock is possible but not inevitable.\par
-\textbf{คำอธิบาย:} Unsafe means the system cannot guarantee a safe completion order under the model. It can still continue without deadlocking.\par
+\item \textbf{Question:} Does an unsafe state necessarily mean deadlock?\par
+\textbf{Answer (EN):} No.\par
+\textbf{คำอธิบาย:} Unsafe หมายถึงไม่พบ safe sequence ตาม maximum claims ที่กำหนด จึงอาจเกิด deadlock ได้ แต่ยังไม่ได้แปลว่าเกิดขึ้นแล้วหรือจะเกิดแน่นอน\par
 \textit{Source:} Lecture 10, PDF pp. 22–25; bb os.pdf, PDF p. 7, Q22.\par\smallskip
-\item \textbf{Question:} Give one method of recovering from deadlock.\par
-\textbf{Answer (EN):} Terminate one or more deadlocked processes (or preempt resources where feasible).\par
-\textbf{คำอธิบาย:} Process termination is one recovery approach; depending on the system it may terminate all deadlocked processes or choose victims iteratively.\par
-\textit{Source:} Lecture 10, PDF pp. 31–34; bb os.pdf, PDF p. 6, Q19 and FinalEXAM\_OS\_Part12\_2564.pdf, PDF p. 3.\par\smallskip
-\item \textbf{Question:} Why can SSTF disk scheduling cause starvation?\par
-\textbf{Answer (EN):} New nearby requests can repeatedly bypass a distant request.\par
-\textbf{คำอธิบาย:} SSTF continually selects the request with the shortest seek distance, so a distant request can be postponed indefinitely.\par
-\textit{Source:} Lecture 11, PDF pp. 34–35; bb os.pdf, PDF p. 9, Q28.\par\smallskip
-\item \textbf{Question:} How does interrupt-driven I/O notify the processor?\par
-\textbf{Answer (EN):} interrupt.\par
-\textbf{คำอธิบาย:} The interrupt notifies the processor that the device needs service or has completed an operation.\par
+\item \textbf{Question:} Give two process termination approaches for deadlock recovery.\par
+\textbf{Answer (EN):} Terminate all deadlocked processes; terminate one at a time until the cycle is eliminated.\par
+\textbf{คำอธิบาย:} วิธีแรกหยุดทุก process ที่ติด deadlock ส่วนวิธีที่สองเลือกหยุดทีละ process และตรวจซ้ำจนวงจรหมด\par
+\textit{Source:} Lecture 10, PDF p. 34.\par\smallskip
+\item \textbf{Question:} What does SSTF stand for?\par
+\textbf{Answer (EN):} Shortest Seek Time First.\par
+\textbf{คำอธิบาย:} ตัวจัดตารางเลือกคำขอที่มีระยะ seek จากตำแหน่งหัวอ่านปัจจุบันสั้นที่สุด\par
+\textit{Source:} Lecture 11, PDF p. 34.\par\smallskip
+\item \textbf{Question:} How does interrupt-driven I/O notify the CPU?\par
+\textbf{Answer (EN):} By raising an interrupt.\par
+\textbf{คำอธิบาย:} อุปกรณ์ส่ง interrupt เพื่อแจ้งว่า I/O เสร็จหรือมีเหตุการณ์ที่ CPU ต้องจัดการ\par
 \textit{Source:} Lecture 11, PDF pp. 14–18; bb os.pdf, PDF p. 8, Q26.\par\smallskip
 \item \textbf{Question:} What does FAT stand for?\par
 \textbf{Answer (EN):} File Allocation Table.\par
-\textbf{คำอธิบาย:} The File Allocation Table stores the next-block links for file chains; this is a linked-allocation variation.\par
+\textbf{คำอธิบาย:} FAT ย่อจาก File Allocation Table ใช้ตารางเก็บลิงก์ระหว่างบล็อกของไฟล์\par
 \textit{Source:} Lecture 12, PDF pp. 22–25; bb os.pdf, PDF p. 10, Q31.\par\smallskip
-\item \textbf{Question:} What happens to an inode’s link count when a hard link is added?\par
+\item \textbf{Question:} What happens to an inode link count when a hard link is added?\par
 \textbf{Answer (EN):} It increases by one.\par
-\textbf{คำอธิบาย:} Hard links are separate directory entries referring to the same inode; the inode link count tracks those names.\par
-\textit{Source:} Lecture 12, PDF pp. 16–18, 25; Final\_2017.pdf, PDF p. 10, Q15.\par\smallskip
+\textbf{คำอธิบาย:} hard link เป็นชื่อใหม่ที่อ้างถึง inode เดิม จึงเพิ่มจำนวน directory entries ที่อ้างถึง inode นั้นหนึ่งรายการ\par
+\textit{Source:} Lecture 12, PDF pp. 13–14, 28.\par\smallskip
 \end{enumerate}\newpage
 \sectiontitle{Part III: Written Questions (20 points)}
 \begin{enumerate}[leftmargin=*,itemsep=1em]
