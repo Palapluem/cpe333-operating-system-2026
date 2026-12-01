@@ -81,9 +81,104 @@
 เหตุผล: หากทุกคนหยิบซ้ายก่อนขวา จะเกิดวง P0 ถือ f0 รอ f1 ต่อไปจน P4 ถือ f4 รอ f0 ได้ การให้ P5 หยิบ f0 ก่อน f5 ตัดรูปแบบวงรอเดิม เพราะ P5 จะไม่ถือ f5 ขณะรอ f0; ถ้า P5 ถือ f0 ได้ ก็ไม่มี P0 ถือ f0 เพื่อสร้างเส้นรอปิดวง ส้อมแต่ละอันยังถูกป้องกันด้วย binary semaphore จึงไม่มีเพื่อนที่ใช้ส้อมเดียวกันพร้อมกัน วิธีนี้ป้องกัน deadlock ของส้อมภายใต้สมมติฐานว่าผู้ถือส้อมได้รันและคืนส้อม แต่ไม่รับประกันว่า philosopher ทุกคนจะได้กินในที่สุด เพราะไม่มี fairness guarantee\par
 \par\smallskip
 กรณีขอบ: right(4)=5 และ right(5)=0; หากไม่เพิ่ม forks[5], ไม่ initialize ส้อมใหม่ หรือยังใช้ modulo 5 จะต่อวงหกคนผิดและอาจอ้างอิงส้อมไม่ตรงกับ topology\par
+\par\smallskip
+\needspace{8\baselineskip}
+\textbf{โค้ดเฉลยข้อ 1:} โค้ดต่อไปนี้แสดงส่วนที่ต้องแก้ครบในรูป POSIX C ตามโจทย์ โดย \texttt{think} และ \texttt{eat} เป็นฟังก์ชันที่โจทย์จัดเตรียมไว้ ส่วน driver ต้อง initialize ก่อนสร้าง threads และส่ง ID 0--5 ผ่าน thread entry wrapper ที่ถูกต้อง\par
+\par\smallskip
+\noindent\begin{minipage}{\linewidth}
+\begin{lstlisting}
+#include <semaphore.h>
+
+#define N 6
+sem_t forks[N];
+
+void think(int p);  /* supplied elsewhere */
+void eat(int p);    /* supplied elsewhere */
+\end{lstlisting}
+\end{minipage}\par\smallskip
+\noindent\begin{minipage}{\linewidth}
+\begin{lstlisting}
+void init_forks(void) {
+    for (int i = 0; i < N; ++i)
+        sem_init(&forks[i], 0, 1);
+}
+\end{lstlisting}
+\end{minipage}\par\smallskip
+\noindent\begin{minipage}{\linewidth}
+\begin{lstlisting}
+int left(int p)  { return p; }
+int right(int p) { return (p + 1) % N; }
+\end{lstlisting}
+\end{minipage}\par\smallskip
+\noindent\begin{minipage}{\linewidth}
+\begin{lstlisting}
+void getforks(int p) {
+    if (p == 5) {
+        sem_wait(&forks[right(p)]);
+        sem_wait(&forks[left(p)]);
+    } else {
+        sem_wait(&forks[left(p)]);
+        sem_wait(&forks[right(p)]);
+    }
+}
+\end{lstlisting}
+\end{minipage}\par\smallskip
+\noindent\begin{minipage}{\linewidth}
+\begin{lstlisting}
+void putforks(int p) {
+    sem_post(&forks[left(p)]);
+    sem_post(&forks[right(p)]);
+}
+\end{lstlisting}
+\end{minipage}\par\smallskip
+\noindent\begin{minipage}{\linewidth}
+\begin{lstlisting}
+void philosopher(int p) {
+    while (1) {
+        think(p);
+        getforks(p);
+        eat(p);
+        putforks(p);
+    }
+}
+\end{lstlisting}
+\end{minipage}\par\smallskip
+
+
+\needspace{8\baselineskip}
+\textbf{ตัวอย่างการปรับ driver:} กำหนด ID แยกใน array ที่มีอายุอยู่ตลอดการทำงาน แล้วสร้าง threads ทั้งหกหลัง initialize ส้อม ตัวอย่างนี้สมมติว่า \texttt{pthread\_create} และ \texttt{pthread\_join} สำเร็จ; เนื่องจาก \texttt{philosopher} วนไม่สิ้นสุด การ join จึงรออยู่ตามโจทย์\par\smallskip
+\noindent\begin{minipage}{\linewidth}
+\begin{lstlisting}
+#include <pthread.h>
+
+void *philosopher_thread(void *arg) {
+    int id = *(int *)arg;
+    philosopher(id);
+    return NULL;
+}
+\end{lstlisting}
+\end{minipage}\par\smallskip
+\noindent\begin{minipage}{\linewidth}
+\begin{lstlisting}
+int main(void) {
+    pthread_t threads[N];
+    int ids[N];
+
+    init_forks();
+    for (int i = 0; i < N; ++i) {
+        ids[i] = i;
+        pthread_create(&threads[i], NULL,
+                       philosopher_thread, &ids[i]);
+    }
+    for (int i = 0; i < N; ++i)
+        pthread_join(threads[i], NULL);
+    return 0;
+}
+\end{lstlisting}
+\end{minipage}\par\smallskip
 \item {\raggedright \textbf{Source:} Reconstructed/explicit-assumption scenario, not a recovered past-exam problem. lectures/Lecture10\_ResourceAllocationAndDeadlock.pdf, PDF/slide pp.14–15 (Coffman conditions and total ordering); quiz-and-exam/final/FinalEXAM\_OS\_Part12\_2564.pdf, PDF p.5 (single-instance resource-allocation-graph analysis). The two-mutex code and interleaving are newly constructed for practice; slide 15's printed semaphore example is not this code.\par}
 \textbf{สมมติฐาน:} A and B are initially unlocked, distinct, non-recursive mutexes; only these two threads acquire them; calls succeed; critical\_section returns; no cancellation, additional locks or external blocking occur while holding them. The driver is responsible for starting and joining the threads. The deadlock-freedom explanation assumes a runnable holder is eventually scheduled; fairness is not assumed.\par
-\textbf{Exam-ready answer (EN):} Yes. T0 can acquire A while T1 acquires B; then T0 waits for B and T1 waits for A. Change thread1 to acquire A and then B, like thread0, and unlock B and then A. Because both threads acquire locks in one global order, the cycle cannot form. This gives mutual exclusion and prevents this lock-order deadlock, but the mutex API does not necessarily guarantee fairness or starvation freedom.\par
+\textbf{Exam-ready answer (EN):} Yes. T0 can acquire A while T1 acquires B; then T0 waits for B and T1 waits for A. Change thread1 to acquire A and then B, like thread0, and unlock B and then A. Because both threads acquire locks in one global order, the cycle cannot form and mutual exclusion is preserved. Each thread still needs to be scheduled and to proceed when its lock becomes available; general mutex fairness is not guaranteed. In this two-thread, one-call scenario there is no infinite stream of contenders that can repeatedly overtake a waiter.\par
 \textbf{อธิบายวิธีทำ:} สถานะเริ่มต้น: A และ B ว่าง ทั้งสอง thread ต้องถือ A และ B ก่อนเข้า critical\_section\par
 \par\smallskip
 Trace ที่ทำให้ deadlock:\par
@@ -96,20 +191,25 @@ Trace ที่ทำให้ deadlock:\par
 \par\smallskip
 แก้ให้ทั้งสองขอ A \(\rightarrow\) B ทุกครั้ง และคืน B \(\rightarrow\) A เมื่อเสร็จ Trace หลังแก้: ถ้า T0 ได้ A ก่อน T1 ต้องรอ A โดยยังไม่ได้ถือ B; T0 จึงได้ B เมื่อ B ว่าง ทำงาน คืน B และ A แล้ว T1 จึงมีโอกาสทำต่อ ภายใต้สมมติฐานว่า T0 ได้รันและ critical\_section จบ\par
 \par\smallskip
-ไม่มีวงรอจาก lock สองตัวนี้ เพราะไม่มี thread ใดถือ B แล้วขอ A วิธีแก้ทำลาย circular wait โดยยังคง mutual exclusion เพราะการเข้า critical\_section ต้องผ่าน mutex เดียวกันทุก thread การคืนย้อนลำดับเป็นธรรมเนียมที่เข้าใจง่าย แต่เหตุผลหลักคือ acquisition order ไม่ใช่ลำดับ unlock ระบบไม่ติด lock-order deadlock ภายใต้สมมติฐาน แต่ pthread mutex โดยทั่วไปไม่รับประกันว่า thread ที่รอจะได้เข้าเมื่อใด จึงยังอาจ starvation หรือไม่คืบหน้าหาก scheduler ไม่ให้ผู้ถือ lock รัน\par
+ไม่มีวงรอจาก lock สองตัวนี้ เพราะไม่มี thread ใดถือ B แล้วขอ A วิธีแก้ทำลาย circular wait โดยยังคง mutual exclusion เพราะการเข้า critical\_section ต้องผ่าน mutex เดียวกันทุก thread การคืนย้อนลำดับเป็นธรรมเนียมที่เข้าใจง่าย แต่เหตุผลหลักคือ acquisition order ไม่ใช่ลำดับ unlock ระบบไม่ติด lock-order deadlock ภายใต้สมมติฐานของโจทย์ ส่วนการรับประกันว่าทั้งสอง thread จะเข้าได้ต้องมีสมมติฐานความก้าวหน้าเพิ่มเติม เช่น แต่ละ thread ได้รับเวลา CPU และคำขอ lock ที่พร้อมแล้วกลับมาทำงานได้. ในโจทย์นี้แต่ละ thread เรียกเพียงครั้งเดียวและไม่มีผู้แข่งขันอื่น จึงไม่ควรอ้างการถูกแซงซ้ำไม่สิ้นสุดเหมือนกรณีที่มี threads วนเข้าหรือมีผู้แข่งขันใหม่ตลอด. โดยทั่วไปเมื่อมีการแข่งขันต่อเนื่อง pthread mutex ไม่รับประกัน fairness หรือ starvation freedom\par
 \par\smallskip
 เกณฑ์ตรวจเพื่อฝึก: interleaving และทรัพยากรที่ถือ/รอ; แก้ทั้งสองเส้นทางให้เป็นลำดับเดียว; คงการปล่อยและ mutual exclusion; พิสูจน์พร้อมแยก starvation\par
 \par\smallskip
-โค้ดที่แก้ครบ:\par
+\needspace{8\baselineskip}
+\textbf{โค้ดเฉลยที่แก้ครบ:}\par
 \par\smallskip
 \par\smallskip
+\noindent\begin{minipage}{\linewidth}
 \begin{lstlisting}
 #include <pthread.h>
 
 pthread_mutex_t A = PTHREAD_MUTEX_INITIALIZER;
 pthread_mutex_t B = PTHREAD_MUTEX_INITIALIZER;
 void critical_section(int thread_id); /* supplied elsewhere */
-
+\end{lstlisting}
+\end{minipage}\par\smallskip
+\noindent\begin{minipage}{\linewidth}
+\begin{lstlisting}
 void thread0(void) {
     pthread_mutex_lock(&A);
     pthread_mutex_lock(&B);
@@ -117,7 +217,10 @@ void thread0(void) {
     pthread_mutex_unlock(&B);
     pthread_mutex_unlock(&A);
 }
-
+\end{lstlisting}
+\end{minipage}\par\smallskip
+\noindent\begin{minipage}{\linewidth}
+\begin{lstlisting}
 void thread1(void) {
     pthread_mutex_lock(&A);
     pthread_mutex_lock(&B);
@@ -126,4 +229,5 @@ void thread1(void) {
     pthread_mutex_unlock(&A);
 }
 \end{lstlisting}
+\end{minipage}\par\smallskip
 \end{enumerate}

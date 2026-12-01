@@ -13,11 +13,12 @@ Part I ชุด 1 ใช้ลำดับและถ้อยคำของ�
 ## ไฟล์ PDF
 
 - `output/pdf/CPE333_Mock_Final_Exam_v1.pdf` — ข้อสอบชุด v1
-- `output/pdf/CPE333_Mock_Final_Exam_v1_Solutions.pdf` — เฉลยและคำอธิบาย v1
+- `output/pdf/CPE333_Mock_Final_Exam_v1_Solutions.pdf` — เฉลย คำอธิบาย และโค้ด Part III v1
 - `output/pdf/CPE333_Mock_Final_Exam_v2.pdf` — ข้อสอบชุด v2
-- `output/pdf/CPE333_Mock_Final_Exam_v2_Solutions.pdf` — เฉลยและคำอธิบาย v2
+- `output/pdf/CPE333_Mock_Final_Exam_v2_Solutions.pdf` — เฉลย คำอธิบาย และโค้ด Part III v2
 - `output/pdf/CPE333_Past_Exam_31_MCQ_Reference.pdf` — ข้อสอบเก่า 31 ข้อตามข้อความในสำเนาต้นทาง พร้อมข้อสังเกตและแหล่งที่มา
 - `output/pdf/CPE333_Final_Coding_Preparation.pdf` — เอกสารเตรียมฝึกเขียนโค้ด
+- `output/pdf/CPE333_Final_Pocket_Coding_Compact_Corner.pdf` — สรุปโค้ดสองด้านขนาดเล็ก พร้อมกรอบสำหรับตัด
 
 ## ต้นฉบับและตรวจทาน
 
@@ -26,3 +27,5 @@ Part I ชุด 1 ใช้ลำดับและถ้อยคำของ�
 - [แพ็กเกจฉบับพกพา](CPE333_Final_Mock_Exam.zip) รวม PDF, LaTeX, ฟอนต์, โลโก้ และเอกสารประกอบ โดยไม่รวมไฟล์ build ชั่วคราวหรือเอกสารข้อสอบต้นฉบับ
 
 สร้าง PDF จากโฟลเดอร์ `source/` ด้วย `./build.sh all` หลังติดตั้ง XeLaTeX และแพ็กเกจตาม README ในโฟลเดอร์นั้น.
+
+เฉลย Part III แสดงโค้ดที่แก้ครบแยกตามฟังก์ชัน และมีตัวอย่าง driver สำหรับข้อ P5; หน้าของไฟล์เฉลยจึงมากกว่าเล่มข้อสอบ. แผ่นสรุปใช้พิมพ์ A4 แนวตั้ง สองด้าน พลิกตามขอบยาว ที่ขนาดจริง 100%.

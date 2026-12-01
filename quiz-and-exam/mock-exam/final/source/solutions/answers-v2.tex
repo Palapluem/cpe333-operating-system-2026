@@ -644,9 +644,11 @@ Semaphore ที่เริ่ม 1 ป้องกันเพื่อนข�
 \par\smallskip
 เกณฑ์ตรวจเพื่อฝึก: trace เดิมที่ติดจริง; array/modulo/initialization/thread IDs; การแก้ลำดับพร้อมโค้ดครบ; พิสูจน์และข้อจำกัดเรื่อง fairness\par
 \par\smallskip
-โค้ดที่แก้ครบ:\par
+\needspace{8\baselineskip}
+\textbf{โค้ดเฉลยที่แก้ครบ:}\par
 \par\smallskip
 \par\smallskip
+\noindent\begin{minipage}{\linewidth}
 \begin{lstlisting}
 #include <semaphore.h>
 
@@ -655,17 +657,26 @@ sem_t forks[N];
 
 void think(int p);  /* supplied elsewhere */
 void eat(int p);    /* supplied elsewhere */
-
+\end{lstlisting}
+\end{minipage}\par\smallskip
+\noindent\begin{minipage}{\linewidth}
+\begin{lstlisting}
 void init_forks(void) {
     for (int i = 0; i < N; ++i)
         sem_init(&forks[i], 0, 1);
 }
-
+\end{lstlisting}
+\end{minipage}\par\smallskip
+\noindent\begin{minipage}{\linewidth}
+\begin{lstlisting}
 int left(int p)  { return p; }
 int right(int p) { return (p + 1) % N; }
-
+\end{lstlisting}
+\end{minipage}\par\smallskip
+\noindent\begin{minipage}{\linewidth}
+\begin{lstlisting}
 void getforks(int p) {
-    if (p == N - 1) {
+    if (p == 5) {
         sem_wait(&forks[right(p)]);
         sem_wait(&forks[left(p)]);
     } else {
@@ -673,12 +684,18 @@ void getforks(int p) {
         sem_wait(&forks[right(p)]);
     }
 }
-
+\end{lstlisting}
+\end{minipage}\par\smallskip
+\noindent\begin{minipage}{\linewidth}
+\begin{lstlisting}
 void putforks(int p) {
     sem_post(&forks[left(p)]);
     sem_post(&forks[right(p)]);
 }
-
+\end{lstlisting}
+\end{minipage}\par\smallskip
+\noindent\begin{minipage}{\linewidth}
+\begin{lstlisting}
 void philosopher(int p) {
     while (1) {
         think(p);
@@ -688,6 +705,39 @@ void philosopher(int p) {
     }
 }
 \end{lstlisting}
+\end{minipage}\par\smallskip
+
+\needspace{8\baselineskip}
+\textbf{ตัวอย่างการปรับ driver:} กำหนด ID แยกใน array ที่มีอายุอยู่ตลอดการทำงาน แล้วสร้าง threads ทั้งหกหลัง initialize ส้อม ตัวอย่างนี้สมมติว่า \texttt{pthread\_create} และ \texttt{pthread\_join} สำเร็จ; เนื่องจาก \texttt{philosopher} วนไม่สิ้นสุด การ join จึงรออยู่ตามโจทย์\par\smallskip
+\noindent\begin{minipage}{\linewidth}
+\begin{lstlisting}
+#include <pthread.h>
+
+void *philosopher_thread(void *arg) {
+    int id = *(int *)arg;
+    philosopher(id);
+    return NULL;
+}
+\end{lstlisting}
+\end{minipage}\par\smallskip
+\noindent\begin{minipage}{\linewidth}
+\begin{lstlisting}
+int main(void) {
+    pthread_t threads[N];
+    int ids[N];
+
+    init_forks();
+    for (int i = 0; i < N; ++i) {
+        ids[i] = i;
+        pthread_create(&threads[i], NULL,
+                       philosopher_thread, &ids[i]);
+    }
+    for (int i = 0; i < N; ++i)
+        pthread_join(threads[i], NULL);
+    return 0;
+}
+\end{lstlisting}
+\end{minipage}\par\smallskip
 \item {\raggedright \textbf{Source:} Reconstructed practice, adapted from lectures/Lecture9\_ConditionVariablesAndSemaphores.pdf, physical PDF pp.32–34 (printed slides 33–35: faulty code, empty-buffer trace, corrected order). quiz-and-exam/final/รวมข้อสอบเก่า.pdf, PDF p.15, contains a student-added copy of the faulty order as an example, not an official correction; its duplicate รวมข้อสอบเก่า\_FINAL\_OS.pdf has identical SHA-256. The circular-buffer helpers, initial values, finite driver assumptions and wording are explicit additions.\par}
 \textbf{สมมติฐาน:} One producer and one consumer, CAPACITY=3, initially empty, in=out=0. Initialization is called once. All semaphore calls succeed and are not interrupted; no cancellation or other locks. put/get take bounded time under mutex. The driver keeps both sides active with a compatible number of operations for eventual completion; a runnable mutex holder is eventually scheduled. POSIX semaphore fairness is not assumed.\par
 \textbf{Exam-ready answer (EN):} With an empty buffer, the consumer acquires mutex and then blocks on full = 0. The producer cannot acquire mutex to put an item and post full. With a full buffer, a producer can similarly hold mutex while waiting on empty = 0, preventing the consumer from removing an item. Wait for empty or full before acquiring mutex, protect only put/get with mutex, release mutex, and then post the opposite counting semaphore. This removes these dependency cycles, but termination of both sides and starvation freedom require additional assumptions.\par
@@ -711,16 +761,21 @@ mutex ยังคงให้ mutual exclusion กับ put/get; counting sema
 \par\smallskip
 เกณฑ์ตรวจเพื่อฝึก: trace ว่างและเต็ม; ย้าย wait ทั้งสองด้าน; ลำดับ post และคุ้มครอง buffer; อธิบายข้อจำกัดเรื่องสิทธิ์ที่จองและ fairness\par
 \par\smallskip
-โค้ดที่แก้ครบ:\par
+\needspace{8\baselineskip}
+\textbf{โค้ดเฉลยที่แก้ครบ:}\par
 \par\smallskip
 \par\smallskip
+\noindent\begin{minipage}{\linewidth}
 \begin{lstlisting}
 #include <semaphore.h>
 
 #define CAPACITY 3
 sem_t empty, full, mutex;
 int buffer[CAPACITY], in = 0, out = 0;
-
+\end{lstlisting}
+\end{minipage}\par\smallskip
+\noindent\begin{minipage}{\linewidth}
+\begin{lstlisting}
 void init_buffer(void) {
     sem_init(&empty, 0, CAPACITY);
     sem_init(&full, 0, 0);
@@ -732,13 +787,19 @@ void put(int item) {
     buffer[in] = item;
     in = (in + 1) % CAPACITY;
 }
-
+\end{lstlisting}
+\end{minipage}\par\smallskip
+\noindent\begin{minipage}{\linewidth}
+\begin{lstlisting}
 int get(void) {
     int item = buffer[out];
     out = (out + 1) % CAPACITY;
     return item;
 }
-
+\end{lstlisting}
+\end{minipage}\par\smallskip
+\noindent\begin{minipage}{\linewidth}
+\begin{lstlisting}
 void producer(int item) {
     sem_wait(&empty);
     sem_wait(&mutex);
@@ -746,7 +807,10 @@ void producer(int item) {
     sem_post(&mutex);
     sem_post(&full);
 }
-
+\end{lstlisting}
+\end{minipage}\par\smallskip
+\noindent\begin{minipage}{\linewidth}
+\begin{lstlisting}
 int consumer(void) {
     sem_wait(&full);
     sem_wait(&mutex);
@@ -756,4 +820,5 @@ int consumer(void) {
     return item;
 }
 \end{lstlisting}
+\end{minipage}\par\smallskip
 \end{enumerate}

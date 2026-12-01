@@ -19,7 +19,7 @@ Part I ชุด 1 เรียงตามภาพ `bb os.pdf` และแก
 
 ## สร้าง PDF
 
-ติดตั้ง XeLaTeX และแพ็กเกจ `exam`, `pdfpages`, `polyglossia`, `fontspec`, `tikz`, `enumitem`, `lastpage` และ `listings` จากนั้นรันจากโฟลเดอร์นี้:
+ติดตั้ง XeLaTeX และแพ็กเกจ `exam`, `pdfpages`, `polyglossia`, `fontspec`, `tikz`, `enumitem`, `lastpage`, `needspace` และ `listings` จากนั้นรันจากโฟลเดอร์นี้:
 
 ```sh
 ./build.sh all
@@ -28,3 +28,13 @@ Part I ชุด 1 เรียงตามภาพ `bb os.pdf` และแก
 สำหรับไฟล์เดียว ใช้ `./build.sh v1`, `./build.sh v2`, `./build.sh reference` หรือ `./build.sh coding`. ผลคอมไพล์อยู่ใน `build/`. สคริปต์คอมไพล์ซ้ำเพื่อให้เลขหน้าอ้างอิงครบ.
 
 ฟอนต์ TH Sarabun New ทั้งสี่น้ำหนักและโลโก้เวกเตอร์อยู่ใน `source/` จึงย้ายต้นฉบับไปคอมไพล์ที่เครื่องอื่นได้.
+
+## แผ่นสรุปโค้ด
+
+ต้นฉบับแผ่นสรุปอยู่ใน `solutions/pocket-coding-compact-corner.tex` ใช้ฟอนต์ Sarabun ที่ติดตั้งในเครื่องและ Menlo สำหรับโค้ด หากไม่มี Menlo จะใช้ Latin Modern Mono แทน ให้ตรวจการตัดบรรทัดเมื่อใช้ฟอนต์สำรอง คอมไพล์สองครั้งเพื่อจัดตำแหน่งหน้าหลัง:
+
+```sh
+mkdir -p build/pocket
+xelatex -output-directory=build/pocket solutions/pocket-coding-compact-corner.tex
+xelatex -output-directory=build/pocket solutions/pocket-coding-compact-corner.tex
+```
