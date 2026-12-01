@@ -270,3 +270,12 @@
 - ตรวจเทียบ Lecture 7 หน้า PDF 4–6, 9–16, 20–26; Lecture 8 หน้า 4, 7–8, 12–28; Lecture 9 หน้า 6–9, 14–22, 25–35; Lecture 10 หน้า 4–8, 11–15, 22–25, 29–33; Lecture 11 หน้า 11–18, 21–27, 33–35; Lecture 12 หน้า 13–14, 20–24, 29–31 และคำถาม/เฉลยทั้งสองชุด
 - ตรวจรายละเอียดที่มักสับสน: condition wait จับ mutex กลับก่อน return, signal ไม่สะสมแต่ semaphore post สะสม permit, cycle กับจำนวน resource instances, unsafe ไม่จำเป็นต้อง deadlock, DMA เทียบ MMIO, RAID และ trace กรณี buffer ว่าง/เต็ม; ระบุว่าเงื่อนไข deadlock ทั้งสี่เป็นเงื่อนไขจำเป็น พร้อมแยกค่า return ของ CAS ตามสไลด์กับ C11
 - ตรวจ PDF สองหน้า A4, กรอบขนาดประมาณ 54 × 75.6 มม. และตำแหน่งหน้าหลังสะท้อนกันสำหรับพลิกขอบยาว; ตัวอักษรขนาดเล็กและสีจางอาจอ่านจากสิ่งพิมพ์จริงได้ยาก
+
+
+## เพิ่มโค้ดทวน Lecture 7–10 — 2 ธันวาคม 2569
+
+- ในแผ่นโค้ดเดิม A–B มี P5, lock ordering, semaphore producer/consumer, condition wait, TAS, CAS และ ticket lock; เพิ่มกรอบ E–F สำหรับตัวอย่าง counter ร่วม, pthread wrapper/driver ของ P5, ฟังก์ชัน mutex ทั้งสอง และ bounded buffer แบบ CV กับแบบ semaphore ที่มี init และ put/get; เพิ่ม G–H สำหรับ semaphore ที่สร้างด้วย mutex/CV และการใช้ sem_trywait แล้วคืน resource
+- โค้ดเป็นตัวอย่างแยกกัน ต้องอ่าน assumptions และ declarations ประกอบ ไม่รับประกันความครอบคลุมของทุกโค้ดในสไลด์หรือข้อสอบจริง; ตัวอย่าง semaphore ที่สร้างเองไม่รวม cancellation, overflow, API failure หรือ fairness
+- ตรวจอ้างอิง Lecture 7 หน้า PDF 9–15, 20–24; Lecture 8 หน้า 13–23; Lecture 9 หน้า 19–22, 30–35; Lecture 10 หน้า 15–20 และ Part III mock ทั้งสองชุด
+- นำ code listings ที่เพิ่มออกจากต้นฉบับไปตรวจ: counter, mutex สองตัว, condition-variable buffer (16,000 รายการจาก 4 producers และ 4 consumers) และ semaphore ที่สร้างด้วย mutex/CV ผ่านการรันบนเครื่อง; driver P5, semaphore buffer และ sem_trywait ผ่าน syntax check เท่านั้น โดยยังไม่ได้รัน POSIX semaphore บนเครื่องนี้
+- ปรับตัวอักษรทุกกรอบของไฟล์โค้ดและทวนเนื้อหาจากดำ 35% เป็น 25% บนพื้นขาว; ไฟล์โค้ดยังคงสองหน้า A4 โดยกรอบ A–B, E–F, G–H เป็นสามชิ้นหน้าหลัง และกรอบ C–D อยู่ในไฟล์ทวนเนื้อหาแยก ตรวจไม่มีข้อความล้นและตำแหน่งหน้าหลังสะท้อนกันสำหรับพลิกขอบยาว
