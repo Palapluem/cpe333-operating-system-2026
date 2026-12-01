@@ -2,6 +2,8 @@
 
 ต้นฉบับข้อสอบฝึก 2 ชุด ชุดละ 11 หน้า รวมปก และ 50 คะแนน ตามคำชี้แจงล่าสุดที่ผู้ใช้ให้:
 
+Part I ชุด 1 ถอดจากภาพ `bb os.pdf` ตามลำดับเดิม และชุด 2 ดัดแปลงจากโจทย์เดิม; ข้อ 25 ในภาพต้นทางขาดข้อความตอนท้าย จึงคงเฉพาะส่วนที่อ่านได้ในชุด 1 และแยกโจทย์ที่เรียบเรียงใหม่ไว้ในชุด 2. ดูข้อกำกวมและแหล่งที่มารายข้อในเฉลย.
+
 - Part I: 31 Multiple Choice questions, 15 points; responses go on a separate answer sheet.
 - Part II: 15 Short Answer questions, 15 points; write brief answers in the space beneath each question.
 - Part III: 2 Written Questions, 20 points; each prompt is followed by a blank answer/work page in the booklet.
