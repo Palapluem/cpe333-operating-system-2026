@@ -25,18 +25,20 @@ Part I ชุด 1 เรียงตามภาพ `bb os.pdf` และแก
 ./build.sh all
 ```
 
-สำหรับไฟล์เดียว ใช้ `./build.sh v1`, `./build.sh v2`, `./build.sh reference` หรือ `./build.sh coding`. ผลคอมไพล์อยู่ใน `build/`. สคริปต์คอมไพล์ซ้ำเพื่อให้เลขหน้าอ้างอิงครบ.
+สำหรับไฟล์เดียว ใช้ `./build.sh v1`, `./build.sh v2`, `./build.sh reference`, `./build.sh coding` หรือ `./build.sh written`. ผลคอมไพล์อยู่ใน `build/`. สคริปต์คอมไพล์ซ้ำเพื่อให้เลขหน้าอ้างอิงครบ.
 
 ฟอนต์ TH Sarabun New ทั้งสี่น้ำหนักและโลโก้เวกเตอร์อยู่ใน `source/` จึงย้ายต้นฉบับไปคอมไพล์ที่เครื่องอื่นได้.
 
-## การ์ดทบทวนหนึ่งชิ้น
+## แนวข้อเขียน Lecture 7–10
 
-ต้นฉบับอยู่ใน `solutions/pocket-coding-compact-corner.tex` มีกรอบขนาด 5.4 × 7.56 ซม. หนึ่งกรอบต่อหน้า A4. หน้า A อยู่มุมซ้ายบนและหน้า B อยู่มุมขวาบน. แต่ละด้านมีสรุปจาก Lecture 7–10 และส่วนของโค้ดที่ใช้ตอบข้อเขียน. ติดตั้ง `Sarabun` ก่อนคอมไพล์. ตัวอย่างโค้ดใช้ `Menlo` หรือ Latin Modern Mono หากไม่มี Menlo. รัน XeLaTeX สองครั้งจากโฟลเดอร์ `source/`.
+`solutions/written-practice.tex` มีโจทย์อังกฤษและเฉลยไทยพร้อมโค้ด. ใช้ `./build.sh written` เพื่อสร้าง `build/written/CPE333_Final_Written_Practice.pdf`.
+
+## การ์ดโค้ดหนึ่งชิ้น
+
+ต้นฉบับอยู่ใน `solutions/pocket-coding-compact-corner.tex` มีโค้ด Lecture 7–10 ในกรอบขนาด 5.4 × 7.56 ซม. หนึ่งกรอบต่อหน้า A4. หน้า A อยู่มุมซ้ายบนและหน้า B อยู่มุมขวาบน. ติดตั้ง `Sarabun` ก่อนคอมไพล์. โค้ดใช้ `Menlo` หรือ Latin Modern Mono หากไม่มี Menlo. รันจากโฟลเดอร์ `source/`.
 
 ```sh
-mkdir -p build/pocket
-xelatex -output-directory=build/pocket solutions/pocket-coding-compact-corner.tex
-xelatex -output-directory=build/pocket solutions/pocket-coding-compact-corner.tex
+./build.sh pocket
 ```
 
-พิมพ์ A4 แนวตั้งที่ขนาดจริง 100% แบบสองหน้า พลิกขอบยาว แล้วตัดตามกรอบ. ตัวอักษรสีดำ 25%. โค้ดที่โจทย์ให้และ driver ฉบับเต็มอยู่ในไฟล์เฉลยชุดที่เกี่ยวข้อง.
+พิมพ์ A4 แนวตั้งที่ขนาดจริง 100% แบบสองหน้า พลิกขอบยาว แล้วตัดตามกรอบ. ตัวอักษรสีดำ 25%. วิธีทำและ driver ฉบับเต็มอยู่ในเล่มแนวข้อเขียน.

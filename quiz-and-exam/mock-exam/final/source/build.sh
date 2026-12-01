@@ -35,10 +35,22 @@ build_coding() {
   compile build/coding CPE333_Final_Coding_Preparation solutions/coding-prep.tex
 }
 
+build_written() {
+  compile build/written CPE333_Final_Written_Practice solutions/written-practice.tex
+  compile build/written CPE333_Final_Written_Practice solutions/written-practice.tex
+}
+
+build_pocket() {
+  compile build/pocket CPE333_Final_Pocket_Coding_Compact_Corner solutions/pocket-coding-compact-corner.tex
+  compile build/pocket CPE333_Final_Pocket_Coding_Compact_Corner solutions/pocket-coding-compact-corner.tex
+}
+
 case "${1:-}" in
   v1|v2) build_exam "$1" ;;
   reference) build_reference ;;
   coding) build_coding ;;
-  all) build_exam v1; build_exam v2; build_reference; build_coding ;;
-  *) printf 'Usage: ./build.sh v1|v2|reference|coding|all\n' >&2; exit 2 ;;
+  written) build_written ;;
+  pocket) build_pocket ;;
+  all) build_exam v1; build_exam v2; build_reference; build_coding; build_written ;;
+  *) printf 'Usage: ./build.sh v1|v2|reference|coding|written|pocket|all\n' >&2; exit 2 ;;
 esac

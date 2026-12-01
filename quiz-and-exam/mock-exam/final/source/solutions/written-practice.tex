@@ -1,0 +1,577 @@
+\documentclass[12pt,a4paper]{exam}
+\input{shared-layout.tex}
+\geometry{top=0.83in,bottom=0.85in,left=0.85in,right=0.85in}
+\linespread{1.02}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\setlength{\tabcolsep}{7pt}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\definecolor{headingink}{HTML}{173B48}
+\definecolor{codepaper}{HTML}{F4F7F7}
+\definecolor{pageink}{HTML}{4F6268}
+\pagestyle{headandfoot}
+\firstpageheader{\small\color{pageink} CPE333 · OPERATING SYSTEMS}{}{\small\color{pageink} LECTURE 7--10}
+\runningheader{\small\color{pageink} CPE333 · OPERATING SYSTEMS}{}{\small\color{pageink} LECTURE 7--10}
+\firstpagefooter{\small\color{pageink} แนวข้อเขียนปลายภาค}{}{\small\color{pageink}\thepage/\pageref{LastPage}}
+\runningfooter{\small\color{pageink} แนวข้อเขียนปลายภาค}{}{\small\color{pageink}\thepage/\pageref{LastPage}}
+\headrule
+\lstset{language=C,basicstyle=\codefont\fontsize{9.4}{10.7}\selectfont,
+  keywordstyle={},commentstyle={},stringstyle={},lineskip=-1.35pt,
+  columns=fullflexible,keepspaces=true,showstringspaces=false,tabsize=4,
+  backgroundcolor=\color{codepaper},xleftmargin=7pt,xrightmargin=7pt,
+  framexleftmargin=7pt,framexrightmargin=7pt,breaklines=false,
+  aboveskip=6pt,belowskip=6pt}
+\newcommand{\tasktitle}[2]{\par\medskip{\large\bfseries\color{headingink}#1\enspace #2}\par}
+\newcommand{\writtenpart}[1]{\par{\small\color{pageink}\textbf{#1}}\par}
+\newcommand{\writtenstep}[1]{\par\smallskip{\bfseries #1}\par}
+\newcommand{\answerEN}[1]{\par\medskip\noindent\textbf{Exam-ready answer.}\enspace #1\par}
+\newenvironment{tasks}{\begin{enumerate}[label=(\alph*),leftmargin=1.9em,
+  itemsep=2pt,topsep=3pt,parsep=0pt]}{\end{enumerate}}
+
+\begin{document}
+\selectfont
+\writtenpart{WRITTEN PRACTICE}
+{\LARGE\bfseries\color{headingink} แนวข้อเขียนปลายภาค CPE333\par}
+ลองทำ A คู่กับ B เพื่อฝึกเรื่อง Locks หรือ A คู่กับ C เพื่อฝึก Semaphore Ordering. ข้อ D--F ฝึกอ่านและเขียนโค้ดอีกสามรูปแบบ. เฉลยเริ่มหน้า~\pageref{answers}.
+
+\tasktitle{A}{Dining Philosophers — Adding P5 (Lecture 10)}
+Five philosophers P0--P4 share five forks, f0--f4. Each fork is a binary semaphore initially set to 1. \verb|think(p)| and \verb|eat(p)| are supplied and finish in finite time. The driver calls \verb|init_forks()| once and creates one thread per philosopher. Assume successful API calls and no cancellation or other resources.
+\begin{lstlisting}
+#include <semaphore.h>
+sem_t forks[5];
+void think(int p);
+void eat(int p);
+
+void init_forks(void) {
+    for (int i = 0; i < 5; ++i)
+        sem_init(&forks[i], 0, 1);
+}
+
+int left(int p)  { return p; }
+int right(int p) { return (p + 1) % 5; }
+
+void getforks(int p) {
+    sem_wait(&forks[left(p)]);
+    sem_wait(&forks[right(p)]);
+}
+
+void putforks(int p) {
+    sem_post(&forks[left(p)]);
+    sem_post(&forks[right(p)]);
+}
+
+void philosopher(int p) {
+    for (;;) {
+        think(p);
+        getforks(p);
+        eat(p);
+        putforks(p);
+    }
+}
+\end{lstlisting}
+\begin{tasks}
+\item Give an interleaving in which all five philosophers deadlock. How would the acquisition order change if P4 alone picked up the right fork first?
+\item Insert P5 between P4 and P0 and add f5. Give the left and right fork indices and acquisition order for P0--P5. Preserve left first for all except the last philosopher.
+\item Write the modified code. Show the changes to initialization, fork indexing and thread creation.
+\item Explain why the new code prevents fork deadlock. Is starvation freedom guaranteed?
+\end{tasks}
+
+\clearpage
+\writtenpart{WRITTEN PRACTICE}
+\tasktitle{B}{Software Lock and Atomic Test-and-Set (Lecture 8)}
+Two threads use the following code to enter a critical section. Both flags are initially zero. For tracing the given pseudocode, assume individual reads and writes are sequentially consistent, but checking and setting are separate operations. Assume each critical section finishes and runnable threads can be scheduled.
+\begin{lstlisting}
+int flag[2] = {0, 0};
+
+void run(int me) {
+    int other = 1 - me;
+    for (;;) {
+        while (flag[other] == 1) { }
+        flag[me] = 1;
+        critical_section(me);
+        flag[me] = 0;
+    }
+}
+\end{lstlisting}
+\begin{tasks}
+\item Give an interleaving in which the two threads are in the critical section at the same time.
+\item Describe what the original code provides for mutual exclusion, deadlock under the stated model, bounded waiting, and CPU usage while waiting.
+\item Replace the two flags with one shared lock. Write acquisition, release, and the code around the critical section using an atomic Test-and-Set operation that returns the old flag and sets it to 1.
+\item Explain why the fix ensures mutual exclusion. Does it guarantee bounded waiting? Give one cost of using a spin lock.
+\end{tasks}
+
+\clearpage
+\writtenpart{WRITTEN PRACTICE}
+\tasktitle{C}{Producer--Consumer with a Bounded Buffer (Lecture 9)}
+The buffer capacity is 3. One producer calls \verb|producer(item)| and one consumer calls \verb|consumer()|. Semaphores \verb|empty|, \verb|full| and \verb|mutex| start at 3, 0 and 1. The supplied \verb|put()| and \verb|get()| access the circular buffer and finish while the thread holds \verb|mutex|. Assume successful semaphore calls and no cancellation.
+\begin{lstlisting}
+void producer(int item) {
+    sem_wait(&mutex);
+    sem_wait(&empty);
+    put(item);
+    sem_post(&full);
+    sem_post(&mutex);
+}
+
+int consumer(void) {
+    sem_wait(&mutex);
+    sem_wait(&full);
+    int item = get();
+    sem_post(&empty);
+    sem_post(&mutex);
+    return item;
+}
+\end{lstlisting}
+\begin{tasks}
+\item Show a deadlock starting from an empty buffer and an analogous one starting from a full buffer.
+\item Rewrite both functions and give the initialization. Explain why the fixed protocol preserves buffer synchronization and removes the two deadlocks.
+\end{tasks}
+
+\clearpage
+\writtenpart{WRITTEN PRACTICE · OTHER CODE PATTERNS}
+\tasktitle{D}{Pthreads and a Shared Counter (Lecture 7)}
+The main thread starts two workers. Their iteration counts are 100,000 and 50,000, stored in separate \verb|int| objects. Each worker increments the same \verb|total| once per iteration. The initial value is 0.
+\begin{lstlisting}
+int total = 0;
+
+void *worker(void *arg) {
+    int iterations = *(const int *)arg;
+    for (int i = 0; i < iterations; ++i)
+        ++total;
+    return NULL;
+}
+\end{lstlisting}
+\begin{tasks}
+\item Treat an increment as read, add, and write. Trace two increments that produce a lost update.
+\item Write a complete solution with one mutex, two calls to \verb|pthread_create()|, two joins, and a final print. Explain why the arguments remain valid and why the final read is safe.
+\end{tasks}
+
+\tasktitle{E}{Bounded Buffer with Condition Variables (Lecture 9)}
+Implement the same capacity-3 circular buffer with one mutex, a count, and two condition variables \verb|can_put| and \verb|can_get|. The buffer starts empty. Multiple producers or consumers may exist.
+\begin{tasks}
+\item Write initialization and both operations. Protect all accesses to the buffer, count, and indices.
+\item Explain what the wait operation does to the mutex, why each predicate must be checked with \verb|while|, and which condition variable each operation signals.
+\end{tasks}
+
+\tasktitle{F}{Two Mutexes and Lock Ordering (Lecture 10)}
+Two threads each call their helper once. Mutexes A and B are initially unlocked. The supplied \verb|critical_section(int)| returns. No other code uses these mutexes, and no thread is cancelled while holding a lock.
+\begin{lstlisting}
+void thread0(void) {
+    pthread_mutex_lock(&A);
+    pthread_mutex_lock(&B);
+    critical_section(0);
+    pthread_mutex_unlock(&B);
+    pthread_mutex_unlock(&A);
+}
+
+void thread1(void) {
+    pthread_mutex_lock(&B);
+    pthread_mutex_lock(&A);
+    critical_section(1);
+    pthread_mutex_unlock(&A);
+    pthread_mutex_unlock(&B);
+}
+\end{lstlisting}
+\begin{tasks}
+\item Give a trace showing what each thread holds and what it is waiting for.
+\item Rewrite both code paths to retain mutual exclusion and prevent this deadlock. Explain what must hold for both threads to enter.
+\end{tasks}
+
+\clearpage
+\writtenpart{WORKED SOLUTIONS}\label{answers}
+\tasktitle{A}{Dining Philosophers — ไล่เหตุการณ์และกำหนดลำดับใหม่}
+
+\writtenstep{1. แสดงจังหวะที่โค้ดเดิมติด}
+ให้ P0--P4 หยิบส้อมซ้ายสำเร็จทุกคนก่อน จากนั้นให้แต่ละคนขอส้อมขวา. คนก่อนหน้าแต่ละคนรอส้อมที่คนถัดไปถือ ส่วน P4 รอ f0 ที่ P0 ถือ. ทุกคนค้างที่ \verb|sem_wait()| ครั้งที่สองและไปไม่ถึง \verb|putforks()|.
+
+\begin{center}
+\small
+\begin{tabular}{c|ccccc}
+ & P0 & P1 & P2 & P3 & P4 \\
+\hline
+ถืออยู่ & f0 & f1 & f2 & f3 & f4 \\
+รอ & f1 & f2 & f3 & f4 & f0
+\end{tabular}
+\end{center}
+
+ถ้าโค้ดเดิมเป็นแบบ mock ชุด 1 ที่ให้ P4 หยิบขวาก่อน P4 จะขอ f0 แล้ว f4. P0--P3 ขอเลขน้อยไปมากอยู่แล้ว จึงเกิดวงรอแบบตารางนี้ไม่ได้.
+
+\writtenstep{2. เปลี่ยนให้ครบทั้งสี่จุด}
+\begin{enumerate}[leftmargin=1.7em,itemsep=1pt,topsep=2pt]
+\item ขยายอาร์เรย์ส้อมเป็น 6 และกำหนด semaphore ทั้ง 6 ตัวให้เริ่มที่ 1.
+\item ให้ \verb|left(p) = p| และเปลี่ยน \verb|right(p)| เป็น \verb|(p + 1) % N| โดยตั้ง \verb|N = 6|.
+\item ให้ P4 กลับมาหยิบซ้ายก่อน และให้ P5 เป็นคนหยิบขวาก่อน ใช้เงื่อนไข \verb|p == N - 1|.
+\item สร้าง thread ID 0--5 หลัง init. ส่งที่อยู่ของ ID คนละช่องและเก็บข้อมูลไว้จน thread อ่าน.
+\end{enumerate}
+
+\begin{center}
+\small
+\begin{tabular}{cccc}
+\textbf{คน} & \textbf{ซ้าย} & \textbf{ขวา} & \textbf{ลำดับที่ขอ} \\
+\hline
+P0 & f0 & f1 & f0 \(\rightarrow\) f1 \\
+P1 & f1 & f2 & f1 \(\rightarrow\) f2 \\
+P2 & f2 & f3 & f2 \(\rightarrow\) f3 \\
+P3 & f3 & f4 & f3 \(\rightarrow\) f4 \\
+P4 & f4 & f5 & f4 \(\rightarrow\) f5 \\
+P5 & f5 & f0 & f0 \(\rightarrow\) f5
+\end{tabular}
+\end{center}
+
+\writtenstep{3. พิสูจน์และระบุข้อจำกัด}
+ถ้า thread ถือส้อมตัวแรกแล้วต้องรอ จะรอได้เฉพาะส้อมที่เลขสูงกว่า. วงรอจึงต้องเพิ่มเลขทุกครั้งและย้อนกลับมาที่เลขเดิม ซึ่งเป็นไปไม่ได้. ส้อมหนึ่งอันเข้าใช้ได้ทีละคนเพราะแต่ละตัวเริ่มที่ 1. ผู้ถือส้อมที่ได้ครบต้องได้รันจนกินเสร็จและคืนส้อม. ผู้รอหนึ่งคนยังอาจถูกแซงซ้ำได้เมื่อ semaphore ไม่มีหลักประกัน fairness.
+
+\answerEN{Use six fork semaphores and thread IDs 0--5. P0--P4 take left then right, and P5 takes f0 then f5. Every acquisition pair increases in fork number, so circular wait cannot form. Starvation freedom requires an additional fairness guarantee.}
+
+\clearpage
+\writtenpart{WORKED SOLUTIONS}
+\tasktitle{A}{Dining Philosophers — โค้ด C พร้อม driver}
+ฟังก์ชัน \verb|think()| และ \verb|eat()| ใช้ตามที่โจทย์ให้. ตัวอย่าง driver ใช้ \verb|pthread_create()| ผ่าน entry ที่มีชนิด \verb|void *(*)(void *)|.
+\begin{lstlisting}
+#include <pthread.h>
+#include <semaphore.h>
+enum { N = 6 };
+sem_t forks[N];
+void think(int p);
+void eat(int p);
+void init_forks(void) {
+    for (int i = 0; i < N; ++i)
+        sem_init(&forks[i], 0, 1);
+}
+int left(int p)  { return p; }
+int right(int p) { return (p + 1) % N; }
+void getforks(int p) {
+    int first = left(p);
+    int second = right(p);
+    if (p == N - 1) {
+        first = right(p);
+        second = left(p);
+    }
+    sem_wait(&forks[first]);
+    sem_wait(&forks[second]);
+}
+void putforks(int p) {
+    sem_post(&forks[left(p)]);
+    sem_post(&forks[right(p)]);
+}
+void philosopher(int p) {
+    for (;;) {
+        think(p);
+        getforks(p);
+        eat(p);
+        putforks(p);
+    }
+}
+void *entry(void *arg) {
+    int p = *(const int *)arg;
+    philosopher(p);
+    return NULL;
+}
+int main(void) {
+    pthread_t threads[N];
+    int id[N];
+    init_forks();
+    for (int p = 0; p < N; ++p) {
+        id[p] = p;
+        pthread_create(&threads[p], NULL, entry, &id[p]);
+    }
+    for (int p = 0; p < N; ++p)
+        pthread_join(threads[p], NULL);
+    return 0;
+}
+\end{lstlisting}
+จุดตรวจท้ายข้อ \verb|right(4) == 5| และ \verb|right(5) == 0|. ถ้าลืมแก้ \verb|% 5| การจับคู่ส้อมจะผิด. ถ้าส่ง \verb|&p| ของลูป ทุก thread จะอ่านช่องเดียวกันขณะที่ลูปเปลี่ยนค่า. ในตัวอย่างนี้ \verb|philosopher()| วนทำงานต่อเนื่อง จึงตั้งใจให้ \verb|pthread_join()| รอต่อไป.
+
+\clearpage
+\writtenpart{WORKED SOLUTIONS}
+\tasktitle{B}{Software Lock — จากสอง flag เป็น lock แบบ atomic}
+
+\writtenstep{1. สลับ execution ให้เข้า critical section พร้อมกัน}
+\begin{center}
+\small
+\begin{tabular}{clcc}
+\textbf{จังหวะ} & \textbf{สิ่งที่เกิดขึ้น} & \verb|flag[0]| & \verb|flag[1]| \\
+\hline
+1 & T0 อ่าน flag ของ T1 และออกจาก while & 0 & 0 \\
+2 & T1 อ่าน flag ของ T0 และออกจาก while & 0 & 0 \\
+3 & T0 ตั้ง flag ของตัวเองและเข้า critical section & 1 & 0 \\
+4 & T1 ตั้ง flag ของตัวเองและเข้า critical section & 1 & 1
+\end{tabular}
+\end{center}
+
+\writtenstep{2. ตอบเกณฑ์ของโค้ดเดิมทีละข้อ}
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt,topsep=2pt]
+\item \textbf{Mutual exclusion ไม่ผ่าน} เพราะทั้งคู่ผ่านการตรวจเงื่อนไขก่อนใครตั้ง flag.
+\item \textbf{การรอแบบ deadlock} ในแบบจำลองโจทย์ thread ที่ spin ยังไม่ได้ตั้ง flag ของตัวเอง. ทั้งคู่จึง spin รอให้กันล้าง flag พร้อมกันไม่ได้. ผู้ที่ตั้ง flag แล้วจะล้างได้เมื่อรันจบ critical section.
+\item \textbf{Bounded waiting ไม่ผ่าน} เพราะ thread หนึ่งอาจตั้ง flag รอบใหม่ได้ซ้ำ ๆ ก่อนอีกคนตรวจเห็นช่วงที่เป็น 0.
+\item \textbf{Performance} ผู้รอใช้ CPU วนอ่าน flag. ใน C จริง shared \verb|int| แบบนี้ก่อ data race เมื่ออ่านหรือเขียนชนกันโดยไม่ synchronize.
+\end{itemize}
+
+\writtenstep{3. แก้ด้วย atomic Test-and-Set แค่ตัวเดียว}
+\begin{lstlisting}
+#include <stdatomic.h>
+
+static atomic_flag held = ATOMIC_FLAG_INIT;
+void critical_section(int id);       /* supplied */
+
+void lock(void) {
+    while (atomic_flag_test_and_set(&held)) {
+        /* spin while the old value is true */
+    }
+}
+
+void unlock(void) {
+    atomic_flag_clear(&held);
+}
+
+void run(int me) {
+    for (;;) {
+        lock();
+        critical_section(me);
+        unlock();
+    }
+}
+\end{lstlisting}
+การอ่านค่าเดิมและตั้งเป็น 1 เป็น atomic operation เดียว. ในแต่ละรอบการถือ lock จึงมีผู้ได้ค่าเดิม 0 เพียงคนเดียว. คนอื่นได้ 1 และรอ. \verb|atomic_flag_clear()| จึงเป็นจุดปล่อยให้มีผู้เข้าได้อีกคน. TAS ยัง spin และไม่มีลำดับคิว จึงไม่รับประกัน bounded waiting.
+
+\answerEN{Both threads can read the other flag as zero before either sets its own. With one atomic Test-and-Set flag, only one caller can observe zero for each release. This ensures mutual exclusion. Contenders spin and may be overtaken.}
+
+\clearpage
+\writtenpart{WORKED SOLUTIONS · LOCK VARIATIONS}
+\tasktitle{B}{ถ้าสลับ primitive เป็น Compare-and-Swap หรือ Fetch-and-Add}
+ใช้แต่ละตัวอย่างเป็น lock คนละตัว. ครอบ critical section ด้วย lock แล้วปล่อยด้วย unlock เหมือนคำตอบก่อนหน้า.
+
+ถ้าโจทย์ให้ \verb|TestAndSet()| ตามสไลด์ เขียน \verb|while (TestAndSet(&flag, 1) == 1) { }|. ตอนปล่อยให้ตั้ง flag เป็น 0 ตามแบบจำลอง atomic ของโจทย์. คำตอบ C11 ใช้ \verb|atomic_flag_clear()| สำหรับขั้นนี้.
+
+\writtenstep{Compare-and-Swap (CAS)}
+\begin{lstlisting}
+#include <stdatomic.h>
+
+static atomic_int cas_held = 0;
+
+void cas_lock(void) {
+    int expected = 0;
+    while (!atomic_compare_exchange_weak(&cas_held, &expected, 1)) {
+        expected = 0;
+    }
+}
+
+void cas_unlock(void) {
+    atomic_store(&cas_held, 0);
+}
+\end{lstlisting}
+CAS เปลี่ยน 0 เป็น 1 เมื่อค่าเดิมตรงกับ \verb|expected|. เมื่อ compare ไม่สำเร็จ API อาจเขียนค่าปัจจุบันกลับลง \verb|expected|. ต้องตั้งกลับเป็น 0 ก่อนลองครั้งถัดไป. ถ้าปล่อยให้เป็น 1 การลองใหม่อาจสำเร็จที่ \(1\rightarrow 1\) ขณะมีคนถือ lock. การวนซ้ำยังรับมือกรณี weak CAS ล้มเหลวชั่วคราว. CAS ตัวเดียวไม่มีคิว.
+
+\writtenstep{Fetch-and-Add (FAA) สร้าง Ticket Lock}
+\begin{lstlisting}
+#include <stdatomic.h>
+
+static atomic_uint next_ticket = 0;
+static atomic_uint now_serving = 0;
+
+void ticket_lock(void) {
+    unsigned mine = atomic_fetch_add(&next_ticket, 1);
+    while (atomic_load(&now_serving) != mine) {
+        /* wait for this ticket */
+    }
+}
+
+void ticket_unlock(void) {
+    atomic_fetch_add(&now_serving, 1);
+}
+\end{lstlisting}
+FAA แจกค่าก่อนเพิ่มให้แต่ละ thread เป็นหมายเลขคิว. คนที่คิวตรงกับ \verb|now_serving| เท่านั้นเข้าได้. เมื่อออกให้เพิ่ม \verb|now_serving| หนึ่งครั้ง. ตัวอย่าง T0 ได้ 0 และ T1 ได้ 1. T1 รอจน T0 ออกและเปลี่ยนค่าจาก 0 เป็น 1.
+
+ลำดับ ticket กันคนมาทีหลังแซง ภายใต้สมมติฐานว่า ticket ที่ยังค้างไม่ซ้ำกันและทุกคนก่อนหน้าได้รันจนปล่อย lock. ถ้าคนถึงคิวยังไม่ได้รัน คนหลังต้องรอ และยังใช้ CPU ขณะ spin.
+
+\writtenstep{สิ่งที่ควรไล่ถ้าโจทย์เปลี่ยนโค้ด flag}
+กรณีเช็ก flag ของอีกคนก่อนตั้งของตัวเอง ให้ลองหยุดทั้งคู่หลังเช็ก. กรณีตั้ง flag ตนเองก่อนเช็ก ให้ลองหยุดทั้งคู่หลังตั้ง. แบบหลังจะเห็นอีกฝ่ายเป็น 1 ทั้งคู่และค้าง แม้ critical section ว่าง. เปลี่ยนเพียงลำดับสองบรรทัดก็ทำให้ข้อสรุปต่างกัน.
+
+\clearpage
+\writtenpart{WORKED SOLUTIONS}
+\tasktitle{C}{Bounded Buffer — ใช้ Semaphore ให้รอก่อนถือ Mutex}
+
+\writtenstep{1. ไล่กรณีว่างและเต็ม}
+เมื่อว่าง C ถือ mutex แล้วรอ \verb|full| ที่เป็น 0. P ต้องจับ mutex เพื่อใส่ของและ post \verb|full| แต่จับไม่ได้. เมื่อเต็ม P ถือ mutex แล้วรอ \verb|empty| ที่เป็น 0. C ต้องจับ mutex เพื่อหยิบของและ post \verb|empty| แต่จับไม่ได้.
+
+\writtenstep{2. เขียนทั้งสองฝั่ง}
+\begin{lstlisting}
+#include <semaphore.h>
+
+enum { CAP = 3 };
+static sem_t empty, full, mutex;
+static int buffer[CAP];
+static int in = 0, out = 0;
+void init_buffer(void) {
+    sem_init(&empty, 0, CAP);
+    sem_init(&full, 0, 0);
+    sem_init(&mutex, 0, 1);
+}
+static void put(int item) {
+    buffer[in] = item;
+    in = (in + 1) % CAP;
+}
+static int get(void) {
+    int item = buffer[out];
+    out = (out + 1) % CAP;
+    return item;
+}
+void producer(int item) {
+    sem_wait(&empty);
+    sem_wait(&mutex);
+    put(item);
+    sem_post(&mutex);
+    sem_post(&full);
+}
+int consumer(void) {
+    sem_wait(&full);
+    sem_wait(&mutex);
+    int item = get();
+    sem_post(&mutex);
+    sem_post(&empty);
+    return item;
+}
+\end{lstlisting}
+
+\writtenstep{3. ไล่หนึ่งรอบหลังแก้}
+เริ่มว่าง C รอ \verb|full| โดยไม่ถือ mutex. P จอง \verb|empty| เข้าเขียนแล้วปล่อย mutex ก่อน post \verb|full|. C จึงอ่านและ post \verb|empty| คืนช่องได้. ตอนเต็ม P รอ \verb|empty| โดยไม่ถือ mutex จึงเปิดให้ C เข้าอ่านแล้วคืนช่อง. สองตัวนับคุมจำนวนของและช่อง ส่วน mutex คุมข้อมูลและดัชนี.
+
+\answerEN{Reserve an empty slot or a full slot before acquiring the mutex. Modify the buffer while holding the mutex, release it, and post the opposite semaphore. A thread waiting for space or items no longer holds the mutex needed by its counterpart. Progress still depends on counterpart operations and scheduling.}
+
+\clearpage
+\writtenpart{WORKED SOLUTIONS}
+\tasktitle{D}{Pthreads — ล็อกตัวนับและรอให้ครบก่อนอ่านผล}
+
+\writtenstep{1. อธิบาย lost update}
+ให้ \verb|total| เริ่มที่ 0. T0 อ่าน 0 แล้วพัก. T1 อ่าน 0 และเขียน 1. T0 กลับมาเขียน 1 จากค่าที่อ่านไว้. แบบจำลองนี้แสดงว่าคำสั่ง \verb|++total| สองครั้งอาจทับผลกัน. ใน C จริง การเข้าถึงแบบชนกันโดยไม่ synchronize เป็น data race จึงใช้ผล 1 เป็นตัวอย่าง trace เท่านั้น.
+
+\writtenstep{2. โค้ด C ที่แก้แล้ว}
+\begin{lstlisting}
+#include <pthread.h>
+#include <stdio.h>
+
+static pthread_mutex_t m = PTHREAD_MUTEX_INITIALIZER;
+static int total = 0;
+
+void *worker(void *arg) {
+    int iterations = *(const int *)arg;
+    for (int i = 0; i < iterations; ++i) {
+        pthread_mutex_lock(&m);
+        ++total;
+        pthread_mutex_unlock(&m);
+    }
+    return NULL;
+}
+
+int main(void) {
+    pthread_t threads[2];
+    int iterations[2] = {100000, 50000};
+    for (int i = 0; i < 2; ++i)
+        pthread_create(&threads[i], NULL, worker, &iterations[i]);
+    for (int i = 0; i < 2; ++i)
+        pthread_join(threads[i], NULL);
+    printf("%d\n", total);
+    return 0;
+}
+\end{lstlisting}
+
+\writtenstep{3. ตรวจว่า lock, argument และ join ใช้ถูกที่}
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt,topsep=2pt]
+\item สอง worker ใช้ mutex ตัวเดียวกันครอบ read/add/write ของ \verb|total| จึงนับครบ.
+\item \verb|iterations[0]| และ \verb|iterations[1]| อยู่คนละช่องใน \verb|main()|. กำหนดค่าก่อนสร้าง thread และเก็บ array ไว้จน join ทั้งคู่.
+\item อ่าน \verb|total| หลังสอง join จึงได้ 150,000 ภายใต้สมมติฐานว่า API สำเร็จ. คำว่า \verb|volatile| ไม่ทำให้ increment เป็น atomic.
+\end{itemize}
+
+\answerEN{Protect every increment with the same initialized mutex. Pass each worker a distinct argument whose lifetime extends through both joins. After joining both workers, the final value is 150,000.}
+
+\clearpage
+\writtenpart{WORKED SOLUTIONS}
+\tasktitle{E}{Condition Variables — รอ Predicate ด้วย \texttt{while}}
+\begin{lstlisting}
+#include <pthread.h>
+
+enum { CAP = 3 };
+static pthread_mutex_t m = PTHREAD_MUTEX_INITIALIZER;
+static pthread_cond_t can_put = PTHREAD_COND_INITIALIZER;
+static pthread_cond_t can_get = PTHREAD_COND_INITIALIZER;
+static int buffer[CAP];
+static int in = 0, out = 0, count = 0;
+
+void producer(int item) {
+    pthread_mutex_lock(&m);
+    while (count == CAP)
+        pthread_cond_wait(&can_put, &m);
+    buffer[in] = item;
+    in = (in + 1) % CAP;
+    ++count;
+    pthread_cond_signal(&can_get);
+    pthread_mutex_unlock(&m);
+}
+
+int consumer(void) {
+    pthread_mutex_lock(&m);
+    while (count == 0)
+        pthread_cond_wait(&can_get, &m);
+    int item = buffer[out];
+    out = (out + 1) % CAP;
+    --count;
+    pthread_cond_signal(&can_put);
+    pthread_mutex_unlock(&m);
+    return item;
+}
+\end{lstlisting}
+
+\writtenstep{ไล่เหตุการณ์เมื่อผู้ตื่นอาจยังทำงานไม่ได้}
+C1 เห็น \verb|count == 0| แล้วเรียก wait ขณะถือ m. Wait ปล่อย m พร้อมเข้าสู่การรอ และจะจับ m คืนก่อน return. P ใส่ของหนึ่งชิ้น เพิ่ม count และ signal. ถ้า C2 จับ m ได้ก่อน C1 แล้วหยิบของไป C1 จะกลับมาพบ count เป็น 0. ลูป \verb|while| ส่ง C1 กลับไปรอได้. \verb|if| ที่ตรวจเพียงครั้งเดียวจะปล่อยให้ C1 อ่านจาก buffer ว่าง.
+
+Producer รอ \verb|count < CAP| บน \verb|can_put| และปลุก \verb|can_get| หลังใส่ของ. Consumer รอ \verb|count > 0| บน \verb|can_get| และปลุก \verb|can_put| หลังหยิบ. ทั้งคู่แก้ count และดัชนีขณะถือ mutex เดียวกัน. Signal ไม่สะสมเป็นสิทธิ์ ค่าที่ใช้ตัดสินว่าทำต่อได้คือ predicate ที่ตรวจภายใต้ mutex.
+
+\answerEN{Use one mutex for the buffer and its predicates. Wait in a while loop because waking does not guarantee the predicate remains true. Signal \texttt{can\_get} after putting an item and \texttt{can\_put} after removing one.}
+
+\clearpage
+\writtenpart{WORKED SOLUTIONS}
+\tasktitle{F}{Mutex A/B — บังคับลำดับเดียวกันทุกทาง}
+
+\writtenstep{1. ไล่ trace ก่อนแก้}
+\begin{enumerate}[leftmargin=1.7em,itemsep=1pt,topsep=2pt]
+\item T0 จับ A สำเร็จ.
+\item T1 จับ B สำเร็จ.
+\item T0 ขอ B และรอขณะยังถือ A.
+\item T1 ขอ A และรอขณะยังถือ B.
+\end{enumerate}
+วงรอเขียนได้เป็น \(A\rightarrow T0\rightarrow B\rightarrow T1\rightarrow A\). ลูกศรออกจาก mutex คือการถือ ลูกศรออกจาก thread คือการขอ.
+
+\writtenstep{2. เขียนโค้ดให้ทั้งสอง thread ใช้ helper เดียวกัน}
+\begin{lstlisting}
+#include <pthread.h>
+
+static pthread_mutex_t A = PTHREAD_MUTEX_INITIALIZER;
+static pthread_mutex_t B = PTHREAD_MUTEX_INITIALIZER;
+void critical_section(int id);      /* supplied */
+
+static void work(int id) {
+    pthread_mutex_lock(&A);
+    pthread_mutex_lock(&B);
+    critical_section(id);
+    pthread_mutex_unlock(&B);
+    pthread_mutex_unlock(&A);
+}
+
+void thread0(void) {
+    work(0);
+}
+
+void thread1(void) {
+    work(1);
+}
+\end{lstlisting}
+
+\writtenstep{3. อธิบายหลังแก้}
+ถ้า T0 ได้ A ก่อน T1 จะรอ A โดยยังไม่ได้ถือ B. ดังนั้น T0 จับ B เข้า critical section และปล่อยได้. เมื่อ A ว่าง T1 จึงทำตามลำดับเดียวกัน. วงรอเดิมขาดเพราะไม่มีเส้นทางใดจับ B แล้วรอ A. การใช้ A และ B ร่วมกันยังบังคับให้เข้า critical section ทีละคน. เหตุผลหลักอยู่ที่ลำดับขอ lock. การปล่อยย้อนลำดับทำให้ติดตามขอบเขตที่ถือ lock ได้ง่าย.
+
+ในโจทย์นี้มีสอง thread เรียกคนละครั้ง. ถ้าทั้งคู่ได้รันและคำขอ lock ที่พร้อมสามารถคืบหน้าได้ ทั้งคู่เข้าได้ภายใต้สมมติฐานที่กำหนด. ในโจทย์ที่มีการแย่งซ้ำ ต้องตอบเรื่อง fairness ตามคุณสมบัติของ lock เพิ่ม.
+
+\answerEN{Both threads acquire A before B and release the locks after the critical section. A thread waiting for A holds neither lock, so the original circular wait is impossible. Each thread can enter in the one-call scenario when scheduling and lock acquisition make progress.}
+
+\end{document}
