@@ -66,7 +66,7 @@ pthread_mutex_unlock(&A);
 \end{lstlisting}
 retry หลังปล่อย A; อาจ livelock/starvation; error อื่นต้องจัดการ\par
 สมมติ wait/lock สำเร็จ, ผู้ถือได้รันและคืน lock/fork\par
-Deadlock: mutual exclusion + hold/wait + no preemption + circular wait; ตัด 1 เงื่อนไข\par
+Deadlock ต้องมี: mutual exclusion + hold/wait + no preemption + circular wait; ตัด 1 เงื่อนไข\par
 \head{L8: compare-and-swap (C11, shared lock)}
 \begin{lstlisting}
 #include <stdatomic.h>
@@ -145,7 +145,7 @@ atomic_uint ticket=0, turn=0; /* init once */
 unsigned mine=atomic_fetch_add(&ticket,1); while (atomic_load(&turn)!=mine) { }
 /* critical */ atomic_fetch_add(&turn,1);
 \end{lstlisting}
-ลำดับตาม ticket; ต้องให้ผู้ถือได้รันและไม่เกิด ticket ซ้ำขณะค้าง\par
+ลำดับตาม ticket; ก่อนหน้าต้องได้รันและปล่อย; ticket ไม่ซ้ำขณะค้าง\par
 L8: while(flag) ตามด้วย flag=1 ไม่ atomic จึง race ได้\par
 L9: signal ปลุก ≥1 เมื่อมีผู้รอ; broadcast ปลุกทุกคนที่รอ\par
 

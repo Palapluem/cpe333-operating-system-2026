@@ -1,0 +1,74 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=0mm]{geometry}
+\usepackage{fontspec,xcolor,tikz,polyglossia}
+\setmainlanguage{thai}
+\XeTeXlinebreaklocale "th"
+\XeTeXlinebreakskip=0pt plus 0.3pt
+\setmainfont{Sarabun}
+\newfontfamily\thaifont[Script=Thai]{Sarabun}
+\pagestyle{empty}\setlength{\parindent}{0pt}
+\newcommand{\heading}[1]{\vspace{0.7pt}\noindent\rule{0.08\linewidth}{0.2pt}\hspace{2pt}#1\par}
+\newcommand{\lineitem}[1]{\noindent#1\par}
+\begin{document}
+\begin{tikzpicture}[remember picture,overlay]
+\node[anchor=north west,scale=0.72,transform shape,draw=black!22,line width=.22pt,inner sep=1.4mm] at ([xshift=8mm,yshift=-8mm]current page.north west) {
+\begin{minipage}[t][102.2mm][t]{72.2mm}
+\color{black!35}\fontsize{5.1}{5.35}\selectfont\raggedright
+{CPE333 FINAL · ทวนเนื้อหา}\hfill{C}\par
+\heading{Lecture 7: Threads / Concurrency}
+\lineitem{Concurrency = งานคืบหน้าเหลื่อมกัน; parallelism = ทำพร้อมกันจริงบนหลาย core}
+\lineitem{Thread ใน process เดียวกันแชร์ code, global data, heap, address space; แต่ละ thread มี PC, registers, stack ของตัวเอง}
+\lineitem{Race: ผลขึ้นกับจังหวะ/interleaving เมื่อเข้าถึงข้อมูลร่วม; counter++ ไม่ atomic โดยทั่วไป; volatile ไม่แทน lock}
+\lineitem{Critical section (CS): โค้ดที่ใช้ข้อมูลร่วม; mutual exclusion = เข้า CS ได้ทีละหนึ่ง}
+\lineitem{pthread\_create สร้าง; pthread\_join รอจบ; argument ต้องมีอายุพอ; สลับ thread ใน process เดียวใช้ address space เดิม; philosopher(int) ต้องมี POSIX wrapper}
+\heading{Lecture 8: Locks}
+\lineitem{เกณฑ์: mutual exclusion; progress = ถ้า CS ว่างและมีผู้ขอ ต้องเลือกคนเข้าได้; bounded waiting = จำกัดครั้งที่ผู้อื่นแซง}
+\lineitem{test-and-set, compare-and-swap, fetch-and-add เป็น atomic primitives; flag check แล้ว set แยกกันยัง race}
+\lineitem{TAS ตั้งค่า/คืนค่าเก่า; CAS เทียบแล้วเปลี่ยน: ในสไลด์คืนค่าเก่า แต่ C11 compare-exchange คืน bool; fetch-and-add คืนค่าเก่าแล้วเพิ่ม}
+\lineitem{Spinlock วนรอใช้ CPU; TAS/CAS ไม่รับประกัน fairness; ticket lock แจกเลขและรอตามลำดับ}
+\lineitem{yield ยก CPU แต่ไม่ได้ปล่อย lock; blocking/park ให้รอจนถูกปลุก; ปิด interrupt เฉพาะ core เดียวไม่กัน core อื่น}
+\lineitem{mutex\_lock จับ; unlock คืน; trylock ลองทันทีไม่รอ เมื่อไม่สำเร็จต้องจัดการต่อ}
+\heading{Lecture 9: Condition Variables / Semaphores}
+\lineitem{CV รอ predicate ภายใต้ mutex; wait ปล่อย mutex แบบ atomic กับการเริ่มรอ และจับกลับก่อน return}
+\lineitem{ใช้ while ตรวจ predicate ซ้ำ; signal ปลุกอย่างน้อย 1 เมื่อมีผู้รอ; broadcast ปลุกทุกคนที่รอ; signal ไม่สะสม}
+\lineitem{Semaphore เก็บ permit: wait ลดเมื่อมีสิทธิ์หรือรอ; post เพิ่มสิทธิ์/ปลุก; post ก่อน wait ยังเก็บสิทธิ์ได้}
+\lineitem{Binary = 0/1; counting นับสิทธิ์หลายหน่วย; init(3) แทนสิทธิ์พร้อมกัน 3 หน่วย. buffer ว่าง N ช่อง: empty=N, full=0, mutex=1}
+\lineitem{Producer: wait(empty), wait(mutex), put, post(mutex), post(full). Consumer: wait(full), wait(mutex), get, post(mutex), post(empty)}
+\lineitem{รอ empty/full ก่อน mutex; CV แบบ 2 เงื่อนไข: producer รอ empty, consumer รอ fill; put แล้ว signal fill}
+\heading{Mock Part III: จำ trace ให้ได้}
+\lineitem{Dining v2 เดิม 5 คนหยิบซ้ายก่อน: Pi ถือ fi แล้วรอ f(i+1)\%5 จึงอาจรอเป็นวง; โค้ด 6 คนดูแผ่น A}
+\lineitem{Buffer ว่าง: C ถือ mutex รอ full, P รอ mutex; buffer เต็ม: P ถือ mutex รอ empty, C รอ mutex. แก้ลำดับดูแผ่น B}
+\vfill
+\end{minipage}};
+\end{tikzpicture}\null\newpage
+\begin{tikzpicture}[remember picture,overlay]
+\node[anchor=north east,scale=0.72,transform shape,draw=black!22,line width=.22pt,inner sep=1.4mm] at ([xshift=-8mm,yshift=-8mm]current page.north east) {
+\begin{minipage}[t][102.2mm][t]{72.2mm}
+\color{black!35}\fontsize{5.1}{5.35}\selectfont\raggedright
+{CPE333 FINAL · ทวนเนื้อหา}\hfill{D}\par
+\heading{Lecture 10: Deadlock}
+\lineitem{Deadlock = รอกันจนไปต่อไม่ได้; 4 เงื่อนไขจำเป็น: mutual exclusion, hold and wait (ถือแล้วรอเพิ่ม), no preemption, circular wait}
+\lineitem{กราฟ: P→R ขอ, R→P ถือ; ไม่มี cycle จึงไม่ deadlock; มี cycle และ resource ละ 1 instance จึง deadlock; หลาย instance ยังไม่แน่}
+\lineitem{Wait-for graph มีแต่ process: P→Q แปลว่า P รอ Q; cycle บ่งชี้ deadlock เมื่อแต่ละชนิดมี 1 instance}
+\lineitem{Prevention ตัดเงื่อนไข: ขอทั้งหมดตอนยังไม่ถือกัน hold/wait; กำหนดลำดับ resource กัน circular wait}
+\lineitem{Avoidance อนุมัติเฉพาะ safe state; safe sequence = ลำดับที่ทุก process จบได้; unsafe ไม่ได้แปลว่า deadlock แล้ว}
+\lineitem{Banker: Need=Max−Allocation; Work=Available; เลือก Need≤Work ให้จบ แล้ว Work+=Allocation; ถ้าทุกคนจบได้จึง safe}
+\lineitem{Detection ตรวจหลังเกิด แล้ว recovery เช่น terminate ทุก process ที่ติด หรือยุติทีละตัวจนวงแตก; ลำดับ lock ไม่รับประกัน fairness}
+\heading{Lecture 11: I/O / Disk}
+\lineitem{Polling = CPU ตรวจสถานะซ้ำ; interrupt = device แจ้ง CPU เมื่อเสร็จ; vector table ชี้ ISR; DMA = controller โอน memory กับ device}
+\lineitem{MMIO = map device registers เข้า address space; เป็นวิธีติดต่อ device ไม่ใช่ตัวโอนข้อมูลแบบ DMA}
+\lineitem{I/O stack: file system → generic block layer → device driver → device; driver รู้รายละเอียดอุปกรณ์}
+\lineitem{disk time = seek + rotation + transfer; FCFS ตามลำดับถึง; SSTF ใกล้สุด อาจอด; SPTF คิด seek+rotation; SCAN ไปสุดแล้วกลับ; LOOK กลับที่คำขอสุดท้าย}
+\heading{Lecture 12: File System / RAID}
+\lineitem{Directory map ชื่อ → inode; inode เก็บ metadata และตำแหน่ง block; hard link ชี้ inode เดิมและเพิ่ม link count; symlink เก็บ path อาจ dangling}
+\lineitem{Contiguous: block ติดกัน เข้าถึงเร็วแต่ขยายยาก/fragmentation; linked: ตาม pointer เหมาะ sequential, random ช้า; FAT เก็บ pointer ในตาราง}
+\lineitem{Indexed: index block เก็บตำแหน่ง block รองรับ random; journaling จด transaction เพื่อช่วยฟื้นระบบหลัง crash}
+\lineitem{RAID 0 striping ไม่มี redundancy; 1 mirror; 2 ECC; 3 bit stripe+parity disk; 4 block stripe+parity disk; 5 block stripe+distributed parity; 6 dual parity}
+\heading{จุดกันพลาดจาก Mock}
+\lineitem{ดู true/not true ทุกครั้ง; deadlock อาจเกิดระหว่าง threads ใน process เดียว; unsafe state ≠ deadlock; yield ≠ unlock}
+\lineitem{คำย่อ: DMA = Direct Memory Access; SSTF = Shortest Seek Time First; FAT = File Allocation Table; CV = Condition Variable}
+\lineitem{โค้ด Dining Philosophers และแก้ mutex/buffer ใช้แผ่นข้อเขียน A–B; ดู trace และ assumptions ประกอบ}
+\vfill
+\end{minipage}};
+\end{tikzpicture}\null
+\end{document}

@@ -38,3 +38,14 @@ mkdir -p build/pocket
 xelatex -output-directory=build/pocket solutions/pocket-coding-compact-corner.tex
 xelatex -output-directory=build/pocket solutions/pocket-coding-compact-corner.tex
 ```
+
+## แผ่นทวนเนื้อหา
+
+ต้นฉบับแผ่นเสริม Lecture 7–12 อยู่ใน `solutions/pocket-final-topics.tex` ใช้ Sarabun และมีกรอบหน้าหลังขนาดเดียวกับแผ่นโค้ด คอมไพล์สองครั้ง:
+
+```sh
+xelatex -output-directory=build/pocket solutions/pocket-final-topics.tex
+xelatex -output-directory=build/pocket solutions/pocket-final-topics.tex
+```
+
+ใช้คำสั่ง `mkdir -p build/pocket` ก่อน หากยังไม่มีโฟลเดอร์ build.
