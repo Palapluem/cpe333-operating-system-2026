@@ -15,81 +15,79 @@
   breaklines=false,aboveskip=0pt,belowskip=0pt}
 \tikzset{card/.style={scale=0.72,transform shape,draw=black!22,line width=.22pt,inner sep=1.4mm}}
 \newcommand{\cardtext}{\color{black!25}\fontsize{6.0}{6.25}\selectfont\raggedright}
-\newcommand{\cardtitle}[1]{CPE333 · โค้ดทวนข้อเขียนก่อนสอบ\hfill#1\par}
+\newcommand{\cardtitle}[2]{CPE333 · #1\hfill#2\par}
 \newcommand{\topic}[1]{\par\vspace{1.1pt}#1\par}
+\newcommand{\divider}{\par\vspace{1.0pt}{\color{black!22}\hrule height .22pt}\vspace{0.3pt}}
 
 \begin{document}
 \begin{tikzpicture}[remember picture,overlay]
 \node[card,anchor=north west] at ([xshift=8mm,yshift=-8mm]current page.north west) {
 \begin{minipage}[t][102.2mm][t]{72.2mm}
 \cardtext
-\cardtitle{A}
-\topic{L7 · Pthreads: ส่ง argument, ล็อกตัวนับ, join}
+\cardtitle{สองแนวข้อเขียนหลัก}{A}
+\topic{ข้อ 1 · Dining Philosophers เพิ่ม P5 (L10)}
+ชุด 2 เดิม: 5 คนหยิบซ้ายก่อน P0 ถือ f0 รอ f1 ไล่ถึง P4 ถือ f4 รอ f0.\par
+ชุด 1 เดิม: P4 ขอ f0 ก่อน f4. เมื่อเพิ่ม P5 ให้คนสุดท้ายกลับลำดับ.\par
 \begin{lstlisting}
 #include <pthread.h>
-#include <stdio.h>
-pthread_mutex_t m = PTHREAD_MUTEX_INITIALIZER;
-int total;
-void *worker(void *arg) {
-    int steps = *(const int *)arg;
-    for (int i = 0; i < steps; ++i) {
-        pthread_mutex_lock(&m);
-        ++total;
-        pthread_mutex_unlock(&m);
+#include <semaphore.h>
+enum { N = 6 }; sem_t forks[N];
+void think(int p); void eat(int p);  /* supplied */
+int right(int p) { return (p + 1) % N; }  /* left = p */
+void init_forks(void) {
+    for (int i = 0; i < N; ++i) sem_init(&forks[i], 0, 1);
+}
+void getforks(int p) {
+    int r = right(p);
+    sem_wait(&forks[p == N - 1 ? r : p]);
+    sem_wait(&forks[p == N - 1 ? p : r]);
+}
+void putforks(int p) {
+    sem_post(&forks[p]); sem_post(&forks[right(p)]);
+}
+void *entry(void *arg) {
+    int p = *(const int *)arg;
+    for (;;) {
+        think(p); getforks(p); eat(p); putforks(p);
     }
     return NULL;
 }
 int main(void) {
-    pthread_t t[2]; int steps[2] = {100000, 50000};
-    for (int i = 0; i < 2; ++i)
-        pthread_create(&t[i], NULL, worker, &steps[i]);
-    for (int i = 0; i < 2; ++i) pthread_join(t[i], NULL);
-    printf("%d\n", total); return 0;
+    pthread_t threads[N]; int id[N]; init_forks();
+    for (int p = 0; p < N; ++p) {
+        id[p] = p;
+        pthread_create(&threads[p], NULL, entry, &id[p]);
+    }
+    for (int p = 0; p < N; ++p) pthread_join(threads[p], NULL);
+    return 0;
 }
 \end{lstlisting}
-\topic{L8 · Atomic Test-and-Set, Compare-and-Swap, Ticket Lock}
+P4 ขอ f4→f5. P5 ขอ f0→f5. ขอเลขน้อยไปมากจึงตัดวงรอ. ยังอาจอดกิน.\par
+\divider
+\topic{ข้อ 2 · Software Lock แบบ flag[2] → TAS (L8)}
+T0 อ่าน flag[1]=0 และ T1 อ่าน flag[0]=0 ก่อนใครตั้งธง จึงเข้า CS ทั้งคู่.\par
 \begin{lstlisting}
 #include <stdatomic.h>
 atomic_flag held = ATOMIC_FLAG_INIT;
-void tas_lock(void) {
+void critical_section(int id);      /* supplied */
+void lock(void) {
     while (atomic_flag_test_and_set(&held)) { }
 }
-void tas_unlock(void) { atomic_flag_clear(&held); }
-atomic_int flag = 0;
-void cas_lock(void) {
-    int expected = 0;
-    while (!atomic_compare_exchange_weak(&flag, &expected, 1))
-        expected = 0;
+void unlock(void) { atomic_flag_clear(&held); }
+void run(int me) {
+    for (;;) { lock(); critical_section(me); unlock(); }
 }
-void cas_unlock(void) { atomic_store(&flag, 0); }
-atomic_uint next_ticket = 0, serving = 0;
-void ticket_lock(void) {
-    unsigned mine = atomic_fetch_add(&next_ticket, 1);
-    while (atomic_load(&serving) != mine) { }
-}
-void ticket_unlock(void) { atomic_fetch_add(&serving, 1); }
 \end{lstlisting}
-\topic{L10 · Mutex A/B: ให้ทั้งสอง thread เรียกด้วย ID ของตน}
-\begin{lstlisting}
-pthread_mutex_t A = PTHREAD_MUTEX_INITIALIZER;
-pthread_mutex_t B = PTHREAD_MUTEX_INITIALIZER;
-void critical_section(int id);                /* supplied */
-void work(int id) {
-    pthread_mutex_lock(&A);   pthread_mutex_lock(&B);
-    critical_section(id);
-    pthread_mutex_unlock(&B); pthread_mutex_unlock(&A);
-}
-void thread0(void) { work(0); }
-void thread1(void) { work(1); }
-\end{lstlisting}
+TAS อ่านค่าเดิม 0 ได้คนเดียวต่อรอบ. Spin ใช้ CPU และอาจถูกแซง.\par
 \end{minipage}};
 \end{tikzpicture}\null\newpage
 \begin{tikzpicture}[remember picture,overlay]
 \node[card,anchor=north east] at ([xshift=-8mm,yshift=-8mm]current page.north east) {
 \begin{minipage}[t][102.2mm][t]{72.2mm}
 \cardtext
-\cardtitle{B}
-\topic{L9 · Bounded Buffer: Semaphore}
+\cardtitle{ข้อ 2 สำรองและโค้ดเสริม}{B}
+\topic{Mock ชุด 2 · ข้อ 2 Bounded Buffer / Semaphore (L9)}
+เดิมว่าง: C ถือ mutex รอ full=0. เดิมเต็ม: P ถือ mutex รอ empty=0.\par
 \begin{lstlisting}
 #include <semaphore.h>
 enum { CAP = 3 }; int buf[CAP], in, out;
@@ -109,42 +107,43 @@ int consumer(void) {
     sem_post(&mutex); sem_post(&empty); return x;
 }
 \end{lstlisting}
-\topic{L9 · Condition Variables: อีกวิธีที่ใช้ put/get เดิม}
+\topic{Mock ชุด 1 · ข้อ 2 Mutex A/B (L10)}
 \begin{lstlisting}
-#include <pthread.h>
-pthread_mutex_t m = PTHREAD_MUTEX_INITIALIZER;
-pthread_cond_t can_put = PTHREAD_COND_INITIALIZER;
-pthread_cond_t can_get = PTHREAD_COND_INITIALIZER;
-int count = 0;
-void producer_cv(int x) {
-    pthread_mutex_lock(&m);
-    while (count == CAP) pthread_cond_wait(&can_put, &m);
-    put(x); ++count; pthread_cond_signal(&can_get);
-    pthread_mutex_unlock(&m);
-}
-int consumer_cv(void) {
-    pthread_mutex_lock(&m);
-    while (count == 0) pthread_cond_wait(&can_get, &m);
-    int x = get(); --count; pthread_cond_signal(&can_put);
-    pthread_mutex_unlock(&m); return x;
+/* A and B initialized. T0 calls work(0), T1 calls work(1). */
+void work(int id) {
+    pthread_mutex_lock(&A); pthread_mutex_lock(&B);
+    critical_section(id);
+    pthread_mutex_unlock(&B); pthread_mutex_unlock(&A);
 }
 \end{lstlisting}
-\topic{L10 · เพิ่ม P5: หยิบ f0 ก่อน f5}
+\divider
+\topic{L9 · Condition Variables (ใช้ put/get เดิม)}
 \begin{lstlisting}
-enum { N = 6 }; sem_t forks[N];
-int right(int p) { return (p + 1) % N; }
-void init_forks(void) {
-    for (int i = 0; i < N; ++i) sem_init(&forks[i], 0, 1);
+pthread_mutex_t buf_m = PTHREAD_MUTEX_INITIALIZER; int count = 0;
+pthread_cond_t can_put = PTHREAD_COND_INITIALIZER;
+pthread_cond_t can_get = PTHREAD_COND_INITIALIZER;
+void producer_cv(int x) {
+    pthread_mutex_lock(&buf_m);
+    while (count == CAP) pthread_cond_wait(&can_put, &buf_m);
+    put(x); ++count; pthread_cond_signal(&can_get);
+    pthread_mutex_unlock(&buf_m);
 }
-void getforks(int p) {
-    int r = right(p);
-    sem_wait(&forks[p == N - 1 ? r : p]);
-    sem_wait(&forks[p == N - 1 ? p : r]);
+int consumer_cv(void) {
+    pthread_mutex_lock(&buf_m);
+    while (count == 0) pthread_cond_wait(&can_get, &buf_m);
+    int x = get(); --count; pthread_cond_signal(&can_put);
+    pthread_mutex_unlock(&buf_m); return x;
 }
-void putforks(int p) {
-    sem_post(&forks[p]); sem_post(&forks[right(p)]);
+\end{lstlisting}
+\topic{L7 · Pthreads ตัวนับร่วม: ส่ง \&steps[i], join แล้วอ่าน total}
+\begin{lstlisting}
+pthread_mutex_t m = PTHREAD_MUTEX_INITIALIZER; int total;
+void *worker(void *arg) {
+    for (int i = 0; i < *(const int *)arg; ++i) {
+        pthread_mutex_lock(&m); ++total; pthread_mutex_unlock(&m);
+    }
+    return NULL;
 }
-/* Init once, create via &id[p]; loop think/getforks/eat/putforks. */
 \end{lstlisting}
 \end{minipage}};
 \end{tikzpicture}\null

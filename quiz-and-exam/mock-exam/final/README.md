@@ -19,7 +19,7 @@ Part I ชุด 1 ใช้ลำดับและถ้อยคำของ�
 - `output/pdf/CPE333_Past_Exam_31_MCQ_Reference.pdf` — ข้อสอบเก่า 31 ข้อตามข้อความในสำเนาต้นทาง พร้อมข้อสังเกตและแหล่งที่มา
 - `output/pdf/CPE333_Final_Coding_Preparation.pdf` — แนวเพิ่ม P5 และตัวอย่างใช้ Room Semaphore
 - `output/pdf/CPE333_Final_Written_Practice.pdf` — แนวข้อเขียนล้วน Lecture 7–10 จำนวน 6 ข้อ มีโจทย์ภาษาอังกฤษ โค้ดตั้งต้น เฉลยไทยพร้อม trace และโค้ด C ฉบับเต็ม
-- `output/pdf/CPE333_Final_Pocket_Coding_Compact_Corner.pdf` — การ์ดโค้ดทบทวนก่อนสอบหนึ่งชิ้น ขนาด 5.4 × 7.56 ซม. มี Pthreads, TAS/CAS/Ticket Lock, Mutex A/B, Bounded Buffer ทั้งสองวิธี และโค้ดเพิ่ม P5
+- `output/pdf/CPE333_Final_Pocket_Coding_Compact_Corner.pdf` — การ์ดโค้ดก่อนสอบหนึ่งชิ้น ขนาด 5.4 × 7.56 ซม. ด้าน A มีคำตอบเพิ่ม P5 พร้อม driver และแก้ `flag[2]` ด้วย TAS. ด้าน B มีข้อ 2 ของ mock ทั้งสองชุดพร้อมโค้ด Condition Variables และตัวนับร่วม
 
 ## ต้นฉบับและตรวจทาน
 
