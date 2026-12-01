@@ -29,9 +29,9 @@ Part I ชุด 1 เรียงตามภาพ `bb os.pdf` และแก
 
 ฟอนต์ TH Sarabun New ทั้งสี่น้ำหนักและโลโก้เวกเตอร์อยู่ใน `source/` จึงย้ายต้นฉบับไปคอมไพล์ที่เครื่องอื่นได้.
 
-## แผ่นสรุปโค้ด
+## การ์ดโค้ดหนึ่งชิ้น
 
-ต้นฉบับแผ่นสรุปอยู่ใน `solutions/pocket-coding-compact-corner.tex` รวมกรอบหน้าหลัง A–B, E–F, G–H บนกระดาษ A4 สองหน้า ใช้ฟอนต์ Sarabun ที่ติดตั้งในเครื่องและ Menlo สำหรับโค้ด หากไม่มี Menlo จะใช้ Latin Modern Mono แทน ให้ตรวจการตัดบรรทัดเมื่อใช้ฟอนต์สำรอง คอมไพล์สองครั้งเพื่อจัดตำแหน่งหน้าหลัง:
+ต้นฉบับอยู่ใน `solutions/pocket-coding-compact-corner.tex` มีการ์ดขนาดประมาณ 5.4 × 7.56 ซม. เพียงหนึ่งกรอบต่อหน้า A4: หน้า A อยู่มุมซ้ายบน และหน้า B อยู่มุมขวาบนเพื่อให้ตรงกันเมื่อพิมพ์สองหน้าแบบพลิกขอบยาว ใช้ `Sarabun` และ `Menlo`; หากไม่มี Menlo จะใช้ Latin Modern Mono แทน คอมไพล์สองครั้ง:
 
 ```sh
 mkdir -p build/pocket
@@ -39,13 +39,4 @@ xelatex -output-directory=build/pocket solutions/pocket-coding-compact-corner.te
 xelatex -output-directory=build/pocket solutions/pocket-coding-compact-corner.tex
 ```
 
-## แผ่นทวนเนื้อหา
-
-ต้นฉบับแผ่นเสริม Lecture 7–12 อยู่ใน `solutions/pocket-final-topics.tex` ใช้ Sarabun และมีกรอบหน้าหลังขนาดเดียวกับแผ่นโค้ด คอมไพล์สองครั้ง:
-
-```sh
-xelatex -output-directory=build/pocket solutions/pocket-final-topics.tex
-xelatex -output-directory=build/pocket solutions/pocket-final-topics.tex
-```
-
-ใช้คำสั่ง `mkdir -p build/pocket` ก่อน หากยังไม่มีโฟลเดอร์ build.
+พิมพ์ A4 แนวตั้งที่ขนาดจริง 100% และพลิกขอบยาว แล้วตัดกรอบเดียว ตัวอักษรสีดำ 25% และมีขนาดเล็กตามรูปแบบที่ต้องการ
