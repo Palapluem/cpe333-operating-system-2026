@@ -1,0 +1,111 @@
+\sectiontitle{Part III: Written Questions (20 points)}
+\begingroup
+\small
+\tikzset{
+  rag process/.style={draw,circle,fill=black!9,minimum size=7mm,inner sep=0pt},
+  rag resource/.style={draw,rectangle,minimum size=5.6mm,inner sep=0pt},
+  rag grant/.style={->,>=stealth,semithick},
+  rag request/.style={rag grant,densely dashed}
+}
+\newcommand{\raggraph}[1]{%
+  \begin{tikzpicture}[font=\small]
+    \node[rag resource,label=above:R] (R) at (-1.45,0) {\textbullet};
+    \node[rag process] (P1) at (0,0) {P1};
+    \node[rag resource,label=above:T] (T) at (0,1.25) {\textbullet};
+    \node[rag process] (P2) at (1.5,1.25) {P2};
+    \node[rag resource,label=below:S] (S) at (1.5,0) {\textbullet};
+    #1
+  \end{tikzpicture}%
+}
+
+\begin{enumerate}[leftmargin=*,itemsep=1em]
+\item \textbf{Resource Allocation Graph}\par
+ให้ลูกศรเส้นทึบชี้จากทรัพยากรไปยัง process ที่ถืออยู่ และให้ลูกศรเส้นประชี้จาก process ไปยังทรัพยากรที่กำลังรอ แต่ละทรัพยากรมีหนึ่ง instance ตามจุดในกล่อง เมื่อทรัพยากรถูกคืน ให้จัดสรรต่อให้ผู้รอเพียงคนเดียวตามรายการเหตุการณ์ของโจทย์\par\medskip
+
+\noindent
+\begin{minipage}[t]{.32\linewidth}
+\centering
+\textbf{Case 1}\par\medskip
+\raggraph{%
+  \draw[rag grant] (T) -- (P2);
+  \draw[rag grant] (S) -- (P2);
+}\par\smallskip
+No deadlock
+\end{minipage}\hfill
+\begin{minipage}[t]{.32\linewidth}
+\centering
+\textbf{Case 2}\par\medskip
+\raggraph{%
+  \draw[rag grant] (R) -- (P2);
+  \draw[rag grant] (T) -- (P2);
+  \draw[rag grant] (S) -- (P2);
+}\par\smallskip
+No deadlock
+\end{minipage}\hfill
+\begin{minipage}[t]{.32\linewidth}
+\centering
+\textbf{Case 3}\par\medskip
+\raggraph{%
+  \draw[rag grant] (R) -- (P1);
+  \draw[rag grant] (T) -- (P2);
+  \draw[rag grant] (S) -- (P1);
+  \draw[rag request] (P1) -- (T);
+  \draw[rag request] (P2) -- (S);
+}\par\smallskip
+Deadlock
+\end{minipage}\par\medskip
+
+\begin{itemize}[leftmargin=1.5em,itemsep=4pt]
+\item \textbf{Case 1.} P1 คืน R และ S. R ว่าง ส่วน S จัดให้ P2 ที่ขอไว้. P2 จึงถือ S และ T ในกราฟสุดท้าย.
+\item \textbf{Case 2.} P2 ขอทั้ง S และ R. เมื่อ P1 คืนทั้งสองตัว P2 ได้ R และ S เพิ่มจาก T ที่ถืออยู่. กราฟสุดท้ายไม่มีวงรอ.
+\item \textbf{Case 3.} P1 ถือ R กับ S และรอ T. P2 ถือ T และรอ S. วงรอคือ \(P1\to T\to P2\to S\to P1\). ทรัพยากรในวงมีอย่างละหนึ่ง instance จึงเกิด deadlock.
+\end{itemize}
+\textit{Source:} \texttt{OS\_Final.pdf}, PDF p.~43, printed question 3.\par
+
+\newpage
+\item \textbf{The Dining Philosophers}\par
+\textbf{กติกาที่ใช้ในเฉลย.} หยิบส้อมซ้ายก่อน แล้วลองหยิบส้อมขวาแบบไม่รอ ถ้าส้อมขวาไม่ว่าง ให้รอส้อมกลาง f5 แทน เก็บหมายเลขส้อมที่หยิบเป็นอันที่สองเพื่อคืนให้ถูกอัน\par\smallskip
+
+\lstset{basicstyle=\codefont\fontsize{9}{9.5}\selectfont,
+  breaklines=false,aboveskip=3pt,belowskip=3pt}
+\begin{lstlisting}
+#include <semaphore.h>
+enum { PHILOSOPHERS = 5, CENTER = 5, FORK_COUNT = 6 };
+sem_t forks[FORK_COUNT];
+void think(void);
+void eat(void);
+
+void init_forks(void) {
+    for (int i = 0; i < FORK_COUNT; ++i)
+        sem_init(&forks[i], 0, 1);
+}
+int left(int p)  { return p; }
+int right(int p) { return (p + 1) % PHILOSOPHERS; }
+
+int getforks(int p) {
+    int second = right(p);
+    sem_wait(&forks[left(p)]);
+    if (sem_trywait(&forks[second]) == 0)
+        return second;
+    sem_wait(&forks[CENTER]);
+    return CENTER;
+}
+void putforks(int p, int second) {
+    sem_post(&forks[second]);
+    sem_post(&forks[left(p)]);
+}
+void philosopher(int p) {
+    while (1) {
+        think();
+        int second = getforks(p);
+        eat();
+        putforks(p, second);
+    }
+}
+\end{lstlisting}
+
+\textbf{ทำไมวงรอเดิมหายไป.} คนที่รอส้อมซ้ายยังไม่ได้ถือส้อม ส่วนคนที่ถือส้อมซ้ายจะรอต่อได้แค่ f5 เพราะลองส้อมขวาแบบไม่บล็อก คนที่ถือ f5 มีส้อมครบสองอันแล้วและไปกินได้ จึงไม่มีการรอส้อมอันอื่นต่อจาก f5 ให้ปิดเป็นวง หาก semaphore ไม่มีหลักประกันความยุติธรรม คนที่ถูกแซงซ้ำยังอาจเกิด starvation ได้\par\smallskip
+\textbf{ตรวจตอนคืนส้อม.} สำหรับ P4 ส้อมขวายังเป็น f0 เพราะวงมีห้าคน ถ้า f0 ไม่ว่างแล้วได้ f5 ให้คืน f5 กับ f4 คนขับโปรแกรมยังสร้าง thread ห้าตัว และเรียก \texttt{init\_forks()} หนึ่งครั้งก่อนเริ่ม\par
+\textit{Source:} Lecture 10, PDF pp.~16–17, and the description of the center fork after the exam.\par
+\end{enumerate}
+\endgroup

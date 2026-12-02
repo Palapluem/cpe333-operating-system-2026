@@ -10,23 +10,19 @@
 
 Part I ชุด 1 ใช้ลำดับและถ้อยคำของภาพ `bb os.pdf` โดยแก้ตัวสะกด ไวยากรณ์ และเครื่องหมายเฉพาะจุดที่ชัดเจน รายการแก้ไขอยู่ใน Source Map ส่วนชุด 2 ยึดลำดับและโครงตัวเลือกเดิม แล้วบิด true/not true หรือเปลี่ยนบางคำและเงื่อนไขเพื่อฝึก ข้อ 25 ของภาพต้นทางขาดข้อความตอนท้าย ชุด 1 พิมพ์โจทย์เท่าที่เห็น ส่วนชุด 2 ใช้โจทย์ฝึกที่เรียบเรียงขึ้น เฉลยแสดงทั้งรอยคำตอบในสำเนาและผลตรวจตามสไลด์เมื่อมีข้อมูลรองรับ
 
+Part III ใช้ข้อเขียนร่วมกันทั้งสองชุด ข้อ 1 เป็น Resource Allocation Graph สามเคสจาก `OS_Final.pdf` หน้า 43 ข้อ 2 เป็น Dining Philosophers ห้าคน วางส้อมเพิ่ม `f5` กลางโต๊ะตามข้อมูลหลังสอบและใช้โครงโค้ดจาก Lecture 10 เฉลยมีกราฟทั้งสามเคสและตัวอย่างโค้ดใช้ส้อมกลาง
+
 ## ไฟล์ PDF
 
 - `output/pdf/CPE333_Mock_Final_Exam_v1.pdf` — ข้อสอบชุด v1
 - `output/pdf/CPE333_Mock_Final_Exam_v1_Solutions.pdf` — เฉลย คำอธิบาย และโค้ด Part III v1
 - `output/pdf/CPE333_Mock_Final_Exam_v2.pdf` — ข้อสอบชุด v2
 - `output/pdf/CPE333_Mock_Final_Exam_v2_Solutions.pdf` — เฉลย คำอธิบาย และโค้ด Part III v2
-- `output/pdf/CPE333_Past_Exam_31_MCQ_Reference.pdf` — ข้อสอบเก่า 31 ข้อตามข้อความในสำเนาต้นทาง พร้อมข้อสังเกตและแหล่งที่มา
-- `output/pdf/CPE333_Final_Coding_Preparation.pdf` — แนวเพิ่ม P5 และตัวอย่างใช้ Room Semaphore
-- `output/pdf/CPE333_Final_Written_Practice.pdf` — แนวข้อเขียนล้วน Lecture 7–10 จำนวน 6 ข้อ มีโจทย์ภาษาอังกฤษ โค้ดตั้งต้น เฉลยไทยพร้อม trace และโค้ด C ฉบับเต็ม
-- `output/pdf/CPE333_Final_Pocket_Coding_Compact_Corner.pdf` — โค้ดทบทวนข้อเขียนสองขนาดบน A4 หน้าหลัง กรอบเล็ก 5.4 × 7.56 ซม. และสำเนาขยายสีเข้ม 13.5 × 18.9 ซม. มีแนวเพิ่ม P5, TAS, Bounded Buffer, Mutex A/B, Condition Variables และ Pthreads
 
 ## ต้นฉบับและตรวจทาน
 
 - LaTeX อยู่ใน `source/`; วิธีคอมไพล์อยู่ใน `source/README.md`
 - [Source Map และบันทึกตรวจทาน](Source_Map_and_QA.md) ระบุแหล่งที่มา การปรับคำถาม คำตอบ และผลตรวจขอบเขต Lecture 7–12
-- [แพ็กเกจฉบับพกพา](CPE333_Final_Mock_Exam.zip) รวม PDF, LaTeX, ฟอนต์, โลโก้ และเอกสารประกอบ โดยไม่รวมไฟล์ build ชั่วคราวหรือเอกสารข้อสอบต้นฉบับ
+- [แพ็กเกจข้อสอบ](CPE333_Final_Mock_Exam.zip) รวมข้อสอบและเฉลยทั้งสองชุด พร้อม LaTeX ฟอนต์ โลโก้ และเอกสารแหล่งอ้างอิงของ mock
 
 สร้าง PDF จากโฟลเดอร์ `source/` ด้วย `./build.sh all` หลังติดตั้ง XeLaTeX และแพ็กเกจตาม README ในโฟลเดอร์นั้น.
-
-แนวข้อเขียนแยกมีโจทย์เพิ่ม P5, แก้ Software Lock ด้วย TAS, จัดลำดับ Semaphore, Pthreads, Condition Variables และ Mutex A/B. ใช้ `./build.sh written` สร้างเล่มนี้ และ `./build.sh pocket` สร้างการ์ดโค้ด. พิมพ์บน A4 แนวตั้ง ขนาดจริง 100% แบบสองหน้า พลิกขอบยาว เพื่อให้กรอบทั้งสองขนาดตรงกัน.

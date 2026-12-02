@@ -1,0 +1,89 @@
+\sectiontitle{Part III: Written Questions (2 questions)}
+\begingroup
+\small
+\lstset{basicstyle=\codefont\fontsize{8.8}{9.5}\selectfont,
+  breaklines=false,aboveskip=0pt,belowskip=0pt}
+\begin{questions}
+\setcounter{question}{46}
+\renewcommand{\thequestion}{\number\numexpr\value{question}-46\relax}
+
+\question There are three resource types, R, S, and T, each with a single instance and there are 2 processes P1 and P2. Use resource-allocation graphs to model the following situations. In each case, \textbf{determine} if there is a deadlock. You need \textbf{only show the final resource allocation graph for each case} in your answer.\par
+
+\par\smallskip
+\begingroup
+\setlength{\tabcolsep}{7pt}
+\renewcommand{\arraystretch}{1.05}
+\noindent\begin{tabular}{@{}lll@{}}
+\multicolumn{1}{@{}c}{\underline{Case 1}} &
+\multicolumn{1}{c}{\underline{Case 2}} &
+\multicolumn{1}{c@{}}{\underline{Case 3}} \\
+P1 requests R & P1 requests R & P1 requests R \\
+P2 requests T & P2 requests T & P2 requests T \\
+P1 requests S & P1 requests S & P1 requests S \\
+P2 requests S & P2 requests S & P2 requests S \\
+P1 releases R & P2 requests R & P1 requests T \\
+P1 releases S & P1 releases R & \\
+              & P1 releases S &
+\end{tabular}\par
+\endgroup
+
+\newpage
+\noindent\sectiontitle{Question 1: Answer and Working Space}
+\null\vfill
+\newpage
+
+\question The Dining Philosophers\par\smallskip
+Five philosophers P0–P4 share forks f0–f4 around the table. A sixth fork, f5, is added at the center of the table. All five philosophers may use it. Each philosopher needs two forks to eat, and each fork is represented by a binary semaphore initially set to 1.\par\smallskip
+Modify the given code so that the five philosophers can use f5 without deadlock. State when a philosopher may use f5, and show any changes to initialization, acquisition, release and the loop. Explain why your solution prevents deadlock and whether it guarantees starvation freedom.\par\medskip
+
+\noindent
+\begin{minipage}[c]{.54\linewidth}
+\begin{lstlisting}
+sem_t forks[5];
+
+int left(int p)  { return p; }
+int right(int p) { return (p + 1) % 5; }
+
+void getforks(int p) {
+    sem_wait(&forks[left(p)]);
+    sem_wait(&forks[right(p)]);
+}
+
+void putforks(int p) {
+    sem_post(&forks[left(p)]);
+    sem_post(&forks[right(p)]);
+}
+
+void philosopher(int p) {
+    while (1) {
+        think();
+        getforks(p);
+        eat();
+        putforks(p);
+    }
+}
+\end{lstlisting}
+\end{minipage}\hfill
+\begin{minipage}[c]{.43\linewidth}
+\centering
+\begin{tikzpicture}[
+  person/.style={draw, circle, fill=black!17, minimum size=8.4mm, inner sep=0pt},
+  fork/.style={draw, rectangle, minimum size=4.2mm, inner sep=0pt},
+  font=\small]
+  \foreach \seatno/\seatangle in {0/0,1/72,2/144,3/216,4/288} {
+    \node[person] at (\seatangle:2.45) {P\seatno};
+  }
+  \foreach \forkno/\forkangle in {0/324,1/36,2/108,3/180,4/252} {
+    \node[fork] at (\forkangle:2.45) {f\forkno};
+  }
+  \node[fork] at (0,0) {f5};
+\end{tikzpicture}
+\end{minipage}\par\medskip
+
+\noindent\textit{Assume semaphore operations succeed when the fork is available, a philosopher finishes eating in finite time, and a runnable fork holder eventually runs. If you use \texttt{sem\_trywait()}, it acquires a free fork or fails immediately when the fork is unavailable.}\par
+
+\newpage
+\noindent\sectiontitle{Question 2: Answer and Working Space}
+\null\vfill
+\end{questions}
+\endgroup
