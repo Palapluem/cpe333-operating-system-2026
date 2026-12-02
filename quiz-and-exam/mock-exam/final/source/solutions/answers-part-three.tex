@@ -1,5 +1,7 @@
 \sectiontitle{Part III: Written Questions (20 points)}
 \begingroup
+\edef\partthreevariant{\examvariant}
+\def\centerforkvariant{v1}
 \small
 \tikzset{
   rag process/.style={draw,circle,fill=black!9,minimum size=7mm,inner sep=0pt},
@@ -20,8 +22,20 @@
 
 \begin{enumerate}[leftmargin=*,itemsep=1em]
 \item \textbf{Resource Allocation Graph}\par
-ให้ลูกศรเส้นทึบชี้จากทรัพยากรไปยัง process ที่ถืออยู่ และให้ลูกศรเส้นประชี้จาก process ไปยังทรัพยากรที่กำลังรอ แต่ละทรัพยากรมีหนึ่ง instance ตามจุดในกล่อง เมื่อทรัพยากรถูกคืน ให้จัดสรรต่อให้ผู้รอเพียงคนเดียวตามรายการเหตุการณ์ของโจทย์\par\medskip
+ลูกศรทึบ \(R\to P1\) หมายถึง P1 ถือ R ส่วนลูกศรประ \(P2\to S\) หมายถึง P2 กำลังขอ S จุดในกล่องแทนทรัพยากรหนึ่ง instance เมื่อทรัพยากรถูกคืนจากผู้ถือและมีผู้รอหนึ่งคน ให้เปลี่ยนลูกศรคำขอเป็นลูกศรจัดสรรให้ผู้รอคนนั้น\par\medskip
 
+\textbf{สี่เหตุการณ์แรกที่เหมือนกัน}\par\smallskip
+{\renewcommand{\arraystretch}{1.13}
+\begin{tabular}{@{}rll@{}}
+\textbf{ลำดับ} & \textbf{เหตุการณ์} & \textbf{สิ่งที่เพิ่มในกราฟ} \\
+1 & P1 ขอ R & \(R\to P1\) เพราะ R ว่าง \\
+2 & P2 ขอ T & \(T\to P2\) เพราะ T ว่าง \\
+3 & P1 ขอ S & \(S\to P1\) เพราะ S ว่าง \\
+4 & P2 ขอ S & \(P2\to S\) เพราะ P1 ยังถือ S \\
+\end{tabular}\par}
+\medskip
+
+\textbf{กราฟสุดท้าย}\par\medskip
 \noindent
 \begin{minipage}[t]{.32\linewidth}
 \centering
@@ -56,18 +70,41 @@ Deadlock
 \end{minipage}\par\medskip
 
 \begin{itemize}[leftmargin=1.5em,itemsep=4pt]
-\item \textbf{Case 1.} P1 คืน R และ S. R ว่าง ส่วน S จัดให้ P2 ที่ขอไว้. P2 จึงถือ S และ T ในกราฟสุดท้าย.
-\item \textbf{Case 2.} P2 ขอทั้ง S และ R. เมื่อ P1 คืนทั้งสองตัว P2 ได้ R และ S เพิ่มจาก T ที่ถืออยู่. กราฟสุดท้ายไม่มีวงรอ.
-\item \textbf{Case 3.} P1 ถือ R กับ S และรอ T. P2 ถือ T และรอ S. วงรอคือ \(P1\to T\to P2\to S\to P1\). ทรัพยากรในวงมีอย่างละหนึ่ง instance จึงเกิด deadlock.
+\item \textbf{Case 1.} เมื่อ P1 คืน R ให้ลบ \(R\to P1\) และปล่อย R ว่าง เมื่อคืน S ให้แทน \(S\to P1\) และ \(P2\to S\) ด้วย \(S\to P2\) สุดท้าย P2 ถือ S กับ T โดยไม่มีคำขอค้าง จึงไม่เกิด deadlock
+\item \textbf{Case 2.} เพิ่ม \(P2\to R\) ตามลำดับเหตุการณ์ เมื่อ P1 คืน R และ S ให้ลบลูกศรจัดสรรเดิมและเปลี่ยนคำขอทั้งสองเป็น \(R\to P2\) กับ \(S\to P2\) สุดท้าย P2 ถือ R, S และ T โดยไม่มีคำขอค้าง จึงไม่เกิด deadlock
+\item \textbf{Case 3.} เพิ่ม \(P1\to T\) เพราะ P2 ถือ T อยู่ แล้วไล่วงรอ \(P1\to T\to P2\to S\to P1\) ทั้ง T และ S มีอย่างละหนึ่ง instance และผู้ถือทั้งสองกำลังรอกัน จึงเกิด deadlock
 \end{itemize}
 \textit{Source:} \texttt{OS\_Final.pdf}, PDF p.~43, printed question 3.\par
 
 \newpage
 \item \textbf{The Dining Philosophers}\par
-\textbf{กติกาที่ใช้ในเฉลย.} หยิบส้อมซ้ายก่อน แล้วลองหยิบส้อมขวาแบบไม่รอ ถ้าส้อมขวาไม่ว่าง ให้รอส้อมกลาง f5 แทน เก็บหมายเลขส้อมที่หยิบเป็นอันที่สองเพื่อคืนให้ถูกอัน\par\smallskip
 
 \lstset{basicstyle=\codefont\fontsize{9}{9.5}\selectfont,
   breaklines=false,aboveskip=3pt,belowskip=3pt}
+\ifx\partthreevariant\centerforkvariant
+\textbf{เพิ่มส้อม f5 กลางโต๊ะ}\par\smallskip
+วงเดิมยังมีห้าคน ดังนั้นส้อมซ้ายของ \(P_p\) คือ \(f_p\) และส้อมขวาคือ \(f_{(p+1)\bmod 5}\) ค่า modulo จึงยังเป็น 5 ส่วนแถว semaphore ต้องมีหกช่องสำหรับ f0 ถึง f5 และเริ่มทุกช่องที่ 1\par\medskip
+
+\textbf{ลำดับการหยิบและคืนส้อม}
+\begin{enumerate}[leftmargin=1.7em,itemsep=3pt]
+\item รอส้อมซ้ายด้วย \texttt{sem\_wait()} แล้วลองหยิบส้อมขวาด้วย \texttt{sem\_trywait()} การลองหยิบจะคืนผลทันที
+\item ถ้าหยิบส้อมขวาได้ ให้บันทึกส้อมขวาเป็นอันที่สอง ถ้าส้อมขวาไม่ว่าง ให้รอ f5 แล้วบันทึก f5 เป็นอันที่สอง
+\item เมื่อกินเสร็จ ให้คืนส้อมอันที่สองที่ได้จริงกับส้อมซ้าย โดยส่งหมายเลขจาก \texttt{getforks()} ไปถึง \texttt{putforks()}
+\end{enumerate}
+
+\textbf{ลองไล่กรณีที่โค้ดเดิมค้าง}\par
+สมมติ P0 ถึง P4 หยิบส้อมซ้าย f0 ถึง f4 ได้พร้อมกัน โค้ดเดิมจะรอส้อมขวาที่เพื่อนถืออยู่จนครบวง สำหรับโค้ดใหม่ สมมติว่า P4 ลอง f0 แล้วไม่สำเร็จและหยิบ f5 ได้ก่อน P4 ถือ f4 กับ f5 จึงกินและคืนส้อมทั้งคู่ได้ ถ้าคนอื่นรอ f5 อยู่ f5 ก็พร้อมให้ผู้รอหยิบต่อ\par\medskip
+
+\textbf{เหตุผลที่ไม่มี deadlock}\par
+คนที่รอส้อมซ้ายยังไม่ได้ถือส้อม คนที่ถือส้อมซ้ายแล้วต้องรอต่อจะรอได้เฉพาะ f5 เพราะการลองหยิบส้อมขวาไม่บล็อก ส่วนคนที่ถือ f5 มีส้อมครบสองอันแล้วจึงกินเสร็จและคืนส้อมได้ ภายใต้สมมติฐานของโจทย์ ไม่มีผู้ถือ f5 ที่รอส้อมอื่นมาปิดวง จึงตัด circular wait ได้\par\medskip
+
+\textbf{Starvation}\par
+คนที่รอ f5 อาจถูกแซงซ้ำ ๆ หาก semaphore ไม่จัดคิวแบบยุติธรรม จึงยังรับประกันไม่ได้ว่าทุกคนจะได้กิน\par\smallskip
+\textit{Source:} Lecture 10, PDF pp.~16–17, และข้อมูลโจทย์เพิ่มส้อมกลางหลังสอบ\par
+
+\newpage
+\textbf{โค้ดคำตอบ: ส้อมกลาง f5}\par\smallskip
+เรียก \texttt{init\_forks()} ก่อนเริ่มเธรดของ P0 ถึง P4 จำนวนคนยังคงเป็นห้า และลูปเก็บหมายเลขส้อมอันที่สองไว้จนถึงตอนคืนส้อม\par\smallskip
 \begin{lstlisting}
 #include <semaphore.h>
 enum { PHILOSOPHERS = 5, CENTER = 5, FORK_COUNT = 6 };
@@ -104,8 +141,87 @@ void philosopher(int p) {
 }
 \end{lstlisting}
 
-\textbf{ทำไมวงรอเดิมหายไป.} คนที่รอส้อมซ้ายยังไม่ได้ถือส้อม ส่วนคนที่ถือส้อมซ้ายจะรอต่อได้แค่ f5 เพราะลองส้อมขวาแบบไม่บล็อก คนที่ถือ f5 มีส้อมครบสองอันแล้วและไปกินได้ จึงไม่มีการรอส้อมอันอื่นต่อจาก f5 ให้ปิดเป็นวง หาก semaphore ไม่มีหลักประกันความยุติธรรม คนที่ถูกแซงซ้ำยังอาจเกิด starvation ได้\par\smallskip
-\textbf{ตรวจตอนคืนส้อม.} สำหรับ P4 ส้อมขวายังเป็น f0 เพราะวงมีห้าคน ถ้า f0 ไม่ว่างแล้วได้ f5 ให้คืน f5 กับ f4 คนขับโปรแกรมยังสร้าง thread ห้าตัว และเรียก \texttt{init\_forks()} หนึ่งครั้งก่อนเริ่ม\par
-\textit{Source:} Lecture 10, PDF pp.~16–17, and the description of the center fork after the exam.\par
+\textbf{ตรวจตอนคืนส้อม}\par
+ถ้า P4 หยิบ f0 ได้ \texttt{second} จะเป็น 0 และจะคืน f0 กับ f4 ถ้า P4 ได้ f5 แทน \texttt{second} จะเป็น 5 และจะคืน f5 กับ f4 ค่า semaphore ของ f0 จึงไม่เปลี่ยนในกรณีหลัง\par
+\else
+\textbf{เพิ่มนักปรัชญา P5 กลางโต๊ะ}\par\smallskip
+ตามรูป P5 แชร์ f5 กับ P4 และแชร์ f0 กับ P0 ดังนั้นลำดับการแชร์ส้อมคือ P0, P1, P2, P3, P4, P5 แล้ววนกลับ P0 ใช้ \texttt{left(p) = p} เหมือนเดิมและเปลี่ยนส้อมขวาเป็น \texttt{(p + 1) \% 6} ส้อมขวาของ P4 จึงเปลี่ยนเป็น f5 และส้อมขวาของ P5 วนกลับมาที่ f0 จัด semaphore ให้ครบหกตัว เริ่มที่ 1 ทุกตัว และเริ่มคนรหัส 0 ถึง 5\par\medskip
+
+\textbf{ลำดับการหยิบหลังแก้โค้ด}\par\smallskip
+{\renewcommand{\arraystretch}{1.13}
+\begin{tabular}{@{}lllll@{}}
+\textbf{คน} & \textbf{ส้อมซ้าย} & \textbf{ส้อมขวา} & \textbf{หยิบก่อน} & \textbf{หยิบทีหลัง} \\
+P0 & f0 & f1 & f0 & f1 \\
+P1 & f1 & f2 & f1 & f2 \\
+P2 & f2 & f3 & f2 & f3 \\
+P3 & f3 & f4 & f3 & f4 \\
+P4 & f4 & f5 & f4 & f5 \\
+P5 & f5 & f0 & f0 & f5 \\
+\end{tabular}\par}
+\medskip
+
+\textbf{ทำไมต้องสลับลำดับของ P5}\par
+ถ้าเพิ่มจำนวนเป็นหกแล้วให้ทุกคนหยิบซ้ายก่อน ทุกคนอาจถือ f0 ถึง f5 คนละอัน แล้ว P0 รอ f1, P1 รอ f2 ต่อไปจน P5 รอ f0 เกิด circular wait วิธีในตารางให้ P5 หยิบขวา f0 ก่อนซ้าย f5 ทำให้ทุกคนหยิบจากหมายเลขน้อยไปมาก ถ้ามีวงรอ หมายเลขส้อมต้องเพิ่มขึ้นตลอดทางและวนกลับไปยังหมายเลขเดิมพร้อมกัน ซึ่งเป็นไปไม่ได้\par\medskip
+
+\textbf{การคืนส้อมและ starvation}\par
+\texttt{putforks()} ยังคืนส้อมซ้ายและขวาตามคู่เดิมของแต่ละคน เพราะการสลับเปลี่ยนเฉพาะลำดับการหยิบ ตัวอย่างเช่น P5 คืน f5 และ f0 ถ้า semaphore ไม่รับประกันคิวแบบยุติธรรม P5 อาจรอ f0 นานเพราะคนอื่นได้ก่อนซ้ำ ๆ จึงยังรับประกัน starvation freedom ไม่ได้\par\smallskip
+\textit{Source:} \texttt{Practice-final.pdf}, PDF p.~1, และ Lecture 10, PDF pp.~16–18\par
+
+\newpage
+\textbf{โค้ดคำตอบ: เพิ่ม P5}\par\smallskip
+ลูป \texttt{think()}, หยิบส้อม, \texttt{eat()} และคืนส้อมยังทำงานตามลำดับเดิม ตัวอย่างเริ่มเธรดหกตัวหลังเตรียม semaphore โดยใช้ \texttt{think()} และ \texttt{eat()} จากโค้ดเดิม\par\smallskip
+\begin{lstlisting}
+#include <pthread.h>
+#include <semaphore.h>
+enum { PHILOSOPHERS = 6 };
+sem_t forks[PHILOSOPHERS];
+void think(void);
+void eat(void);
+
+void init_forks(void) {
+    for (int f = 0; f < PHILOSOPHERS; ++f)
+        sem_init(&forks[f], 0, 1);
+}
+int left(int p)  { return p; }
+int right(int p) { return (p + 1) % PHILOSOPHERS; }
+
+void getforks(int p) {
+    int first = left(p);
+    int second = right(p);
+    if (p == PHILOSOPHERS - 1) {
+        first = right(p);
+        second = left(p);
+    }
+    sem_wait(&forks[first]);
+    sem_wait(&forks[second]);
+}
+void putforks(int p) {
+    sem_post(&forks[left(p)]);
+    sem_post(&forks[right(p)]);
+}
+void *philosopher(void *arg) {
+    int p = *(const int *)arg;
+    while (1) {
+        think();
+        getforks(p);
+        eat();
+        putforks(p);
+    }
+}
+
+int main(void) {
+    pthread_t threads[PHILOSOPHERS];
+    int ids[PHILOSOPHERS];
+    init_forks();
+    for (int p = 0; p < PHILOSOPHERS; ++p) {
+        ids[p] = p;
+        pthread_create(&threads[p], NULL, philosopher, &ids[p]);
+    }
+    for (int p = 0; p < PHILOSOPHERS; ++p)
+        pthread_join(threads[p], NULL);
+    return 0;
+}
+\end{lstlisting}
+\fi
 \end{enumerate}
 \endgroup

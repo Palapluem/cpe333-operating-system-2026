@@ -1,5 +1,7 @@
 \sectiontitle{Part III: Written Questions (2 questions)}
 \begingroup
+\edef\partthreevariant{\examvariant}
+\def\centerforkvariant{v1}
 \small
 \lstset{basicstyle=\codefont\fontsize{8.8}{9.5}\selectfont,
   breaklines=false,aboveskip=0pt,belowskip=0pt}
@@ -33,8 +35,19 @@ P1 releases S & P1 releases R & \\
 \newpage
 
 \question The Dining Philosophers\par\smallskip
-Five philosophers P0–P4 share forks f0–f4 around the table. A sixth fork, f5, is added at the center of the table. All five philosophers may use it. Each philosopher needs two forks to eat, and each fork is represented by a binary semaphore initially set to 1.\par\smallskip
-Modify the given code so that the five philosophers can use f5 without deadlock. State when a philosopher may use f5, and show any changes to initialization, acquisition, release and the loop. Explain why your solution prevents deadlock and whether it guarantees starvation freedom.\par\medskip
+Five philosophers P0–P4 share forks f0–f4 around the table.
+\ifx\partthreevariant\centerforkvariant
+\textbf{A sixth fork, f5, is added at the center of the table.} All five philosophers may use it.
+\else
+\textbf{A sixth philosopher, P5, joins at the center of the table.} P4 and P5 share the new fork f5, and P5 and P0 share f0. The other fork pairs stay as shown.
+\fi
+Each philosopher needs two forks to eat, and each fork is represented by a binary semaphore initially set to 1.\par\smallskip
+\ifx\partthreevariant\centerforkvariant
+Modify the given code so that the five philosophers can use f5 \textbf{without deadlock}. State when a philosopher may use f5, and show any changes to initialization, acquisition, release and the loop. Explain why your solution prevents deadlock and whether it guarantees starvation freedom.
+\else
+How should the given code change to support \textbf{six philosophers without deadlock}? Show which parts of the code change and give the \textbf{fork acquisition order} for P0–P5. Explain why your changes prevent deadlock and whether they guarantee starvation freedom.
+\fi
+\par\medskip
 
 \noindent
 \begin{minipage}[c]{.54\linewidth}
@@ -70,17 +83,29 @@ void philosopher(int p) {
   person/.style={draw, circle, fill=black!17, minimum size=8.4mm, inner sep=0pt},
   fork/.style={draw, rectangle, minimum size=4.2mm, inner sep=0pt},
   font=\small]
+  \ifx\partthreevariant\centerforkvariant
+    \node[fork] at (324:2.45) {f0};
+    \node[fork,minimum size=12mm,line width=.55pt,font=\normalsize] at (0,0) {f5};
+  \else
+    \draw[black!55] (288:2.45) -- (0,0) -- (0:2.45);
+    \node[person,minimum size=9.2mm,line width=.55pt] at (0,0) {P5};
+    \node[fork,fill=white] at (0:1.225) {f0};
+    \node[fork,fill=white] at (288:1.225) {f5};
+  \fi
   \foreach \seatno/\seatangle in {0/0,1/72,2/144,3/216,4/288} {
     \node[person] at (\seatangle:2.45) {P\seatno};
   }
-  \foreach \forkno/\forkangle in {0/324,1/36,2/108,3/180,4/252} {
+  \foreach \forkno/\forkangle in {1/36,2/108,3/180,4/252} {
     \node[fork] at (\forkangle:2.45) {f\forkno};
   }
-  \node[fork,minimum size=12mm,line width=.55pt,font=\normalsize] at (0,0) {f5};
 \end{tikzpicture}
 \end{minipage}\par\medskip
 
-\noindent\textit{Assume semaphore operations succeed when the fork is available, a philosopher finishes eating in finite time, and a runnable fork holder eventually runs. If you use \texttt{sem\_trywait()}, it acquires a free fork or fails immediately when the fork is unavailable.}\par
+\noindent\textit{Assume semaphore operations succeed when the fork is available, a philosopher finishes eating in finite time, and a runnable fork holder eventually runs.%
+\ifx\partthreevariant\centerforkvariant
+\space If you use \texttt{sem\_trywait()}, it acquires a free fork or fails immediately when the fork is unavailable.%
+\fi
+}\par
 
 \newpage
 \noindent\sectiontitle{Question 2: Answer and Working Space}

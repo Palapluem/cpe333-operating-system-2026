@@ -13,7 +13,7 @@ Part I ชุด 1 เรียงตามภาพ `bb os.pdf` และแก
 | ข้อสอบ | `chapters/questions-v1.tex` | `chapters/questions-v2.tex` |
 | เฉลย | `solutions/answers-v1.tex` | `solutions/answers-v2.tex` |
 
-ข้อเขียนร่วมอยู่ใน `chapters/part-three.tex` และเฉลยอยู่ใน `solutions/answers-part-three.tex` ภาพโต๊ะ Dining และกราฟ RAG วาดด้วย TikZ ในต้นฉบับทั้งสองไฟล์
+โจทย์ข้อเขียนอยู่ใน `chapters/part-three.tex` และเฉลยอยู่ใน `solutions/answers-part-three.tex` ทั้งสองชุดใช้โจทย์ RAG สามเคสร่วมกัน ส่วน Dining Philosophers เลือกโจทย์และเฉลยตามชุด v1 หรือ v2 ภาพโต๊ะและกราฟวาดด้วย TikZ
 
 ปกอยู่ใน `frontmatter/cover.tex` และคงโครงจากแม่แบบกลางภาค. เนื้อหาข้อสอบและเฉลยใช้ `shared-layout.tex`; `main.tex` รวมปกกับเนื้อหา. วันสอบ 2 ธันวาคม 2569 เวลา 13.00–16.00 น. ตามข้อมูลที่ผู้ใช้แจ้ง.
 
