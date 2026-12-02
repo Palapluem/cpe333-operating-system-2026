@@ -91,25 +91,25 @@
 
 ### V1 Part II — Short Answer
 
-คำถามเรียบเรียงเพื่อฝึกจากสไลด์ Lecture 7–12 ตามแนวข้อสอบเก่า ข้อละ 1 คะแนน โดยเว้นพื้นที่ตอบใต้โจทย์หนึ่งบรรทัด คำตอบตัวอย่างสำหรับข้อ Give two แสดงครบสองรายการ
+ข้อละ 1 คะแนน ให้ตอบชื่อหรือชื่อย่อของคำศัพท์ เทคนิค หรือวิธีที่โจทย์บรรยาย
 
-| ข้อ | คำตอบตัวอย่าง | แหล่งเนื้อหา (เลขหน้า PDF) |
+| ข้อ | คำตอบ | แหล่งเนื้อหา (เลขหน้า PDF) |
 |---:|---|---|
-| 1 | พื้นที่ที่อยู่ (address space) เดียวกัน | Lecture 7, PDF pp. 5–6. |
-| 2 | `pthread_join()` | Lecture 7, PDF p. 22. |
-| 3 | ลำดับหรือจังหวะการทำงานสลับกันของ threads | Lecture 7, PDF pp. 12–15. |
-| 4 | Test-and-Set และ Compare-and-Swap | Lecture 8, PDF p. 12. |
-| 5 | Bounded waiting หรือการจำกัดจำนวนครั้งที่ถูกแซง | Lecture 8, PDF p. 4. |
-| 6 | Mutex ที่ผูกกับ condition variable | Lecture 9, PDF pp. 8–9. |
-| 7 | เพิ่มค่า semaphore หนึ่งหน่วย | Lecture 9, PDF pp. 25–26. |
-| 8 | `empty` | Lecture 9, PDF pp. 29–30. |
-| 9 | ถือทรัพยากรอยู่ขณะรอทรัพยากรอื่น | Lecture 10, PDF p. 5. |
-| 10 | ลำดับที่แต่ละ process รับทรัพยากรที่ยังต้องการ จบงาน และคืนทรัพยากรได้ | Lecture 10, PDF pp. 22–25. |
-| 11 | Circular wait หรือการรอเป็นวงจร | Lecture 10, PDF p. 15. |
-| 12 | Direct Memory Access หรือการเข้าถึงหน่วยความจำโดยตรง | Lecture 11, PDF p. 22. |
-| 13 | ส่ง interrupt ไปยัง CPU | Lecture 11, PDF pp. 14–18. |
-| 14 | หมายเลข inode ของไฟล์ | Lecture 12, PDF p. 16. |
-| 15 | Contiguous allocation และ linked allocation (รับ indexed allocation ได้เช่นกัน) | Lecture 12, PDF p. 20. |
+| 1 | `pthread_join()` | Lecture 7, PDF p. 22. |
+| 2 | Race condition | Lecture 7, PDF pp. 13–15. |
+| 3 | Test-and-Set (TAS) | Lecture 8, PDF pp. 12–14. |
+| 4 | Spin lock | Lecture 8, PDF pp. 14–15. |
+| 5 | Condition variable | Lecture 9, PDF pp. 6–9. |
+| 6 | Counting semaphore | Lecture 9, PDF pp. 25–27. |
+| 7 | Deadlock avoidance | Lecture 10, PDF pp. 22–25. |
+| 8 | Banker's algorithm | Lecture 10, PDF pp. 22–25. |
+| 9 | Circular wait | Lecture 10, PDF p. 15. |
+| 10 | Polling | Lecture 11, PDF pp. 14–16. |
+| 11 | Direct Memory Access (DMA) | Lecture 11, PDF pp. 22–23. |
+| 12 | Shortest Seek Time First (SSTF) | Lecture 11, PDF p. 34. |
+| 13 | Inode | Lecture 12, PDF pp. 16–17. |
+| 14 | Contiguous allocation | Lecture 12, PDF pp. 20–21. |
+| 15 | RAID 0+1 (RAID 01) | Lecture 12, PDF p. 32 (slide 34). |
 
 ### V2 Part I — ฉบับดัดแปลง
 
@@ -151,25 +151,25 @@
 
 ### V2 Part II — Short Answer
 
-คำถามเรียบเรียงเพื่อฝึกจากสไลด์ Lecture 7–12 ตามแนวข้อสอบเก่า ข้อละ 1 คะแนน โดยเว้นพื้นที่ตอบใต้โจทย์หนึ่งบรรทัด คำตอบตัวอย่างสำหรับข้อ Give two แสดงครบสองรายการ
+ข้อละ 1 คะแนน ให้ตอบชื่อหรือชื่อย่อของคำศัพท์ เทคนิค หรือวิธีที่โจทย์บรรยาย
 
-| ข้อ | คำตอบตัวอย่าง | แหล่งเนื้อหา (เลขหน้า PDF) |
+| ข้อ | คำตอบ | แหล่งเนื้อหา (เลขหน้า PDF) |
 |---:|---|---|
-| 1 | Registers และ stack ของ thread | Lecture 7, PDF pp. 5–6, 29. |
-| 2 | ผลลัพธ์ขึ้นอยู่กับจังหวะหรือลำดับการทำงานร่วมกันบนข้อมูลที่ใช้ร่วมกัน | Lecture 7, PDF pp. 12–15. |
-| 3 | Atomicity คือทำงานเป็นหน่วยเดียวที่ไม่ถูกแทรกโดยการทำงานที่แข่งขันกัน | Lecture 8, PDF p. 12. |
-| 4 | วนตรวจสอบ lock ซ้ำระหว่างรอโดยใช้เวลา CPU | Lecture 8, PDF pp. 13–14, 23. |
-| 5 | เมื่อส่วนวิกฤตว่างและมีผู้ต้องการเข้า ต้องไม่เลื่อนการเลือกผู้เข้าไปอย่างไม่มีกำหนด | Lecture 8, PDF p. 4. |
-| 6 | ทรัพยากรชนิดเดียวกันที่พร้อมใช้สามหน่วย | Lecture 9, PDF pp. 25–27. |
-| 7 | ปล่อย mutex ขณะรอและจับกลับก่อน wait คืนค่า | Lecture 9, PDF pp. 8–9. |
-| 8 | `pthread_cond_signal()` | Lecture 9, PDF pp. 6–9. |
-| 9 | Circular wait หรือการรอเป็นวงจร | Lecture 10, PDF p. 15. |
-| 10 | ไม่จำเป็น: ไม่มี safe sequence แต่ยังไม่จำเป็นต้องเกิด deadlock | Lecture 10, PDF pp. 22–25. |
-| 11 | ยุติทุก process ที่ deadlock และยุติทีละ process จนวงจรหมดไป | Lecture 10, PDF p. 34. |
-| 12 | Shortest Seek Time First | Lecture 11, PDF p. 34. |
-| 13 | อุปกรณ์ส่ง interrupt ไปยัง CPU | Lecture 11, PDF pp. 14–18. |
-| 14 | File Allocation Table หรือตารางจัดสรรไฟล์ | Lecture 12, PDF p. 23. |
-| 15 | เพิ่มขึ้นหนึ่ง | Lecture 12, PDF p. 14. |
+| 1 | Context switch | Lecture 7, PDF pp. 13–14. |
+| 2 | Critical section | Lecture 7, PDF pp. 15–16. |
+| 3 | Compare-and-Swap (CAS) | Lecture 8, PDF pp. 16–18. |
+| 4 | Ticket lock | Lecture 8, PDF p. 19. |
+| 5 | Binary semaphore | Lecture 9, PDF p. 27. |
+| 6 | `sem_post()` | Lecture 9, PDF pp. 25–26. |
+| 7 | Deadlock prevention | Lecture 10, PDF pp. 12–14. |
+| 8 | Resource preemption | Lecture 10, PDF p. 20. |
+| 9 | Deadlock detection and recovery | Lecture 10, PDF pp. 12, 31. |
+| 10 | Interrupt-driven I/O | Lecture 11, PDF pp. 16–18. |
+| 11 | Memory-mapped I/O (MMIO) | Lecture 11, PDF pp. 11–12. |
+| 12 | C-SCAN (Circular SCAN) | Lecture 11, PDF p. 35. |
+| 13 | Directory entry | Lecture 12, PDF pp. 14, 16. |
+| 14 | Indexed allocation | Lecture 12, PDF pp. 20, 24. |
+| 15 | RAID 1+0 (RAID 10) | Lecture 12, PDF p. 32 (slide 34). |
 
 ### Part III ร่วมของ v1 และ v2
 
@@ -216,3 +216,5 @@
 - เทียบแต่ละแถวของตารางสามเคสกับภาพหน้า 43 แล้วตรวจลูกศรในเฉลยตามเหตุการณ์ เคส 1 และ 2 ไม่มีวงรอ ส่วนเคส 3 มีวง P1 → T → P2 → S → P1.
 - ตรวจโค้ดตั้งต้นและโค้ดเฉลย Dining ด้วย C11 แบบจำลองที่ให้แต่ละคนกินหนึ่งมื้อพบสถานะค้างในโค้ดเดิม และไม่พบสถานะค้างในวิธีใช้ส้อมกลางที่แสดงในเฉลย.
 - ตรวจ PDF ทั้งสองชุด รวมปกได้ 11 หน้าต่อชุด ข้อ 1 อยู่หน้า 8 และข้อ 2 อยู่หน้า 10. เฉลย v1 มี 24 หน้า และ v2 มี 21 หน้า.
+- ตรวจ Short Answer ทั้ง 30 ข้อกับเฉลยในเล่ม ข้อสอบแต่ละชุดมี 15 ข้อที่หน้า 7 และให้ตอบชื่อหรือชื่อย่อข้อเดียว. ข้อ RAID อ้างอิง Lecture 12 หน้า PDF 32 (สไลด์ 34) โดย v1 ถาม stripe ก่อน mirror ส่วน v2 ถาม mirror ก่อน stripe.
+- ตรวจหน้าพิมพ์ทั้งสองชุด ตารางสามเคสของ RAG อยู่กึ่งกลางหน้า 8 และกล่อง f5 ขนาด 12 มม. อยู่กึ่งกลางวง Dining Philosophers หน้า 10.

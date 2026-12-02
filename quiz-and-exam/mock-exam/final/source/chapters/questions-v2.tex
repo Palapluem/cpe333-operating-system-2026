@@ -284,23 +284,23 @@ Which file allocation method requires consecutive disk blocks?
 \end{verticalchoices}\end{minipage}
 \end{questions}\endgroup\newpage
 \sectiontitle{Part II: Short Answer (15 questions)}
-\noindent Answer briefly in the space below each question.\par\smallskip
+\noindent Write only the requested name or abbreviation for each item.\par\smallskip
 \begingroup\small
 \begin{questions}\setcounter{question}{31}\renewcommand{\thequestion}{\number\numexpr\value{question}-31\relax}
-\question Give two items of execution state private to each thread.\par\vspace{0.18in}
-\question What is a race condition?\par\vspace{0.18in}
-\question What property must a hardware lock primitive provide?\par\vspace{0.18in}
-\question What is spin waiting?\par\vspace{0.18in}
-\question What does the critical-section progress requirement mean?\par\vspace{0.18in}
-\question What can a counting semaphore initialized to 3 represent?\par\vspace{0.18in}
-\question What happens to the mutex during a condition-variable wait?\par\vspace{0.18in}
-\question Which POSIX function signals a condition variable to wake one waiter?\par\vspace{0.18in}
-\question Which deadlock condition does resource ordering prevent?\par\vspace{0.18in}
-\question Does an unsafe state necessarily mean deadlock?\par\vspace{0.18in}
-\question Give two process termination approaches for deadlock recovery.\par\vspace{0.18in}
-\question What does SSTF stand for?\par\vspace{0.18in}
-\question How does interrupt-driven I/O notify the CPU?\par\vspace{0.18in}
-\question What does FAT stand for?\par\vspace{0.18in}
-\question What happens to an inode link count when a hard link is added?\par\vspace{0.18in}
+\question What is saving one thread's CPU state and restoring another's called?\par\vspace{0.18in}
+\question What is a code region that accesses shared data and requires mutual exclusion called?\par\vspace{0.18in}
+\question Which atomic instruction writes a new value only if the old value matches an expected value?\par\vspace{0.18in}
+\question Which lock grants access in ticket order using a ticket counter and a turn counter?\par\vspace{0.18in}
+\question What is a semaphore with values limited to 0 and 1 called?\par\vspace{0.18in}
+\question Which POSIX semaphore operation increments the count and can wake a waiting thread?\par\vspace{0.18in}
+\question Which deadlock strategy makes at least one of the four necessary conditions impossible?\par\vspace{0.18in}
+\question What is taking an allocated resource away from its current holder called?\par\vspace{0.18in}
+\question Which deadlock strategy lets deadlocks occur, detects them, then restores progress?\par\vspace{0.18in}
+\question Which I/O technique uses a device interrupt to request service from the CPU?\par\vspace{0.18in}
+\question Which I/O scheme maps device registers into the CPU's regular address space?\par\vspace{0.18in}
+\question Which disk scheduler sweeps to a physical edge and wraps to the other edge without service?\par\vspace{0.18in}
+\question What is a record that maps a filename to its inode number called?\par\vspace{0.18in}
+\question Which file allocation method stores a file's block addresses in a separate index block?\par\vspace{0.18in}
+\question Which RAID level mirrors disks first, then stripes data across the mirrored pairs?\par\vspace{0.18in}
 \end{questions}\endgroup\newpage
 \input{chapters/part-three.tex}

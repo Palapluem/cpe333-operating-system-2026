@@ -598,67 +598,67 @@
 \end{enumerate}
 \endgroup\newpage
 \sectiontitle{Part II: Short Answer}
-\noindent Each item is worth one point. Accept equivalent technical terms where noted.\par\medskip
+\noindent Each item is worth one point. Accept the listed name or an equivalent abbreviation.\par\medskip
 \begin{enumerate}[leftmargin=*,itemsep=0.35em]
-\item \textbf{Question:} What do threads in the same process share?\par
-\textbf{Answer (EN):} address space.\par
-\textbf{คำอธิบาย:} Threads ใน process เดียวกันใช้ virtual address space ร่วมกัน แต่แต่ละ thread มี stack และ register state ของตน\par
-\textit{Source:} Lecture 7, PDF pp. 5–6, 29; related past-exam thread questions in Final\_2014.pdf, PDF p. 1, and OS\_Final.pdf, PDF p. 35.\par\smallskip
-\item \textbf{Question:} Which POSIX function waits for a thread to terminate?\par
-\textbf{Answer (EN):} pthread\_join.\par
-\textbf{คำอธิบาย:} pthread\_join รอ thread ที่ระบุให้สิ้นสุด เป็นฟังก์ชันใน POSIX thread library\par
-\textit{Source:} Lecture 7, PDF p. 22; bb os.pdf, PDF p. 2, Q5.\par\smallskip
-\item \textbf{Question:} What can make a race condition produce different results?\par
-\textbf{Answer (EN):} The interleaving (relative timing or order) of concurrent operations.\par
-\textbf{คำอธิบาย:} เมื่อเข้าถึงข้อมูลร่วมกันโดยไม่มี synchronization ลำดับการทำงานที่สลับกันอาจทำให้ผลลัพธ์ต่างกัน\par
-\textit{Source:} Lecture 7, PDF pp. 12–15; OS\_Final.pdf, PDF p. 35, Part 2-1, Q2.\par\smallskip
-\item \textbf{Question:} Give two atomic hardware instructions used to build locks.\par
-\textbf{Answer (EN):} Test-and-Set; Compare-and-Swap.\par
-\textbf{คำอธิบาย:} ทั้งสองเป็นคำสั่งที่ฮาร์ดแวร์รับประกัน atomicity จึงนำไปใช้สร้าง lock ได้; Fetch-and-Add เป็นอีกคำตอบที่รับได้\par
-\textit{Source:} Lecture 8, PDF p. 12.\par\smallskip
-\item \textbf{Question:} What requirement limits overtaking of a waiting process?\par
-\textbf{Answer (EN):} bounded waiting.\par
-\textbf{คำอธิบาย:} Bounded waiting จำกัดจำนวนครั้งที่ผู้รออาจถูก process อื่นแซงก่อนจะได้เข้า critical section\par
-\textit{Source:} Lecture 8, PDF p. 4; Final\_2014.pdf, PDF p. 2, Section 1, Q1.3.\par\smallskip
-\item \textbf{Question:} What lock does a condition-variable wait release and reacquire?\par
-\textbf{Answer (EN):} mutex.\par
-\textbf{คำอธิบาย:} ผู้เรียกต้องถือ mutex ก่อน wait; wait ปล่อย mutex ขณะรอและจับกลับก่อนคืนค่า\par
-\textit{Source:} Lecture 9, PDF pp. 8–9; Final\_2017.pdf, PDF p. 5, Q3.\par\smallskip
-\item \textbf{Question:} What does semaphore post do when no thread is waiting?\par
-\textbf{Answer (EN):} It increments the semaphore value by one.\par
-\textbf{คำอธิบาย:} เมื่อไม่มี thread รอ post เพิ่มสิทธิ์ที่ใช้ได้หนึ่งหน่วยให้การ wait ครั้งต่อไป\par
-\textit{Source:} Lecture 9, PDF pp. 25–26.\par\smallskip
-\item \textbf{Question:} Which semaphore counts free slots in a bounded buffer?\par
-\textbf{Answer (EN):} empty.\par
-\textbf{คำอธิบาย:} empty นับสิทธิ์ช่องว่าง ผู้ผลิตต้องรอเมื่อไม่มีช่องว่าง\par
-\textit{Source:} Lecture 9, PDF pp. 10–12, 19–22; bb os.pdf, PDF p. 3, Q9.\par\smallskip
-\item \textbf{Question:} What is hold-and-wait?\par
-\textbf{Answer (EN):} Holding a resource while waiting to acquire another.\par
-\textbf{คำอธิบาย:} process ถือทรัพยากรอย่างน้อยหนึ่งรายการขณะรอทรัพยากรเพิ่มเติม\par
-\textit{Source:} Lecture 10, PDF p. 5; bb os.pdf, PDF p. 5, Q16.\par\smallskip
-\item \textbf{Question:} What is a safe sequence?\par
-\textbf{Answer (EN):} An order in which each process can obtain its remaining resources, finish, and release them.\par
-\textbf{คำอธิบาย:} เป็นลำดับที่แต่ละ process ได้ทรัพยากรที่ยังต้องการ จบงาน และคืนทรัพยากรให้ process ถัดไปได้\par
-\textit{Source:} Lecture 10, PDF pp. 22–25; bb os.pdf, PDF p. 7, Q22.\par\smallskip
-\item \textbf{Question:} Which deadlock condition does resource ordering prevent?\par
+\item \textbf{Question:} Which POSIX function waits for a specified thread to terminate?\par
+\textbf{Answer (EN):} \texttt{pthread\_join()}.\par
+\textbf{คำอธิบาย:} รอ thread ที่ระบุจนสิ้นสุด\par
+\textit{Source:} Lecture 7, PDF p. 22.\par\smallskip
+\item \textbf{Question:} What is it called when a result on shared data depends on thread timing?\par
+\textbf{Answer (EN):} Race condition.\par
+\textbf{คำอธิบาย:} การสลับจังหวะเข้าถึงข้อมูลร่วมกันอาจเปลี่ยนผลลัพธ์\par
+\textit{Source:} Lecture 7, PDF pp. 13–15.\par\smallskip
+\item \textbf{Question:} Which atomic instruction sets a lock flag and returns its previous value?\par
+\textbf{Answer (EN):} Test-and-Set (TAS).\par
+\textbf{คำอธิบาย:} อ่านค่าเดิมและตั้ง flag เป็นการกระทำเดียว\par
+\textit{Source:} Lecture 8, PDF pp. 12–14.\par\smallskip
+\item \textbf{Question:} Which type of lock repeatedly checks availability without sleeping?\par
+\textbf{Answer (EN):} Spin lock.\par
+\textbf{คำอธิบาย:} ผู้รอวนตรวจล็อกและใช้เวลา CPU ระหว่างรอ\par
+\textit{Source:} Lecture 8, PDF pp. 14–15.\par\smallskip
+\item \textbf{Question:} Which primitive lets a thread wait for a predicate and release its mutex while waiting?\par
+\textbf{Answer (EN):} Condition variable.\par
+\textbf{คำอธิบาย:} เมื่อตื่นจากการรอ thread จะได้ mutex กลับมาก่อนตรวจ predicate อีกครั้ง\par
+\textit{Source:} Lecture 9, PDF pp. 6–9.\par\smallskip
+\item \textbf{Question:} Which kind of semaphore counts available units of a resource with several instances?\par
+\textbf{Answer (EN):} Counting semaphore.\par
+\textbf{คำอธิบาย:} นับหน่วยทรัพยากรที่พร้อมใช้ได้มากกว่าหนึ่งหน่วย\par
+\textit{Source:} Lecture 9, PDF pp. 25–27.\par\smallskip
+\item \textbf{Question:} Which deadlock strategy rejects requests that would leave the system in an unsafe state?\par
+\textbf{Answer (EN):} Deadlock avoidance.\par
+\textbf{คำอธิบาย:} พิจารณาสถานะหลังจัดสรรก่อนให้ทรัพยากรจริง\par
+\textit{Source:} Lecture 10, PDF pp. 22–25.\par\smallskip
+\item \textbf{Question:} Which avoidance algorithm checks safety using each process's maximum resource demand?\par
+\textbf{Answer (EN):} Banker's algorithm.\par
+\textbf{คำอธิบาย:} ใช้ความต้องการสูงสุดประกอบการหาลำดับที่ทุก process จบได้\par
+\textit{Source:} Lecture 10, PDF pp. 22–25.\par\smallskip
+\item \textbf{Question:} Which deadlock condition does a global resource acquisition order prevent?\par
 \textbf{Answer (EN):} Circular wait.\par
-\textbf{คำอธิบาย:} การกำหนดลำดับทรัพยากรและให้ทุก process ขอไปในทิศทางเดียวกันทำให้เกิดวงจรการรอไม่ได้\par
-\textit{Source:} Lecture 10, PDF p. 15; bb os.pdf, PDF pp. 6–7, Q20.\par\smallskip
-\item \textbf{Question:} What does DMA stand for?\par
-\textbf{Answer (EN):} Direct Memory Access.\par
-\textbf{คำอธิบาย:} DMA ให้ตัวควบคุมถ่ายโอนข้อมูลระหว่างอุปกรณ์กับหน่วยความจำ โดย CPU ยังต้องตั้งค่าและจัดการการทำงาน\par
-\textit{Source:} Lecture 11, PDF pp. 21–23.\par\smallskip
-\item \textbf{Question:} How can a device notify the CPU that I/O is complete?\par
-\textbf{Answer (EN):} interrupt.\par
-\textbf{คำอธิบาย:} อุปกรณ์ส่ง interrupt แจ้ง CPU ให้เรียก handler โดยไม่ต้องตรวจสถานะวนตลอดเวลา\par
-\textit{Source:} Lecture 11, PDF pp. 14–18; bb os.pdf, PDF p. 8, Q26.\par\smallskip
-\item \textbf{Question:} In an inode-based file system, a file name maps to what?\par
-\textbf{Answer (EN):} An inode number.\par
-\textbf{คำอธิบาย:} directory entry จับคู่ชื่อไฟล์กับหมายเลข inode ซึ่งใช้ระบุ metadata ของไฟล์\par
-\textit{Source:} Lecture 12, PDF pp. 16–18, 25.\par\smallskip
-\item \textbf{Question:} Give two file allocation methods.\par
-\textbf{Answer (EN):} Contiguous allocation; linked allocation.\par
-\textbf{คำอธิบาย:} ตอบ indexed allocation แทนวิธีใดวิธีหนึ่งได้ ทั้งสามเป็นวิธีจัดสรรพื้นที่ไฟล์ที่กล่าวในสไลด์\par
-\textit{Source:} Lecture 12, PDF p. 20.\par\smallskip
+\textbf{คำอธิบาย:} ทุก process ขอทรัพยากรตามลำดับเดียวกัน จึงปิดวงรอไม่ได้\par
+\textit{Source:} Lecture 10, PDF p. 15.\par\smallskip
+\item \textbf{Question:} Which I/O technique repeatedly reads a device's status register to check for completion?\par
+\textbf{Answer (EN):} Polling.\par
+\textbf{คำอธิบาย:} CPU ตรวจสถานะอุปกรณ์ซ้ำจนงานเสร็จ\par
+\textit{Source:} Lecture 11, PDF pp. 14–16.\par\smallskip
+\item \textbf{Question:} Which I/O technique transfers data between a device and memory without CPU copying?\par
+\textbf{Answer (EN):} Direct Memory Access (DMA).\par
+\textbf{คำอธิบาย:} CPU ตั้งค่าให้ตัวควบคุมย้ายข้อมูลโดยตรง\par
+\textit{Source:} Lecture 11, PDF pp. 22–23.\par\smallskip
+\item \textbf{Question:} Which disk scheduler serves the pending request with the shortest seek from the current head?\par
+\textbf{Answer (EN):} Shortest Seek Time First (SSTF).\par
+\textbf{คำอธิบาย:} เลือกจากเวลา seek ที่สั้นที่สุดจากตำแหน่งหัวอ่านปัจจุบัน\par
+\textit{Source:} Lecture 11, PDF p. 34.\par\smallskip
+\item \textbf{Question:} What UNIX file record stores metadata and pointers to the file's data blocks?\par
+\textbf{Answer (EN):} Inode.\par
+\textbf{คำอธิบาย:} เก็บข้อมูลเกี่ยวกับไฟล์และตัวชี้ไปยังบล็อกข้อมูล\par
+\textit{Source:} Lecture 12, PDF pp. 16–17.\par\smallskip
+\item \textbf{Question:} Which file allocation method stores each file in consecutive disk blocks?\par
+\textbf{Answer (EN):} Contiguous allocation.\par
+\textbf{คำอธิบาย:} ใช้ชุดบล็อกที่อยู่ติดกันสำหรับข้อมูลของไฟล์\par
+\textit{Source:} Lecture 12, PDF pp. 20–21.\par\smallskip
+\item \textbf{Question:} Which RAID level stripes data first, then mirrors the striped set?\par
+\textbf{Answer (EN):} RAID 0+1 (RAID 01).\par
+\textbf{คำอธิบาย:} สร้างชุด stripe ก่อน แล้วทำสำเนาของชุดนั้น\par
+\textit{Source:} Lecture 12, PDF p. 32 (slide 34).\par\smallskip
 \end{enumerate}\newpage
 \input{solutions/answers-part-three.tex}

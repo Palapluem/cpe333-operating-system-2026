@@ -5,7 +5,7 @@
 Part I ชุด 1 เรียงตามภาพ `bb os.pdf` และแก้คำผิดเฉพาะจุด ส่วนชุด 2 ดัดแปลงจากโจทย์เดิมและใช้เลขข้อเดียวกัน ข้อ 25 ในภาพขาดข้อความตอนท้าย ชุด 1 ใช้ส่วนที่อ่านได้ ชุด 2 ใช้โจทย์ที่เรียบเรียงขึ้น รายการแก้คำผิดและแหล่งที่มาอยู่ใน Source Map
 
 - Part I: 31 Multiple Choice questions, 15 points; responses go on a separate answer sheet.
-- Part II: 15 Short Answer questions, 15 points; write brief answers in the space beneath each question.
+- Part II: 15 Short Answer questions, 15 points. Write only the name or abbreviation requested by each item.
 - Part III: 2 Written Questions, 20 points; each prompt is followed by a blank answer/work page in the booklet.
 
 | เนื้อหา | ชุด v1 | ชุด v2 |

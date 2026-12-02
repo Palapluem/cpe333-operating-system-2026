@@ -284,23 +284,23 @@ Which file allocation method is FAT?
 \end{verticalchoices}\end{minipage}
 \end{questions}\endgroup\newpage
 \sectiontitle{Part II: Short Answer (15 questions)}
-\noindent Answer briefly in the space below each question.\par\smallskip
+\noindent Write only the requested name or abbreviation for each item.\par\smallskip
 \begingroup\small
 \begin{questions}\setcounter{question}{31}\renewcommand{\thequestion}{\number\numexpr\value{question}-31\relax}
-\question What do threads in the same process share?\par\vspace{0.18in}
-\question Which POSIX function waits for a thread to terminate?\par\vspace{0.18in}
-\question What can make a race condition produce different results?\par\vspace{0.18in}
-\question Give two atomic hardware instructions used to build locks.\par\vspace{0.18in}
-\question What requirement limits overtaking of a waiting process?\par\vspace{0.18in}
-\question What lock does a condition-variable wait release and reacquire?\par\vspace{0.18in}
-\question What does semaphore post do when no thread is waiting?\par\vspace{0.18in}
-\question Which semaphore counts free slots in a bounded buffer?\par\vspace{0.18in}
-\question What is hold-and-wait?\par\vspace{0.18in}
-\question What is a safe sequence?\par\vspace{0.18in}
-\question Which deadlock condition does resource ordering prevent?\par\vspace{0.18in}
-\question What does DMA stand for?\par\vspace{0.18in}
-\question How can a device notify the CPU that I/O is complete?\par\vspace{0.18in}
-\question In an inode-based file system, a file name maps to what?\par\vspace{0.18in}
-\question Give two file allocation methods.\par\vspace{0.18in}
+\question Which POSIX function waits for a specified thread to terminate?\par\vspace{0.18in}
+\question What is it called when a result on shared data depends on thread timing?\par\vspace{0.18in}
+\question Which atomic instruction sets a lock flag and returns its previous value?\par\vspace{0.18in}
+\question Which type of lock repeatedly checks availability without sleeping?\par\vspace{0.18in}
+\question Which primitive lets a thread wait for a predicate and release its mutex while waiting?\par\vspace{0.18in}
+\question Which kind of semaphore counts available units of a resource with several instances?\par\vspace{0.18in}
+\question Which deadlock strategy rejects requests that would leave the system in an unsafe state?\par\vspace{0.18in}
+\question Which avoidance algorithm checks safety using each process's maximum resource demand?\par\vspace{0.18in}
+\question Which deadlock condition does a global resource acquisition order prevent?\par\vspace{0.18in}
+\question Which I/O technique repeatedly reads a device's status register to check for completion?\par\vspace{0.18in}
+\question Which I/O technique transfers data between a device and memory without CPU copying?\par\vspace{0.18in}
+\question Which disk scheduler serves the pending request with the shortest seek from the current head?\par\vspace{0.18in}
+\question What UNIX file record stores metadata and pointers to the file's data blocks?\par\vspace{0.18in}
+\question Which file allocation method stores each file in consecutive disk blocks?\par\vspace{0.18in}
+\question Which RAID level stripes data first, then mirrors the striped set?\par\vspace{0.18in}
 \end{questions}\endgroup\newpage
 \input{chapters/part-three.tex}

@@ -562,67 +562,67 @@
 \textit{Source: bb os.pdf, PDF p. 10, Q31; Lecture 12, physical PDF pp. 20, 22–25; Lecture 12, physical PDF p. 21}\par
 \end{enumerate}\newpage
 \sectiontitle{Part II: Short Answer}
-\noindent Each item is worth one point. Accept equivalent technical terms where noted.\par\medskip
+\noindent Each item is worth one point. Accept the listed name or an equivalent abbreviation.\par\medskip
 \begin{enumerate}[leftmargin=*,itemsep=0.35em]
-\item \textbf{Question:} Give two items of execution state private to each thread.\par
-\textbf{Answer (EN):} Registers and stack.\par
-\textbf{คำอธิบาย:} แต่ละ thread มีสถานะการทำงานของตัวเอง เช่น registers และ stack; ยอมรับ program counter เป็นอีกตัวอย่าง โดยไม่นับซ้ำหากถือว่าเป็นส่วนหนึ่งของ register state\par
-\textit{Source:} Lecture 7, PDF pp. 5–6, 29; Final\_2014.pdf, PDF p. 1, Section 1, Q1.1.\par\smallskip
-\item \textbf{Question:} What is a race condition?\par
-\textbf{Answer (EN):} An outcome that depends on the relative timing or order of concurrent operations on shared data.\par
-\textbf{คำอธิบาย:} Race condition เกิดเมื่อผลลัพธ์ขึ้นกับจังหวะหรือลำดับการทำงานร่วมกันบนข้อมูลที่ใช้ร่วมกัน\par
-\textit{Source:} Lecture 7, PDF pp. 12–15; Final\_2017.pdf, PDF p. 4, Q2.\par\smallskip
-\item \textbf{Question:} What property must a hardware lock primitive provide?\par
-\textbf{Answer (EN):} Atomicity: the operation is indivisible with respect to competing operations.\par
-\textbf{คำอธิบาย:} Atomicity ทำให้คำสั่งเป็นหน่วยเดียวเมื่อเทียบกับการทำงานที่แข่งขันกัน เป็นพื้นฐานของคำสั่งอย่าง TAS และ CAS\par
-\textit{Source:} Lecture 8, PDF pp. 11–17; bb os.pdf, PDF p. 2–3, Q6–Q7.\par\smallskip
-\item \textbf{Question:} What is spin waiting?\par
-\textbf{Answer (EN):} Repeatedly checking a lock while waiting, consuming CPU time.\par
-\textbf{คำอธิบาย:} thread วนตรวจ lock ซ้ำระหว่างรอ จึงใช้ CPU cycles ไปด้วย\par
-\textit{Source:} Lecture 8, PDF pp. 23–28; OS\_Final.pdf, PDF p. 35, Part 2-1, Q4.\par\smallskip
-\item \textbf{Question:} What does the critical-section progress requirement mean?\par
-\textbf{Answer (EN):} If the critical section is free and processes wish to enter, the selection cannot be postponed indefinitely.\par
-\textbf{คำอธิบาย:} เมื่อ critical section ว่างและมีผู้ต้องการเข้า การเลือกผู้เข้าไม่ควรถูกเลื่อนออกไปอย่างไม่มีกำหนด\par
-\textit{Source:} Lecture 8, PDF p. 4; Final\_2014.pdf, PDF p. 2, Section 1, Q1.3.\par\smallskip
-\item \textbf{Question:} What can a counting semaphore initialized to 3 represent?\par
-\textbf{Answer (EN):} Three available permits (or instances) of an identical resource.\par
-\textbf{คำอธิบาย:} นับสิทธิ์หรือ instance ของทรัพยากรชนิดเดียวกันที่พร้อมใช้สามหน่วย\par
-\textit{Source:} Lecture 9, PDF pp. 25–27, 30; Final\_2014.pdf, PDF p. 3, Section 1, Q1.8.\par\smallskip
-\item \textbf{Question:} What happens to the mutex during a condition-variable wait?\par
-\textbf{Answer (EN):} It releases the held mutex while waiting and reacquires it before returning.\par
-\textbf{คำอธิบาย:} wait ปล่อย mutex ขณะรอและจับกลับก่อนคืนค่าให้ผู้เรียก\par
-\textit{Source:} Lecture 9, PDF pp. 8–9; Final\_2017.pdf, PDF p. 5, Q3.\par\smallskip
-\item \textbf{Question:} Which POSIX function signals a condition variable to wake one waiter?\par
-\textbf{Answer (EN):} pthread\_cond\_signal().\par
-\textbf{คำอธิบาย:} ฟังก์ชันนี้ส่งสัญญาณปลุก thread ที่รอ condition variable หนึ่งตัว หากมีผู้รอ; เมื่อกลับจาก wait ต้องตรวจ predicate ซ้ำภายใต้ mutex\par
-\textit{Source:} Lecture 9, PDF pp. 6–9; Final\_2016.pdf, PDF p. 2, Q1.6.\par\smallskip
-\item \textbf{Question:} Which deadlock condition does resource ordering prevent?\par
-\textbf{Answer (EN):} Circular wait.\par
-\textbf{คำอธิบาย:} การขอทรัพยากรตามลำดับรวมที่กำหนดทำให้การรอไม่ย้อนกลับมาเป็นวงจร\par
-\textit{Source:} Lecture 10, PDF p. 15; bb os.pdf, PDF pp. 6–7, Q20.\par\smallskip
-\item \textbf{Question:} Does an unsafe state necessarily mean deadlock?\par
-\textbf{Answer (EN):} No.\par
-\textbf{คำอธิบาย:} Unsafe หมายถึงไม่พบ safe sequence ตาม maximum claims ที่กำหนด จึงอาจเกิด deadlock ได้ แต่ยังไม่ได้แปลว่าเกิดขึ้นแล้วหรือจะเกิดแน่นอน\par
-\textit{Source:} Lecture 10, PDF pp. 22–25; bb os.pdf, PDF p. 7, Q22.\par\smallskip
-\item \textbf{Question:} Give two process termination approaches for deadlock recovery.\par
-\textbf{Answer (EN):} Terminate all deadlocked processes; terminate one at a time until the cycle is eliminated.\par
-\textbf{คำอธิบาย:} วิธีแรกหยุดทุก process ที่ติด deadlock ส่วนวิธีที่สองเลือกหยุดทีละ process และตรวจซ้ำจนวงจรหมด\par
-\textit{Source:} Lecture 10, PDF p. 34.\par\smallskip
-\item \textbf{Question:} What does SSTF stand for?\par
-\textbf{Answer (EN):} Shortest Seek Time First.\par
-\textbf{คำอธิบาย:} ตัวจัดตารางเลือกคำขอที่มีระยะ seek จากตำแหน่งหัวอ่านปัจจุบันสั้นที่สุด\par
-\textit{Source:} Lecture 11, PDF p. 34.\par\smallskip
-\item \textbf{Question:} How does interrupt-driven I/O notify the CPU?\par
-\textbf{Answer (EN):} By raising an interrupt.\par
-\textbf{คำอธิบาย:} อุปกรณ์ส่ง interrupt เพื่อแจ้งว่า I/O เสร็จหรือมีเหตุการณ์ที่ CPU ต้องจัดการ\par
-\textit{Source:} Lecture 11, PDF pp. 14–18; bb os.pdf, PDF p. 8, Q26.\par\smallskip
-\item \textbf{Question:} What does FAT stand for?\par
-\textbf{Answer (EN):} File Allocation Table.\par
-\textbf{คำอธิบาย:} FAT ย่อจาก File Allocation Table ใช้ตารางเก็บลิงก์ระหว่างบล็อกของไฟล์\par
-\textit{Source:} Lecture 12, PDF pp. 22–25; bb os.pdf, PDF p. 10, Q31.\par\smallskip
-\item \textbf{Question:} What happens to an inode link count when a hard link is added?\par
-\textbf{Answer (EN):} It increases by one.\par
-\textbf{คำอธิบาย:} hard link เป็นชื่อใหม่ที่อ้างถึง inode เดิม จึงเพิ่มจำนวน directory entries ที่อ้างถึง inode นั้นหนึ่งรายการ\par
-\textit{Source:} Lecture 12, PDF pp. 13–14, 28.\par\smallskip
+\item \textbf{Question:} What is saving one thread's CPU state and restoring another's called?\par
+\textbf{Answer (EN):} Context switch.\par
+\textbf{คำอธิบาย:} สลับจากสถานะการทำงานของ thread เดิมไปยังสถานะของ thread ถัดไป\par
+\textit{Source:} Lecture 7, PDF pp. 13–14.\par\smallskip
+\item \textbf{Question:} What is a code region that accesses shared data and requires mutual exclusion called?\par
+\textbf{Answer (EN):} Critical section.\par
+\textbf{คำอธิบาย:} ส่วนที่ต้องควบคุมให้เข้าถึงข้อมูลร่วมได้ทีละ thread\par
+\textit{Source:} Lecture 7, PDF pp. 15–16.\par\smallskip
+\item \textbf{Question:} Which atomic instruction writes a new value only if the old value matches an expected value?\par
+\textbf{Answer (EN):} Compare-and-Swap (CAS).\par
+\textbf{คำอธิบาย:} เขียนค่าใหม่เมื่อค่าปัจจุบันตรงกับค่าที่คาดเท่านั้น\par
+\textit{Source:} Lecture 8, PDF pp. 16–18.\par\smallskip
+\item \textbf{Question:} Which lock grants access in ticket order using a ticket counter and a turn counter?\par
+\textbf{Answer (EN):} Ticket lock.\par
+\textbf{คำอธิบาย:} thread รอจนหมายเลขตั๋วของตนตรงกับหมายเลขคิวปัจจุบัน\par
+\textit{Source:} Lecture 8, PDF p. 19.\par\smallskip
+\item \textbf{Question:} What is a semaphore with values limited to 0 and 1 called?\par
+\textbf{Answer (EN):} Binary semaphore.\par
+\textbf{คำอธิบาย:} ใช้แทนสิทธิ์ที่มีอยู่ได้ครั้งละหนึ่งหน่วย\par
+\textit{Source:} Lecture 9, PDF p. 27.\par\smallskip
+\item \textbf{Question:} Which POSIX semaphore operation increments the count and can wake a waiting thread?\par
+\textbf{Answer (EN):} \texttt{sem\_post()}.\par
+\textbf{คำอธิบาย:} คืนสิทธิ์หนึ่งหน่วยและอาจปลุก thread ที่รออยู่\par
+\textit{Source:} Lecture 9, PDF pp. 25–26.\par\smallskip
+\item \textbf{Question:} Which deadlock strategy makes at least one of the four necessary conditions impossible?\par
+\textbf{Answer (EN):} Deadlock prevention.\par
+\textbf{คำอธิบาย:} ออกแบบกติกาให้เงื่อนไขของ deadlock เกิดไม่ครบ\par
+\textit{Source:} Lecture 10, PDF pp. 12–14.\par\smallskip
+\item \textbf{Question:} What is taking an allocated resource away from its current holder called?\par
+\textbf{Answer (EN):} Resource preemption.\par
+\textbf{คำอธิบาย:} ระบบยึดทรัพยากรคืนจากผู้ถือเพื่อให้จัดสรรใหม่ได้\par
+\textit{Source:} Lecture 10, PDF p. 20.\par\smallskip
+\item \textbf{Question:} Which deadlock strategy lets deadlocks occur, detects them, then restores progress?\par
+\textbf{Answer (EN):} Deadlock detection and recovery.\par
+\textbf{คำอธิบาย:} ตรวจหา deadlock ที่เกิดขึ้นแล้ว จากนั้นจึงดำเนินการแก้\par
+\textit{Source:} Lecture 10, PDF pp. 12, 31.\par\smallskip
+\item \textbf{Question:} Which I/O technique uses a device interrupt to request service from the CPU?\par
+\textbf{Answer (EN):} Interrupt-driven I/O.\par
+\textbf{คำอธิบาย:} อุปกรณ์ส่ง interrupt เมื่อมีเหตุให้ CPU เข้ามาจัดการ\par
+\textit{Source:} Lecture 11, PDF pp. 16–18.\par\smallskip
+\item \textbf{Question:} Which I/O scheme maps device registers into the CPU's regular address space?\par
+\textbf{Answer (EN):} Memory-mapped I/O (MMIO).\par
+\textbf{คำอธิบาย:} CPU ใช้ที่อยู่หน่วยความจำเพื่อเข้าถึงรีจิสเตอร์อุปกรณ์\par
+\textit{Source:} Lecture 11, PDF pp. 11–12.\par\smallskip
+\item \textbf{Question:} Which disk scheduler sweeps to a physical edge and wraps to the other edge without service?\par
+\textbf{Answer (EN):} C-SCAN (Circular SCAN).\par
+\textbf{คำอธิบาย:} บริการเฉพาะขาไปหนึ่งทิศและกลับไปเริ่มที่อีกขอบโดยไม่รับคำขอ\par
+\textit{Source:} Lecture 11, PDF p. 35.\par\smallskip
+\item \textbf{Question:} What is a record that maps a filename to its inode number called?\par
+\textbf{Answer (EN):} Directory entry.\par
+\textbf{คำอธิบาย:} รายการหนึ่งจับคู่ชื่อไฟล์กับเลข inode ที่ชี้ไปยังไฟล์นั้น\par
+\textit{Source:} Lecture 12, PDF pp. 14, 16.\par\smallskip
+\item \textbf{Question:} Which file allocation method stores a file's block addresses in a separate index block?\par
+\textbf{Answer (EN):} Indexed allocation.\par
+\textbf{คำอธิบาย:} บล็อกดัชนีรวมที่อยู่ของบล็อกข้อมูลในไฟล์\par
+\textit{Source:} Lecture 12, PDF pp. 20, 24.\par\smallskip
+\item \textbf{Question:} Which RAID level mirrors disks first, then stripes data across the mirrored pairs?\par
+\textbf{Answer (EN):} RAID 1+0 (RAID 10).\par
+\textbf{คำอธิบาย:} สร้างคู่ mirror ก่อน แล้วกระจายข้อมูลข้ามคู่ที่สร้างไว้\par
+\textit{Source:} Lecture 12, PDF p. 32 (slide 34).\par\smallskip
 \end{enumerate}\newpage
 \input{solutions/answers-part-three.tex}

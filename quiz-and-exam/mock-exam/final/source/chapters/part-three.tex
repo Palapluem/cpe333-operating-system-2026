@@ -9,11 +9,11 @@
 
 \question There are three resource types, R, S, and T, each with a single instance and there are 2 processes P1 and P2. Use resource-allocation graphs to model the following situations. In each case, \textbf{determine} if there is a deadlock. You need \textbf{only show the final resource allocation graph for each case} in your answer.\par
 
-\par\smallskip
-\begingroup
+\fullwidth{%
+\centering
 \setlength{\tabcolsep}{7pt}
 \renewcommand{\arraystretch}{1.05}
-\noindent\begin{tabular}{@{}lll@{}}
+\begin{tabular}{@{}lll@{}}
 \multicolumn{1}{@{}c}{\underline{Case 1}} &
 \multicolumn{1}{c}{\underline{Case 2}} &
 \multicolumn{1}{c@{}}{\underline{Case 3}} \\
@@ -25,7 +25,7 @@ P1 releases R & P2 requests R & P1 requests T \\
 P1 releases S & P1 releases R & \\
               & P1 releases S &
 \end{tabular}\par
-\endgroup
+}
 
 \newpage
 \noindent\sectiontitle{Question 1: Answer and Working Space}
@@ -76,7 +76,7 @@ void philosopher(int p) {
   \foreach \forkno/\forkangle in {0/324,1/36,2/108,3/180,4/252} {
     \node[fork] at (\forkangle:2.45) {f\forkno};
   }
-  \node[fork] at (0,0) {f5};
+  \node[fork,minimum size=12mm,line width=.55pt,font=\normalsize] at (0,0) {f5};
 \end{tikzpicture}
 \end{minipage}\par\medskip
 
