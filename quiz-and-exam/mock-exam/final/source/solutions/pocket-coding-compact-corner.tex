@@ -30,7 +30,7 @@
 }
 \newcommand{\cardside}[3]{%
   \begin{tikzpicture}[remember picture,overlay]
-  \node[pocket card,anchor=#1] at (#2) {\cardcontent{black!25}{#3}};
+  \node[pocket card,anchor=#1] at (#2) {\cardcontent{black!12.5}{#3}};
   \node[large card,anchor=north] at ([yshift=-92mm]current page.north)
     {\cardcontent{black!95}{#3}};
   \end{tikzpicture}\null
