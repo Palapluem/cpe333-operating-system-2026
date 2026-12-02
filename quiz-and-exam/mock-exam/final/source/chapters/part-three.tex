@@ -39,13 +39,13 @@ Five philosophers P0–P4 share forks f0–f4 around the table.
 \ifx\partthreevariant\centerforkvariant
 \textbf{A sixth fork, f5, is added at the center of the table.} All five philosophers may use it.
 \else
-\textbf{A sixth philosopher, P5, joins at the center of the table.} P4 and P5 share the new fork f5, and P5 and P0 share f0. The other fork pairs stay as shown.
+\textbf{A sixth philosopher, P5, joins at the center of the table, and an additional fork, f5, is added.} P4 and P5 share f5, and P5 and P0 share f0. The other fork pairs stay as shown.
 \fi
 Each philosopher needs two forks to eat, and each fork is represented by a binary semaphore initially set to 1.\par\smallskip
 \ifx\partthreevariant\centerforkvariant
 Modify the given C code to \textbf{add and use the extra fork f5} with the original five philosophers. Show how you initialize f5 and when the code acquires and releases it. Include any changes to the philosopher loop. Explain why your code prevents deadlock and whether it guarantees starvation freedom.
 \else
-Modify the given C code to \textbf{add the extra philosopher P5 and run all six philosophers}. Show the updated fork setup, thread creation, and code for acquiring and releasing forks. Give the \textbf{fork acquisition order} for P0–P5. Explain why your code prevents deadlock and whether it guarantees starvation freedom.
+Modify the given C code to \textbf{add both the extra philosopher P5 and the extra fork f5, and run all six philosophers}. Show the six-fork setup, thread creation, and code for acquiring and releasing forks. Give the \textbf{fork acquisition order} for P0–P5. Explain why your code prevents deadlock and whether it guarantees starvation freedom.
 \fi
 \par\medskip
 

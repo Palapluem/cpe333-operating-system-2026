@@ -144,8 +144,8 @@ void philosopher(int p) {
 \textbf{ตรวจตอนคืนส้อม}\par
 ถ้า P4 หยิบ f0 ได้ \texttt{second} จะเป็น 0 และจะคืน f0 กับ f4 ถ้า P4 ได้ f5 แทน \texttt{second} จะเป็น 5 และจะคืน f5 กับ f4 ค่า semaphore ของ f0 จึงไม่เปลี่ยนในกรณีหลัง\par
 \else
-\textbf{เพิ่มนักปรัชญา P5 กลางโต๊ะ}\par\smallskip
-ตามรูป P5 แชร์ f5 กับ P4 และแชร์ f0 กับ P0 ดังนั้นลำดับการแชร์ส้อมคือ P0, P1, P2, P3, P4, P5 แล้ววนกลับ P0 ใช้ \texttt{left(p) = p} เหมือนเดิมและเปลี่ยนส้อมขวาเป็น \texttt{(p + 1) \% 6} ส้อมขวาของ P4 จึงเปลี่ยนเป็น f5 และส้อมขวาของ P5 วนกลับมาที่ f0 จัด semaphore ให้ครบหกตัว เริ่มที่ 1 ทุกตัว และเริ่มคนรหัส 0 ถึง 5\par\medskip
+\textbf{เพิ่มนักปรัชญา P5 และส้อม f5 กลางโต๊ะ}\par\smallskip
+โจทย์ชุดนี้เพิ่มทั้ง P5 และ f5 ให้ครบวงหกคนหกส้อม ตามรูป P5 แชร์ f5 กับ P4 และแชร์ f0 กับ P0 ดังนั้นลำดับการแชร์ส้อมคือ P0, P1, P2, P3, P4, P5 แล้ววนกลับ P0 ใช้ \texttt{left(p) = p} เหมือนเดิมและเปลี่ยนส้อมขวาเป็น \texttt{(p + 1) \% 6} ส้อมขวาของ P4 จึงเปลี่ยนเป็น f5 และส้อมขวาของ P5 วนกลับมาที่ f0 จัด semaphore ให้ครบหกตัว เริ่มที่ 1 ทุกตัว และเริ่มคนรหัส 0 ถึง 5\par\medskip
 
 \textbf{ลำดับการหยิบหลังแก้โค้ด}\par\smallskip
 {\renewcommand{\arraystretch}{1.13}
@@ -168,7 +168,7 @@ P5 & f5 & f0 & f0 & f5 \\
 \textit{Source:} \texttt{Practice-final.pdf}, PDF p.~1, และ Lecture 10, PDF pp.~16–18\par
 
 \newpage
-\textbf{โค้ดคำตอบ: เพิ่ม P5}\par\smallskip
+\textbf{โค้ดคำตอบ: เพิ่ม P5 และ f5}\par\smallskip
 หลังเตรียม semaphore ให้สร้างเธรด P0 ถึง P5 ดังใน \texttt{main()} เธรด P5 เข้าลูปคิด หยิบส้อม กิน และคืนส้อมด้วย โดยใช้ \texttt{think()} และ \texttt{eat()} จากโค้ดเดิม\par\smallskip
 \begin{lstlisting}
 #include <pthread.h>
