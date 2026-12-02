@@ -107,25 +107,23 @@ Deadlock
 เรียก \texttt{init\_forks()} ก่อนเริ่มเธรด P0 ถึง P4 เพื่อให้ f5 พร้อมใช้งาน เมื่อส้อมขวาไม่ว่าง \texttt{getforks()} จะหยิบ f5 มาใช้จริง ลูปเก็บหมายเลขส้อมที่หยิบไว้จนถึงตอนคืน\par\smallskip
 \begin{lstlisting}
 #include <semaphore.h>
-enum { PHILOSOPHERS = 5, CENTER = 5, FORK_COUNT = 6 };
-sem_t forks[FORK_COUNT];
+sem_t forks[6];
 void think(void);
 void eat(void);
 
 void init_forks(void) {
-    for (int i = 0; i < FORK_COUNT; ++i)
+    for (int i = 0; i < 6; ++i)
         sem_init(&forks[i], 0, 1);
 }
 int left(int p)  { return p; }
-int right(int p) { return (p + 1) % PHILOSOPHERS; }
+int right(int p) { return (p + 1) % 5; }
 
 int getforks(int p) {
-    int second = right(p);
     sem_wait(&forks[left(p)]);
-    if (sem_trywait(&forks[second]) == 0)
-        return second;
-    sem_wait(&forks[CENTER]);
-    return CENTER;
+    if (sem_trywait(&forks[right(p)]) == 0)
+        return right(p);
+    sem_wait(&forks[5]);
+    return 5;
 }
 void putforks(int p, int second) {
     sem_post(&forks[second]);
@@ -186,14 +184,13 @@ int left(int p)  { return p; }
 int right(int p) { return (p + 1) % PHILOSOPHERS; }
 
 void getforks(int p) {
-    int first = left(p);
-    int second = right(p);
-    if (p == PHILOSOPHERS - 1) {
-        first = right(p);
-        second = left(p);
+    if (p == 5) {
+        sem_wait(&forks[right(p)]);
+        sem_wait(&forks[left(p)]);
+    } else {
+        sem_wait(&forks[left(p)]);
+        sem_wait(&forks[right(p)]);
     }
-    sem_wait(&forks[first]);
-    sem_wait(&forks[second]);
 }
 void putforks(int p) {
     sem_post(&forks[left(p)]);
