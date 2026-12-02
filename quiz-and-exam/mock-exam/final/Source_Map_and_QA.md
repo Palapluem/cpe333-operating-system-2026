@@ -151,25 +151,25 @@
 
 ### V2 Part II — Short Answer
 
-ข้อละ 1 คะแนน ให้ตอบชื่อหรือชื่อย่อของคำศัพท์ เทคนิค หรือวิธีที่โจทย์บรรยาย
+ข้อละ 1 คะแนน ให้ตอบชื่อหรือชื่อย่อของคำศัพท์ เทคนิค หรือวิธีที่โจทย์บรรยาย โจทย์เรียบเรียงจากสไลด์ Lecture 7–12 และสลับลำดับบทเพื่อให้ฝึกจับคำสำคัญจากโจทย์แต่ละข้อ
 
 | ข้อ | คำตอบ | แหล่งเนื้อหา (เลขหน้า PDF) |
 |---:|---|---|
-| 1 | Context switch | Lecture 7, PDF pp. 13–14. |
-| 2 | Critical section | Lecture 7, PDF pp. 15–16. |
-| 3 | Compare-and-Swap (CAS) | Lecture 8, PDF pp. 16–18. |
-| 4 | Ticket lock | Lecture 8, PDF p. 19. |
-| 5 | Binary semaphore | Lecture 9, PDF p. 27. |
-| 6 | `sem_post()` | Lecture 9, PDF pp. 25–26. |
-| 7 | Deadlock prevention | Lecture 10, PDF pp. 12–14. |
-| 8 | Resource preemption | Lecture 10, PDF p. 20. |
-| 9 | Deadlock detection and recovery | Lecture 10, PDF pp. 12, 31. |
-| 10 | Interrupt-driven I/O | Lecture 11, PDF pp. 16–18. |
-| 11 | Memory-mapped I/O (MMIO) | Lecture 11, PDF pp. 11–12. |
-| 12 | C-SCAN (Circular SCAN) | Lecture 11, PDF p. 35. |
-| 13 | Directory entry | Lecture 12, PDF pp. 14, 16. |
-| 14 | Indexed allocation | Lecture 12, PDF pp. 20, 24. |
-| 15 | RAID 1+0 (RAID 10) | Lecture 12, PDF p. 32 (slide 34). |
+| 1 | Thread control block (TCB) | Lecture 7, PDF p. 6. |
+| 2 | Rotational delay (rotational latency) | Lecture 11, PDF p. 33. |
+| 3 | Two-phase lock | Lecture 8, PDF p. 33. |
+| 4 | Hard link | Lecture 12, PDF p. 13. |
+| 5 | Circular buffer (ring buffer) | Lecture 9, PDF p. 21. |
+| 6 | Safe state | Lecture 10, PDF p. 24. |
+| 7 | `pthread_create()` | Lecture 7, PDF p. 20. |
+| 8 | Port-based I/O (port-mapped I/O, isolated I/O) | Lecture 11, PDF p. 11. |
+| 9 | `sem_init()` | Lecture 9, PDF pp. 25–26. |
+| 10 | Fetch-and-Add (FAA) | Lecture 8, PDF p. 19. |
+| 11 | File-system journaling | Lecture 12, PDF p. 29. |
+| 12 | No preemption | Lecture 10, PDF p. 14. |
+| 13 | Shortest Positioning Time First (SPTF) | Lecture 11, PDF pp. 33–34. |
+| 14 | Claim edge | Lecture 10, PDF p. 29. |
+| 15 | RAID 6 | Lecture 12, PDF p. 31. |
 
 ### Part III — ข้อเขียนและแหล่งที่มา
 
@@ -217,5 +217,5 @@
 - เทียบแต่ละแถวของตารางสามเคสกับภาพหน้า 43 แล้วตรวจลูกศรในเฉลยตามเหตุการณ์ เคส 1 และ 2 ไม่มีวงรอ ส่วนเคส 3 มีวง P1 → T → P2 → S → P1.
 - ตรวจไวยากรณ์ C11 ของโค้ดตั้งต้นและโค้ดเฉลยทั้งสองชุด แบบจำลองการหยิบและคืนส้อมเมื่อให้แต่ละคนกินหนึ่งมื้อพบสถานะค้างในวิธีหยิบซ้ายก่อนทุกคนทั้งแบบห้าและหกคน และไม่พบสถานะค้างในวิธีใช้ส้อมกลางของ v1 หรือวิธีสลับลำดับของ P5 ใน v2
 - ตรวจ PDF ทั้งสองชุด รวมปกได้ 11 หน้าต่อชุด ข้อ 1 อยู่หน้า 8 และข้อ 2 อยู่หน้า 10 เฉลย v1 มี 24 หน้า และ v2 มี 22 หน้า
-- ตรวจ Short Answer ทั้ง 30 ข้อกับเฉลยในเล่ม ข้อสอบแต่ละชุดมี 15 ข้อที่หน้า 7 และให้ตอบชื่อหรือชื่อย่อข้อเดียว. ข้อ RAID อ้างอิง Lecture 12 หน้า PDF 32 (สไลด์ 34) โดย v1 ถาม stripe ก่อน mirror ส่วน v2 ถาม mirror ก่อน stripe.
+- ตรวจ Short Answer ทั้ง 30 ข้อกับเฉลยในเล่ม แต่ละชุดมี 15 ข้อที่หน้า 7 และให้ตอบชื่อหรือชื่อย่อข้อเดียว โดยทั้งสองชุดใช้คนละคำตอบ ข้อ RAID ของ v1 ถาม stripe ก่อน mirror ตาม Lecture 12 หน้า PDF 32 ส่วน v2 ถาม block striping กับ dual distributed parity ตามหน้า PDF 31
 - ตารางสามเคสของ RAG อยู่กึ่งกลางหน้า 8 ของทั้งสองชุด ภาพหน้า 10 ของ v1 มีกล่อง f5 ขนาด 12 มม. กลางวง ส่วน v2 วางวงกลม P5 กลางโต๊ะและแสดงส้อมที่แชร์กับ P4 และ P0 ข้อกำหนดหลักของแต่ละโจทย์ใช้ตัวหนา

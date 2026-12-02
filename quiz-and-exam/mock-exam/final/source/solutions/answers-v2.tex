@@ -564,65 +564,66 @@
 \sectiontitle{Part II: Short Answer}
 \noindent Each item is worth one point. Accept the listed name or an equivalent abbreviation.\par\medskip
 \begin{enumerate}[leftmargin=*,itemsep=0.35em]
-\item \textbf{Question:} What is saving one thread's CPU state and restoring another's called?\par
-\textbf{Answer (EN):} Context switch.\par
-\textbf{คำอธิบาย:} สลับจากสถานะการทำงานของ thread เดิมไปยังสถานะของ thread ถัดไป\par
-\textit{Source:} Lecture 7, PDF pp. 13–14.\par\smallskip
-\item \textbf{Question:} What is a code region that accesses shared data and requires mutual exclusion called?\par
-\textbf{Answer (EN):} Critical section.\par
-\textbf{คำอธิบาย:} ส่วนที่ต้องควบคุมให้เข้าถึงข้อมูลร่วมได้ทีละ thread\par
-\textit{Source:} Lecture 7, PDF pp. 15–16.\par\smallskip
-\item \textbf{Question:} Which atomic instruction writes a new value only if the old value matches an expected value?\par
-\textbf{Answer (EN):} Compare-and-Swap (CAS).\par
-\textbf{คำอธิบาย:} เขียนค่าใหม่เมื่อค่าปัจจุบันตรงกับค่าที่คาดเท่านั้น\par
-\textit{Source:} Lecture 8, PDF pp. 16–18.\par\smallskip
-\item \textbf{Question:} Which lock grants access in ticket order using a ticket counter and a turn counter?\par
-\textbf{Answer (EN):} Ticket lock.\par
-\textbf{คำอธิบาย:} thread รอจนหมายเลขตั๋วของตนตรงกับหมายเลขคิวปัจจุบัน\par
-\textit{Source:} Lecture 8, PDF p. 19.\par\smallskip
-\item \textbf{Question:} What is a semaphore with values limited to 0 and 1 called?\par
-\textbf{Answer (EN):} Binary semaphore.\par
-\textbf{คำอธิบาย:} ใช้แทนสิทธิ์ที่มีอยู่ได้ครั้งละหนึ่งหน่วย\par
-\textit{Source:} Lecture 9, PDF p. 27.\par\smallskip
-\item \textbf{Question:} Which POSIX semaphore operation increments the count and can wake a waiting thread?\par
-\textbf{Answer (EN):} \texttt{sem\_post()}.\par
-\textbf{คำอธิบาย:} คืนสิทธิ์หนึ่งหน่วยและอาจปลุก thread ที่รออยู่\par
+\item \textbf{Question:} Name the data structure that holds a thread's saved CPU state during a context switch.\par
+\textbf{Answer (EN):} Thread control block (TCB).\par
+\textbf{คำอธิบาย:} TCB เก็บสถานะของแต่ละ thread ไว้ให้ระบบกู้คืนเมื่อสลับกลับมารัน thread นั้น\par
+\textit{Source:} Lecture 7, PDF p. 6.\par\smallskip
+\item \textbf{Question:} What is the time for the target sector to rotate under the disk head called?\par
+\textbf{Answer (EN):} Rotational delay (rotational latency).\par
+\textbf{คำอธิบาย:} เมื่อหัวอ่านอยู่บนแทร็กที่ต้องการแล้ว ยังต้องรอให้จานหมุนพา sector เป้าหมายมาอยู่ใต้หัวอ่าน\par
+\textit{Source:} Lecture 11, PDF p. 33.\par\smallskip
+\item \textbf{Question:} Which lock spins briefly before putting a waiting thread to sleep?\par
+\textbf{Answer (EN):} Two-phase lock.\par
+\textbf{คำอธิบาย:} เช็ก lock ซ้ำอยู่ช่วงสั้น ๆ ถ้ายังไม่ได้ lock จึงให้ thread หลับรอจนกว่าจะถูกปลุก\par
+\textit{Source:} Lecture 8, PDF p. 33.\par\smallskip
+\item \textbf{Question:} Which UNIX link adds a directory entry that refers to an existing inode?\par
+\textbf{Answer (EN):} Hard link.\par
+\textbf{คำอธิบาย:} เพิ่มชื่อไฟล์อีกหนึ่งชื่อที่ชี้ไปยัง inode เดิม ทั้งสองชื่อจึงเข้าถึงข้อมูลชุดเดียวกัน\par
+\textit{Source:} Lecture 12, PDF p. 13.\par\smallskip
+\item \textbf{Question:} A buffer's read and write indices wrap to zero at capacity. Name the buffer type.\par
+\textbf{Answer (EN):} Circular buffer (ring buffer).\par
+\textbf{คำอธิบาย:} ดัชนีอ่านและเขียนใช้ modulo ตามความจุ เมื่อขยับผ่านช่องสุดท้ายจึงวนกลับมาที่ช่องแรก\par
+\textit{Source:} Lecture 9, PDF p. 21.\par\smallskip
+\item \textbf{Question:} Name the resource-allocation state with a feasible completion order for all processes.\par
+\textbf{Answer (EN):} Safe state.\par
+\textbf{คำอธิบาย:} มีลำดับที่แต่ละ process ได้ทรัพยากรครบตามที่อาจขอเพิ่ม แล้วคืนทรัพยากรเมื่อทำงานเสร็จให้ process ถัดไปใช้ได้\par
+\textit{Source:} Lecture 10, PDF p. 24.\par\smallskip
+\item \textbf{Question:} Which POSIX function starts a new thread at a given routine?\par
+\textbf{Answer (EN):} \texttt{pthread\_create()}.\par
+\textbf{คำอธิบาย:} อาร์กิวเมนต์ \texttt{start\_routine} ระบุฟังก์ชันที่ thread ใหม่จะเริ่มรัน\par
+\textit{Source:} Lecture 7, PDF p. 20.\par\smallskip
+\item \textbf{Question:} Which I/O scheme accesses device registers using special I/O instructions?\par
+\textbf{Answer (EN):} Port-based I/O (port-mapped I/O, isolated I/O).\par
+\textbf{คำอธิบาย:} CPU ใช้คำสั่ง I/O เฉพาะเพื่ออ่านหรือเขียนรีจิสเตอร์ของอุปกรณ์\par
+\textit{Source:} Lecture 11, PDF p. 11.\par\smallskip
+\item \textbf{Question:} Which POSIX function sets the initial value of an unnamed semaphore?\par
+\textbf{Answer (EN):} \texttt{sem\_init()}.\par
+\textbf{คำอธิบาย:} ใช้กำหนดค่าเริ่มต้นให้ unnamed semaphore ผ่านอาร์กิวเมนต์ \texttt{value}\par
 \textit{Source:} Lecture 9, PDF pp. 25–26.\par\smallskip
-\item \textbf{Question:} Which deadlock strategy makes at least one of the four necessary conditions impossible?\par
-\textbf{Answer (EN):} Deadlock prevention.\par
-\textbf{คำอธิบาย:} ออกแบบกติกาให้เงื่อนไขของ deadlock เกิดไม่ครบ\par
-\textit{Source:} Lecture 10, PDF pp. 12–14.\par\smallskip
-\item \textbf{Question:} What is taking an allocated resource away from its current holder called?\par
-\textbf{Answer (EN):} Resource preemption.\par
-\textbf{คำอธิบาย:} ระบบยึดทรัพยากรคืนจากผู้ถือเพื่อให้จัดสรรใหม่ได้\par
-\textit{Source:} Lecture 10, PDF p. 20.\par\smallskip
-\item \textbf{Question:} Which deadlock strategy lets deadlocks occur, detects them, then restores progress?\par
-\textbf{Answer (EN):} Deadlock detection and recovery.\par
-\textbf{คำอธิบาย:} ตรวจหา deadlock ที่เกิดขึ้นแล้ว จากนั้นจึงดำเนินการแก้\par
-\textit{Source:} Lecture 10, PDF pp. 12, 31.\par\smallskip
-\item \textbf{Question:} Which I/O technique uses a device interrupt to request service from the CPU?\par
-\textbf{Answer (EN):} Interrupt-driven I/O.\par
-\textbf{คำอธิบาย:} อุปกรณ์ส่ง interrupt เมื่อมีเหตุให้ CPU เข้ามาจัดการ\par
-\textit{Source:} Lecture 11, PDF pp. 16–18.\par\smallskip
-\item \textbf{Question:} Which I/O scheme maps device registers into the CPU's regular address space?\par
-\textbf{Answer (EN):} Memory-mapped I/O (MMIO).\par
-\textbf{คำอธิบาย:} CPU ใช้ที่อยู่หน่วยความจำเพื่อเข้าถึงรีจิสเตอร์อุปกรณ์\par
-\textit{Source:} Lecture 11, PDF pp. 11–12.\par\smallskip
-\item \textbf{Question:} Which disk scheduler sweeps to a physical edge and wraps to the other edge without service?\par
-\textbf{Answer (EN):} C-SCAN (Circular SCAN).\par
-\textbf{คำอธิบาย:} บริการเฉพาะขาไปหนึ่งทิศและกลับไปเริ่มที่อีกขอบโดยไม่รับคำขอ\par
-\textit{Source:} Lecture 11, PDF p. 35.\par\smallskip
-\item \textbf{Question:} What is a record that maps a filename to its inode number called?\par
-\textbf{Answer (EN):} Directory entry.\par
-\textbf{คำอธิบาย:} รายการหนึ่งจับคู่ชื่อไฟล์กับเลข inode ที่ชี้ไปยังไฟล์นั้น\par
-\textit{Source:} Lecture 12, PDF pp. 14, 16.\par\smallskip
-\item \textbf{Question:} Which file allocation method stores a file's block addresses in a separate index block?\par
-\textbf{Answer (EN):} Indexed allocation.\par
-\textbf{คำอธิบาย:} บล็อกดัชนีรวมที่อยู่ของบล็อกข้อมูลในไฟล์\par
-\textit{Source:} Lecture 12, PDF pp. 20, 24.\par\smallskip
-\item \textbf{Question:} Which RAID level mirrors disks first, then stripes data across the mirrored pairs?\par
-\textbf{Answer (EN):} RAID 1+0 (RAID 10).\par
-\textbf{คำอธิบาย:} สร้างคู่ mirror ก่อน แล้วกระจายข้อมูลข้ามคู่ที่สร้างไว้\par
-\textit{Source:} Lecture 12, PDF p. 32 (slide 34).\par\smallskip
+\item \textbf{Question:} Which atomic operation adds to a counter and returns the old count?\par
+\textbf{Answer (EN):} Fetch-and-Add (FAA).\par
+\textbf{คำอธิบาย:} บวกค่าที่กำหนดและคืนค่าเดิมในขั้นตอนเดียว เช่น ใช้จองหมายเลขคิวใน ticket lock\par
+\textit{Source:} Lecture 8, PDF p. 19.\par\smallskip
+\item \textbf{Question:} Which file-system technique logs changes before writing them to their final locations?\par
+\textbf{Answer (EN):} File-system journaling.\par
+\textbf{คำอธิบาย:} เขียนธุรกรรมลง log ก่อนอัปเดตโครงสร้างระบบไฟล์ เมื่อเครื่องล่มจึงนำธุรกรรมที่บันทึกครบมาทำต่อเพื่อกู้สถานะได้\par
+\textit{Source:} Lecture 12, PDF p. 29.\par\smallskip
+\item \textbf{Question:} Only the holder can release a resource. Which deadlock condition is this?\par
+\textbf{Answer (EN):} No preemption.\par
+\textbf{คำอธิบาย:} process ที่ถือทรัพยากรเป็นฝ่ายคืนเองเมื่อใช้งานเสร็จ\par
+\textit{Source:} Lecture 10, PDF p. 14.\par\smallskip
+\Needspace{6\baselineskip}
+\item \textbf{Question:} Name the disk scheduler that picks the request with the lowest total positioning time.\par
+\textbf{Answer (EN):} Shortest Positioning Time First (SPTF).\par
+\textbf{คำอธิบาย:} ประเมินเวลาเลื่อนหัวอ่านและเวลารอจานหมุนของแต่ละคำขอ แล้วเลือกคำขอที่มีผลรวมต่ำสุด\par
+\textit{Source:} Lecture 11, PDF pp. 33–34.\par\smallskip
+\item \textbf{Question:} In an avoidance graph, what type of edge marks a possible future resource request?\par
+\textbf{Answer (EN):} Claim edge.\par
+\textbf{คำอธิบาย:} ชี้ไปยังทรัพยากรที่ process อาจขอในอนาคต พอขอจริงจึงเปลี่ยนเป็น request edge\par
+\textit{Source:} Lecture 10, PDF p. 29.\par\smallskip
+\item \textbf{Question:} Which RAID level uses block striping and dual distributed parity?\par
+\textbf{Answer (EN):} RAID 6.\par
+\textbf{คำอธิบาย:} มี parity สองบล็อกต่อ stripe กระจายไปตามดิสก์ จึงยังสร้างข้อมูลคืนได้เมื่อดิสก์เสียพร้อมกันสองลูก\par
+\textit{Source:} Lecture 12, PDF p. 31.\par\smallskip
 \end{enumerate}\newpage
 \input{solutions/answers-part-three.tex}
