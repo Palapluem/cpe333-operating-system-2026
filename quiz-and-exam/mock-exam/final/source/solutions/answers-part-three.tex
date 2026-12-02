@@ -104,7 +104,7 @@ Deadlock
 
 \newpage
 \textbf{โค้ดคำตอบ: ส้อมกลาง f5}\par\smallskip
-เรียก \texttt{init\_forks()} ก่อนเริ่มเธรดของ P0 ถึง P4 จำนวนคนยังคงเป็นห้า และลูปเก็บหมายเลขส้อมอันที่สองไว้จนถึงตอนคืนส้อม\par\smallskip
+เรียก \texttt{init\_forks()} ก่อนเริ่มเธรด P0 ถึง P4 เพื่อให้ f5 พร้อมใช้งาน เมื่อส้อมขวาไม่ว่าง \texttt{getforks()} จะหยิบ f5 มาใช้จริง ลูปเก็บหมายเลขส้อมที่หยิบไว้จนถึงตอนคืน\par\smallskip
 \begin{lstlisting}
 #include <semaphore.h>
 enum { PHILOSOPHERS = 5, CENTER = 5, FORK_COUNT = 6 };
@@ -169,7 +169,7 @@ P5 & f5 & f0 & f0 & f5 \\
 
 \newpage
 \textbf{โค้ดคำตอบ: เพิ่ม P5}\par\smallskip
-ลูป \texttt{think()}, หยิบส้อม, \texttt{eat()} และคืนส้อมยังทำงานตามลำดับเดิม ตัวอย่างเริ่มเธรดหกตัวหลังเตรียม semaphore โดยใช้ \texttt{think()} และ \texttt{eat()} จากโค้ดเดิม\par\smallskip
+หลังเตรียม semaphore ให้สร้างเธรด P0 ถึง P5 ดังใน \texttt{main()} เธรด P5 เข้าลูปคิด หยิบส้อม กิน และคืนส้อมด้วย โดยใช้ \texttt{think()} และ \texttt{eat()} จากโค้ดเดิม\par\smallskip
 \begin{lstlisting}
 #include <pthread.h>
 #include <semaphore.h>

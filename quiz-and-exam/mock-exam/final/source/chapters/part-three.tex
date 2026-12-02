@@ -43,9 +43,9 @@ Five philosophers P0–P4 share forks f0–f4 around the table.
 \fi
 Each philosopher needs two forks to eat, and each fork is represented by a binary semaphore initially set to 1.\par\smallskip
 \ifx\partthreevariant\centerforkvariant
-Modify the given code so that the five philosophers can use f5 \textbf{without deadlock}. State when a philosopher may use f5, and show any changes to initialization, acquisition, release and the loop. Explain why your solution prevents deadlock and whether it guarantees starvation freedom.
+Modify the given C code to \textbf{add and use the extra fork f5} with the original five philosophers. Show how you initialize f5 and when the code acquires and releases it. Include any changes to the philosopher loop. Explain why your code prevents deadlock and whether it guarantees starvation freedom.
 \else
-How should the given code change to support \textbf{six philosophers without deadlock}? Show which parts of the code change and give the \textbf{fork acquisition order} for P0–P5. Explain why your changes prevent deadlock and whether they guarantee starvation freedom.
+Modify the given C code to \textbf{add the extra philosopher P5 and run all six philosophers}. Show the updated fork setup, thread creation, and code for acquiring and releasing forks. Give the \textbf{fork acquisition order} for P0–P5. Explain why your code prevents deadlock and whether it guarantees starvation freedom.
 \fi
 \par\medskip
 
