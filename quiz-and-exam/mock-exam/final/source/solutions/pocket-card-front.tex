@@ -1,0 +1,55 @@
+\cardtitle{โค้ดทบทวนข้อเขียน}{A}
+\topic{ข้อ 1 · Dining Philosophers เพิ่ม P5 (L10)}
+ชุด 2 เดิม: P0 ถือ f0 รอ f1 ไล่ถึง P4 ถือ f4 รอ f0. ชุด 1 เดิม P4 ขอ f0 ก่อน f4.\par
+\begin{lstlisting}
+#include <semaphore.h>
+enum { N = 6 }; sem_t forks[N];
+void think(int p); void eat(int p);  /* supplied */
+void init_forks(void) {
+    for (int i = 0; i < N; ++i) sem_init(&forks[i], 0, 1);
+}
+int left(int p)  { return p; }
+int right(int p) { return (p + 1) % N; }
+void getforks(int p) {
+    if (p == N - 1) {
+        sem_wait(&forks[right(p)]); sem_wait(&forks[left(p)]);
+    } else {
+        sem_wait(&forks[left(p)]); sem_wait(&forks[right(p)]);
+    }
+}
+void putforks(int p) {
+    sem_post(&forks[left(p)]); sem_post(&forks[right(p)]);
+}
+void philosopher(int p) {
+    while (1) { think(p); getforks(p); eat(p); putforks(p); }
+}
+\end{lstlisting}
+Driver เรียก init\_forks() ครั้งเดียว. สร้าง thread ID 0–5 เรียก philosopher(p).\par
+P0–P4 ขอ f[p]→f[p+1]. P5 ขอ f0→f5. ตัดวงรอ. ยังอาจอดกิน.\par
+\divider
+\topic{แนวข้อ 2 · Software Lock แบบ flag[2] → TAS (L8)}
+ทั้งคู่เห็น flag ของอีกฝั่งเป็น 0 ก่อนตั้งธง จึงเข้า CS พร้อมกันได้.\par
+\begin{lstlisting}
+#include <stdatomic.h>
+static atomic_flag held = ATOMIC_FLAG_INIT;
+void critical_section(int id);      /* supplied */
+void lock(void) { while (atomic_flag_test_and_set(&held)) { } }
+void unlock(void) { atomic_flag_clear(&held); }
+void run(int me) {
+    for (;;) { lock(); critical_section(me); unlock(); }
+}
+\end{lstlisting}
+TAS ได้ค่าเก่า 0 คนเดียวต่อรอบ. Spin ใช้ CPU และอาจถูกแซง.\par
+\topic{L7 · Pthreads: ตัวนับร่วมและการส่ง argument}
+\begin{lstlisting}
+#include <pthread.h>
+pthread_mutex_t m = PTHREAD_MUTEX_INITIALIZER; int total;
+void *worker(void *arg) {
+    for (int i = 0; i < *(const int *)arg; ++i) {
+        pthread_mutex_lock(&m); ++total; pthread_mutex_unlock(&m);
+    }
+    return NULL;
+}
+/* Driver: pthread_create(&t[i], NULL, worker, &steps[i]); */
+/* pthread_join(t[i], NULL) for all before reading total. */
+\end{lstlisting}

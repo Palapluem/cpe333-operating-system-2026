@@ -19,7 +19,7 @@ Part I ชุด 1 ใช้ลำดับและถ้อยคำของ�
 - `output/pdf/CPE333_Past_Exam_31_MCQ_Reference.pdf` — ข้อสอบเก่า 31 ข้อตามข้อความในสำเนาต้นทาง พร้อมข้อสังเกตและแหล่งที่มา
 - `output/pdf/CPE333_Final_Coding_Preparation.pdf` — แนวเพิ่ม P5 และตัวอย่างใช้ Room Semaphore
 - `output/pdf/CPE333_Final_Written_Practice.pdf` — แนวข้อเขียนล้วน Lecture 7–10 จำนวน 6 ข้อ มีโจทย์ภาษาอังกฤษ โค้ดตั้งต้น เฉลยไทยพร้อม trace และโค้ด C ฉบับเต็ม
-- `output/pdf/CPE333_Final_Pocket_Coding_Compact_Corner.pdf` — การ์ดโค้ดก่อนสอบหนึ่งชิ้น ขนาด 5.4 × 7.56 ซม. ด้าน A มีคำตอบเพิ่ม P5 พร้อม driver และแก้ `flag[2]` ด้วย TAS. ด้าน B มีข้อ 2 ของ mock ทั้งสองชุดพร้อมโค้ด Condition Variables และตัวนับร่วม
+- `output/pdf/CPE333_Final_Pocket_Coding_Compact_Corner.pdf` — โค้ดทบทวนข้อเขียนสองขนาดบน A4 หน้าหลัง กรอบเล็ก 5.4 × 7.56 ซม. และสำเนาขยายสีเข้ม 13.5 × 18.9 ซม. มีแนวเพิ่ม P5, TAS, Bounded Buffer, Mutex A/B, Condition Variables และ Pthreads
 
 ## ต้นฉบับและตรวจทาน
 
@@ -29,4 +29,4 @@ Part I ชุด 1 ใช้ลำดับและถ้อยคำของ�
 
 สร้าง PDF จากโฟลเดอร์ `source/` ด้วย `./build.sh all` หลังติดตั้ง XeLaTeX และแพ็กเกจตาม README ในโฟลเดอร์นั้น.
 
-แนวข้อเขียนแยกมีโจทย์เพิ่ม P5, แก้ Software Lock ด้วย TAS, จัดลำดับ Semaphore, Pthreads, Condition Variables และ Mutex A/B. ใช้ `./build.sh written` สร้างเล่มนี้ และ `./build.sh pocket` สร้างการ์ดโค้ด. พิมพ์การ์ดบน A4 แนวตั้ง ขนาดจริง 100% แบบสองหน้า พลิกขอบยาว เพื่อให้กรอบตัดตรงกัน.
+แนวข้อเขียนแยกมีโจทย์เพิ่ม P5, แก้ Software Lock ด้วย TAS, จัดลำดับ Semaphore, Pthreads, Condition Variables และ Mutex A/B. ใช้ `./build.sh written` สร้างเล่มนี้ และ `./build.sh pocket` สร้างการ์ดโค้ด. พิมพ์บน A4 แนวตั้ง ขนาดจริง 100% แบบสองหน้า พลิกขอบยาว เพื่อให้กรอบทั้งสองขนาดตรงกัน.
